@@ -6,34 +6,36 @@ function App() {
     useEffect(() => {
         let isMounted = true;
 
-        if (!window.pl) {
-            if (isMounted) setEstado('Error: Tau Prolog no está cargado.');
-            return;
-        }
-
-        const session = window.pl.create(100000);
-
-        session.consult('/prolog/conocimiento.pl', {
-            success: () => {
-                const query = "personaje(X, Atributos), member(cientifico, Atributos).";
-                session.query(query);
-
-                session.answer({
-                    success: (answer) => {
-                        if (isMounted) setEstado(`✅ Prolog conectado. Encontró a: ${session.format_answer(answer)}`);
-                    },
-                    fail: () => {
-                        if (isMounted) setEstado('⚠️ Prolog cargó, pero no encontró resultados.');
-                    },
-                    error: (err) => {
-                        if (isMounted) setEstado(`❌ Error en consulta: ${err}`);
-                    }
-                });
-            },
-            error: (err) => {
-                if (isMounted) setEstado(`❌ Error al cargar conocimiento.pl: ${err}`);
+        const iniciarMotor = async () => {
+            if (!window.pl) {
+                if (isMounted) setEstado('Error: Tau Prolog no está cargado.');
+                return;
             }
-        });
+
+            const session = window.pl.create(100000);
+
+            try {
+                // 1. Cargar los archivos secuencialmente con promesas
+                await session.promiseConsult('/prolog/conocimiento.pl');
+                await session.promiseConsult('/prolog/inferencia.pl');
+                await session.promiseConsult('/prolog/aprendizaje.pl');
+
+                // 2. Hacer la consulta
+                await session.promiseQuery("siguiente_pregunta(X).");
+
+                // 3. Obtener la respuesta (esto SÍ devuelve una promesa)
+                const answer = await session.promiseAnswer();
+
+                if (isMounted) {
+                    const resultado = session.format_answer(answer);
+                    setEstado(`✅ Motor listo. La primera pregunta sugerida es: ${resultado}`);
+                }
+            } catch (error) {
+                if (isMounted) setEstado(`❌ Error: ${error}`);
+            }
+        };
+
+        iniciarMotor();
 
         return () => { isMounted = false; };
     }, []);
@@ -42,7 +44,7 @@ function App() {
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontFamily: 'sans-serif' }}>
             <div style={{ textAlign: 'center' }}>
                 <h1>Akinoailu 🧠</h1>
-                <p style={{ padding: '20px', background: '#eee', borderRadius: '8px' }}>
+                <p style={{ padding: '20px', background: '#eee', borderRadius: '8px', maxWidth: '600px' }}>
                     {estado}
                 </p>
             </div>
