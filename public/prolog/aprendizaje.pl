@@ -19,3 +19,9 @@ responder_no(Atributo) :- assert(descartado(Atributo)).
 % Aprender un personaje nuevo (si el Akinator falló)
 aprender_personaje(Nombre, Atributos) :-
     assert(personaje(Nombre, Atributos)).
+
+% Regla para saber si el juego ya tiene un ganador
+juego_terminado(Personaje) :-
+    findall(P, candidato(P), Candidatos),
+    length(Candidatos, 1),
+    Candidatos = [Personaje].
