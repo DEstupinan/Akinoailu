@@ -1,38 +1,30 @@
 %% ============================================================
 %% CAPA DE LÓGICA PURA
-%% Motor de inferencia. No sabe de dónde salen los datos:
-%% solo usa personaje/2 (definido en datos.pl).
+%% Motor de deducción. No sabe cómo se guarda el estado:
+%% solo usa confirmado/1, descartado/1 y personaje/2.
 %% ============================================================
 
-%% cumple(+Atributos, +Estado)
-cumple(Atributos, Estado) :-
-    forall(member(si(A), Estado), member(A, Atributos)),
-    forall(member(no(A), Estado), \+ member(A, Atributos)).
+%% candidatos(-Lista,-Total)
+%  Lista de personajes que cumplen las respuestas actuales.
+%  Total = número de candidatos actuales.
+%  Se materializa solo una vez por turno.
+candidatos(Lista, Total) :-
+	findall(P,
+		adivinar(P),
+		Lista),
+	length(Lista, Total).
 
-%% candidato(+Personaje, +Estado)
-candidato(P, Estado) :-
-    personaje(P, Atributos),
-    cumple(Atributos, Estado).
+%% adivinar(?Personaje)
+%  Genera por backtracking los personajes que cumplen las respuestas.
+%  Llama a personaje/2 una sola vez por personaje.
+adivinar(P) :-
+	personaje(P, Atributos),
+	cumple_atributos(Atributos).
 
-%% candidatos(+Estado, -Lista)
-candidatos(Estado, Lista) :-
-    findall(P, candidato(P, Estado), Lista).
-
-%% preguntado(+Estado, +Atributo)
-preguntado(Estado, A) :- member(si(A), Estado).
-preguntado(Estado, A) :- member(no(A), Estado).
-
-%% excluir_preguntados(+Estado, +Atributos, -Restantes)
-excluir_preguntados(_, [], []).
-excluir_preguntados(Estado, [A|Resto], Resultado) :-
-    (   preguntado(Estado, A)
-    ->  Resultado = RestoResultado
-    ;   Resultado = [A|RestoResultado]
-    ),
-    excluir_preguntados(Estado, Resto, RestoResultado).
-
-%% atributos_elegibles(+Estado, +Candidatos, -Atributos)
-atributos_elegibles(Estado, Candidatos, Atributos) :-
-    findall(A, (member(P, Candidatos), personaje(P, Lista), member(A, Lista)), Todos),
-    sort(Todos, Unicos),
-    excluir_preguntados(Estado, Unicos, Atributos).
+%% cumple_atributos(+Atributos)
+%  Verdadero si los atributos cumplen todas las respuestas dadas.
+cumple_atributos(Atributos) :-
+	forall(confirmado(A),
+		member(A, Atributos)),
+	forall(descartado(A),
+		 \+ member(A, Atributos)).
