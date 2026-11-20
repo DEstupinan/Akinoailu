@@ -1,52 +1,52 @@
 %% ============================================================
 %% CAPA DE ESTRATEGIA
-%% Selección de la mejor pregunta.
+%% Selección declarativa de la mejor siguiente pregunta.
 %% ============================================================
 
-%% mejor_pregunta_de(+Candidatos,+Total, -MejorAtributo)
-%  Elige la pregunta posible de menor distancia.
-mejor_pregunta(Candidatos,Total, MejorAtributo) :-
-	Total > 1,
-	findall(Dist - A,
-		pregunta_posible(Candidatos, Total, A, Dist),
-		Pares),
-	Pares \== [],
-	keysort(Pares, [_ - MejorAtributo|_]).
+%% mejor_pregunta(+Candidatos,+Respuestas,-MejorAtributo)
+%  Elige el atributo no preguntado que mejor reparte los candidatos.
+mejor_pregunta(Candidatos, Respuestas, MejorAtributo) :-
+    findall(Distancia-Atributo,
+        pregunta_posible(Candidatos, Respuestas, Atributo, Distancia),
+        Opciones),
+    Opciones \== [],
+    keysort(Opciones, [_-MejorAtributo|_]).
 
-%% pregunta_posible(+Candidatos, +Total, -Atributo, -Dist)
-%  Describe todas las preguntas válidas con su distancia.
-pregunta_posible(Candidatos, Total, Atributo, Dist) :-
-	atributos_de(Candidatos, Atributos),
-	member(Atributo, Atributos),
-	 \+ preguntado(Atributo),
-	distancia(Atributo, Candidatos, Total, Dist).
+%% pregunta_posible(+Candidatos,+Respuestas,-Atributo,-Distancia)
+%  Genera solo atributos útiles y todavía no preguntados.
+pregunta_posible(Candidatos, Respuestas, Atributo, Distancia) :-
+    atributos_unicos(Candidatos, Atributos),
+    member(Atributo, Atributos),
+    \+ atributo_preguntado(Atributo, Respuestas),
+    distancia_equilibrada(Atributo, Candidatos, Distancia).
 
-%% distancia(+Atributo, +Candidatos, +Total, -Dist)
-%  Dist = |N/Total - 0.5|. Falla si N = 0 o N = Total.
-distancia(Atributo, Candidatos, Total, Dist) :-
-	contar_con_atributo(Atributo, Candidatos, N),
-	N > 0,
-	N < Total,
-	Dist is abs(N/Total - 0.5).
+%% distancia_equilibrada(+Atributo,+Candidatos,-Distancia)
+%  Distancia respecto a una división ideal 50/50.
+%  Se excluyen atributos presentes en todos o en ninguno.
+distancia_equilibrada(Atributo, Candidatos, Distancia) :-
+    length(Candidatos, Total),
+    contar_con_atributo(Atributo, Candidatos, ConAtributo),
+    ConAtributo > 0,
+    ConAtributo < Total,
+    Distancia is abs((ConAtributo / Total) - 0.5).
 
-%% atributos_de(+Candidatos, -Atributos)
-%  Atributos únicos presentes en los candidatos.
-atributos_de(Candidatos, Atributos) :-
-	setof(A,
-		P^(member(P, Candidatos),
-			personaje(P, As),
-			member(A, As)),
-		Atributos).
+%% atributos_unicos(+Candidatos,-Atributos)
+%  Devuelve una lista ordenada y sin duplicados.
+atributos_unicos(Candidatos, Atributos) :-
+    setof(Atributo,
+        Personaje^AtributosPersonaje^(
+            member(Personaje, Candidatos),
+            personaje(Personaje, AtributosPersonaje),
+            member(Atributo, AtributosPersonaje)
+        ),
+        Atributos).
 
-%% contar_con_atributo(+Atributo, +Candidatos, -N)
-%  N = cuántos candidatos tienen el atributo.
-contar_con_atributo(Atributo, Candidatos, N) :-
-	 include(tiene_atributo(Atributo),
-		Candidatos,
-		Con),
-	length(Con, N).
+%% contar_con_atributo(+Atributo,+Candidatos,-Cantidad)
+contar_con_atributo(Atributo, Candidatos, Cantidad) :-
+    include(personaje_tiene_atributo(Atributo), Candidatos, Coincidentes),
+    length(Coincidentes, Cantidad).
 
-%% tiene_atributo(+Atributo, +Personaje)
-tiene_atributo(Atributo, P) :-
-	personaje(P, Atributos),
-	member(Atributo, Atributos).
+%% personaje_tiene_atributo(+Atributo,+Personaje)
+personaje_tiene_atributo(Atributo, Personaje) :-
+    personaje(Personaje, Atributos),
+    member(Atributo, Atributos).

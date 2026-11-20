@@ -1,24 +1,50 @@
 %% ============================================================
 %% CAPA DE ESTADO
-%% Única responsabilidad: gestionar las respuestas del usuario.
+%% Única responsabilidad: representar y validar las respuestas
+%% de una partida sin hechos globales ni estado compartido.
 %% ============================================================
 
-:- dynamic(confirmado/1).
-:- dynamic(descartado/1).
+%% iniciar_partida(-Respuestas)
+%  Crea el estado inicial de una partida.
+iniciar_partida([]).
 
-%% iniciar_partida
-%  Limpia el estado para una nueva partida.
-iniciar_partida :-
-    retractall(confirmado(_)),
-    retractall(descartado(_)).
+%% aplicar_respuesta(+Respuesta,+RespuestasActuales,-NuevasRespuestas)
+%  Respuesta es una estructura si(Atributo) o no(Atributo).
+%  La nueva respuesta se añade al principio de la lista.
+aplicar_respuesta(si(Atributo), RespuestasActuales, [si(Atributo)|RespuestasActuales]) :-
+    atributo_valido(Atributo),
+    no_esta_resuelta(Atributo, RespuestasActuales).
 
-%% responder_si(+Atributo)
-responder_si(A) :- assertz(confirmado(A)).
+aplicar_respuesta(no(Atributo), RespuestasActuales, [no(Atributo)|RespuestasActuales]) :-
+    atributo_valido(Atributo),
+    no_esta_resuelta(Atributo, RespuestasActuales).
 
-%% responder_no(+Atributo)
-responder_no(A) :- assertz(descartado(A)).
+%% atributo_valido(+Atributo)
+%  Solo admite atributos conocidos por el sistema.
+atributo_valido(Atributo) :-
+    personaje(_, Atributos),
+    member(Atributo, Atributos),
+    !.
 
-%% preguntado(+Atributo)
-%  Verdadero si el atributo ya se preguntó (con sí o con no).
-preguntado(A) :- confirmado(A).
-preguntado(A) :- descartado(A).
+%% no_esta_resuelta(+Atributo,+Respuestas)
+%  Impide respuestas contradictorias o repetidas para el mismo atributo.
+no_esta_resuelta(Atributo, Respuestas) :-
+    \+ member(si(Atributo), Respuestas),
+    \+ member(no(Atributo), Respuestas).
+
+%% respuesta_confirmada(+Atributo,+Respuestas)
+%  Verdadero si el usuario confirmó el atributo.
+respuesta_confirmada(Atributo, Respuestas) :-
+    member(si(Atributo), Respuestas).
+
+%% respuesta_descartada(+Atributo,+Respuestas)
+%  Verdadero si el usuario descartó el atributo.
+respuesta_descartada(Atributo, Respuestas) :-
+    member(no(Atributo), Respuestas).
+
+%% atributo_preguntado(+Atributo,+Respuestas)
+%  Verdadero si el atributo ya recibió una respuesta sí o no.
+atributo_preguntado(Atributo, Respuestas) :-
+    respuesta_confirmada(Atributo, Respuestas).
+atributo_preguntado(Atributo, Respuestas) :-
+    respuesta_descartada(Atributo, Respuestas).

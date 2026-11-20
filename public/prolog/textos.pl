@@ -3,6 +3,8 @@
 %% Única responsabilidad: traducir atributos a texto legible.
 %% ============================================================
 
+%% Los predicados de esta capa no forman parte del razonamiento.
+
 %% texto_pregunta(+Atributo, -Texto)
 texto_pregunta(Attr, Texto) :-
     ( atributo(Attr, Texto) -> true ; Texto = Attr ).
@@ -13,6 +15,7 @@ texto_pregunta(Attr, Texto) :-
 atributo(hombre,      '¿Es hombre?').
 atributo(mujer,       '¿Es mujer?').
 atributo(vivo,        '¿Está vivo?').
+atributo(muerto,      '¿Está muerto?').
 atributo(deportista,  '¿Es deportista?').
 atributo(cantante,    '¿Es cantante?').
 atributo(cientifico,  '¿Es científico?').

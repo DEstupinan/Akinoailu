@@ -1,30 +1,24 @@
 %% ============================================================
-%% CAPA DE LÓGICA PURA
-%% Motor de deducción. No sabe cómo se guarda el estado:
-%% solo usa confirmado/1, descartado/1 y personaje/2.
+%% CAPA DE LÓGICA
+%% Motor de deducción. Recibe el estado de una partida como
+%% argumento y no modifica hechos ni mantiene estado global.
 %% ============================================================
 
-%% candidatos(-Lista,-Total)
-%  Lista de personajes que cumplen las respuestas actuales.
-%  Total = número de candidatos actuales.
-%  Se materializa solo una vez por turno.
-candidatos(Lista, Total) :-
-	findall(P,
-		adivinar(P),
-		Lista),
-	length(Lista, Total).
+%% personajes_candidatos(+Respuestas,-Lista)
+%  Lista contiene los personajes compatibles con todas las respuestas.
+personajes_candidatos(Respuestas, Lista) :-
+    findall(Personaje,
+        ( personaje(Personaje, Atributos),
+          cumple_respuestas(Atributos, Respuestas)
+        ),
+        Lista).
 
-%% adivinar(?Personaje)
-%  Genera por backtracking los personajes que cumplen las respuestas.
-%  Llama a personaje/2 una sola vez por personaje.
-adivinar(P) :-
-	personaje(P, Atributos),
-	cumple_atributos(Atributos).
-
-%% cumple_atributos(+Atributos)
-%  Verdadero si los atributos cumplen todas las respuestas dadas.
-cumple_atributos(Atributos) :-
-	forall(confirmado(A),
-		member(A, Atributos)),
-	forall(descartado(A),
-		 \+ member(A, Atributos)).
+%% cumple_respuestas(+Atributos,+Respuestas)
+%  La relación triunfa si los atributos satisfacen cada respuesta.
+cumple_respuestas(_, []).
+cumple_respuestas(Atributos, [si(Atributo)|Restantes]) :-
+    member(Atributo, Atributos),
+    cumple_respuestas(Atributos, Restantes).
+cumple_respuestas(Atributos, [no(Atributo)|Restantes]) :-
+    \+ member(Atributo, Atributos),
+    cumple_respuestas(Atributos, Restantes).
