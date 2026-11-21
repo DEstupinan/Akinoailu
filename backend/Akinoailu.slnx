@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Akinoailu.Api/Akinoailu.Api.csproj" />
+  <Project Path="Akinoailu.Data/Akinoailu.Data.csproj" />
+  <Project Path="Akinoailu.Domain/Akinoailu.Domain.csproj" />
+  <Project Path="Akinoailu.Engine/Akinoailu.Engine.csproj" />
+  <Project Path="Akinoailu.Services/Akinoailu.Services.csproj" />
+</Solution>

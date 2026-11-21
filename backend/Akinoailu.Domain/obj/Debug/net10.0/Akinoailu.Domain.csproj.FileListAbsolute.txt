@@ -1,0 +1,12 @@
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\bin\Debug\net10.0\Akinoailu.Domain.deps.json
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\bin\Debug\net10.0\Akinoailu.Domain.dll
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\bin\Debug\net10.0\Akinoailu.Domain.pdb
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\Akinoailu.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\Akinoailu.Domain.AssemblyInfoInputs.cache
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\Akinoailu.Domain.AssemblyInfo.cs
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\Akinoailu.Domain.csproj.CoreCompileInputs.cache
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\Akinoailu.Domain.sourcelink.json
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\Akinoailu.Domain.dll
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\refint\Akinoailu.Domain.dll
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\Akinoailu.Domain.pdb
+C:\Users\danie\Documents\GitHub\Akinoailu\backend\Akinoailu.Domain\obj\Debug\net10.0\ref\Akinoailu.Domain.dll
