@@ -1,32 +1,30 @@
+%% ============================================================
+%% CAPA PÚBLICA / ORQUESTADOR 
+%% ============================================================
+
 :- module(interfaz, [
-    nueva_partida/1,
-    siguiente_accion/2,
-    registrar_respuesta/3
+    siguiente_accion/2
 ]).
 
-:- use_module(estado).
+:- use_module(logica).
 :- use_module(estrategia).
-:- use_module(datos).
-
-nueva_partida(Respuestas) :- estado:iniciar_partida(Respuestas).
+:- use_module(db).
 
 %% siguiente_accion(+Respuestas, -Accion)
+%  Accion = adivinar(Id, Nombre) | preguntar(Atributo) | sin_candidatos | sin_preguntas
 siguiente_accion(Respuestas, Accion) :-
-    % 1. Pedimos los agregados a la BD (solo números, no personajes)
-    datos:estadisticas_candidatos(Respuestas, Total, Conteos),
-    % 2. Decidimos el turno
+    % 1. Pedimos las estadísticas a la BD (¿cuántos quedan? ¿cómo se dividen?)
+    db:estadisticas_candidatos(Respuestas, Total, Conteos),
+    
+    % 2. Decidimos el turno con esos números
     decidir_accion(Total, Conteos, Respuestas, Accion).
 
 decidir_accion(0, _, _, sin_candidatos).
 decidir_accion(1, _, Respuestas, adivinar(Id, Nombre)) :-
-    % Si queda 1, pedimos el nombre
-    datos:obtener_unico_candidato(Respuestas, Id, Nombre).
+    db:obtener_unico_candidato(Respuestas, Id, Nombre).
 decidir_accion(Total, Conteos, Respuestas, Accion) :-
     Total > 1,
-    ( estrategia:mejor_pregunta(Total, Conteos, Respuestas, MejorAtributo)
-    -> Accion = preguntar(MejorAtributo)
-    ;  Accion = sin_preguntas
+    (   estrategia:mejor_pregunta(Total, Conteos, Respuestas, Atributo)
+    ->  Accion = preguntar(Atributo)
+    ;   Accion = sin_preguntas
     ).
-
-registrar_respuesta(Respuesta, Actuales, Nuevas) :-
-    estado:aplicar_respuesta(Respuesta, Actuales, Nuevas).
