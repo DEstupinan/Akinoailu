@@ -17,7 +17,7 @@ BEGIN;
 -- Dominio
 -- ------------------------------------------------------------
 INSERT INTO dominios (nombre)
-VALUES ('personajes');
+VALUES ('test');
 
 -- ------------------------------------------------------------
 -- Atributos del dominio personajes
@@ -35,7 +35,7 @@ CROSS JOIN unnest(ARRAY[
     'politico', 'jefe_de_estado',
     'pintor', 'premio_nobel'
 ]) AS a(nombre)
-WHERE d.nombre = 'personajes';
+WHERE d.nombre = 'test';
 
 -- ------------------------------------------------------------
 -- Personajes y sus atributos verdaderos
@@ -100,7 +100,7 @@ BEGIN
         SELECT 1
         FROM atributos a
         JOIN dominios d ON d.id = a.dominio_id
-        WHERE d.nombre = 'personajes'
+        WHERE d.nombre = 'test'
           AND a.nombre = v
     );
 
@@ -125,7 +125,7 @@ INSERT INTO entidades (dominio_id, nombre)
 SELECT d.id, s.nombre
 FROM seed_personajes s
 CROSS JOIN dominios d
-WHERE d.nombre = 'personajes';
+WHERE d.nombre = 'test';
 
 -- ------------------------------------------------------------
 -- Insertar únicamente relaciones positivas.
@@ -135,7 +135,7 @@ INSERT INTO entidad_atributo (atributo_id, entidad_id, valor)
 SELECT a.id, e.id, TRUE
 FROM seed_personajes s
 JOIN dominios d
-  ON d.nombre = 'personajes'
+  ON d.nombre = 'test'
 JOIN entidades e
   ON e.dominio_id = d.id
  AND e.nombre = s.nombre
@@ -156,18 +156,18 @@ BEGIN
     SELECT COUNT(*) INTO total_personajes
     FROM entidades e
     JOIN dominios d ON d.id = e.dominio_id
-    WHERE d.nombre = 'personajes';
+    WHERE d.nombre = 'test';
 
     SELECT COUNT(*) INTO total_atributos
     FROM atributos a
     JOIN dominios d ON d.id = a.dominio_id
-    WHERE d.nombre = 'personajes';
+    WHERE d.nombre = 'test';
 
     SELECT COUNT(*) INTO total_relaciones
     FROM entidad_atributo ea
     JOIN entidades e ON e.id = ea.entidad_id
     JOIN dominios d ON d.id = e.dominio_id
-    WHERE d.nombre = 'personajes';
+    WHERE d.nombre = 'test';
 
     RAISE NOTICE 'Personajes insertados: %', total_personajes;
     RAISE NOTICE 'Atributos insertados: %', total_atributos;

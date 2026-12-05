@@ -1,8 +1,10 @@
+```yaml
 services:
   db:
     image: postgres:17-alpine
     container_name: akinoailu-postgres
     restart: unless-stopped
+    command: ["postgres", "-c", "listen_addresses=*"]
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -20,3 +22,4 @@ services:
 
 volumes:
   postgres_data:
+```

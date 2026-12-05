@@ -1,3 +1,4 @@
+
 %% ============================================================
 %% CAPA DE DATOS - db.pl
 %% Modelo cerrado: ausencia de relación = NO.
@@ -17,15 +18,20 @@
 
 con_conexion_odbc(Cx) :-
     odbc_connect('akinoailu_dsn', Cx,
-        [ user('akinoailu_app'),
-          password('akinoailu_local_password'),
-          open(multiple)
+        [
+            user('akinoailu_app'),
+            password('akinoailu_local_password'),
+            open(multiple)
         ]).
 
 ejecutar_consulta(Cx, SQL, Params, Filas) :-
     setup_call_cleanup(
         odbc_prepare(Cx, SQL, [default, default], Stmt),
-        findall(Fila, odbc_execute(Stmt, Params, Fila), Filas),
+        findall(
+            Fila,
+            odbc_execute(Stmt, Params, Fila),
+            Filas
+        ),
         odbc_free_statement(Stmt)
     ).
 
@@ -75,51 +81,70 @@ cte_candidatos(SQL) :-
         ')'
     ], ' ', SQL).
 
-sql_total(SQL) :-
-    cte_candidatos(CTE),
-    atomic_list_concat(
-        [CTE, 'SELECT COUNT(*) FROM candidatos'],
-        ' ', SQL
-    ).
-
 %% ============================================================
-%% CUENTAS
+%% ESTADÍSTICAS COMBINADAS
 %%
-%% Para cada atributo de personajes:
-%%   Si = candidatos con relación TRUE.
-%%   No = Total - Si.
+%% Calcula en una sola consulta:
+%%   - Total de candidatos.
+%%   - Cantidad de candidatos con cada atributo (SÍ).
+%%   - Cantidad de candidatos sin cada atributo (NO).
 %%
 %% Solo devuelve atributos que dividen a los candidatos:
 %%   0 < Si < Total.
 %%
-%% Esto excluye automáticamente atributos ya respondidos:
-%% después de un SÍ, Si = Total; después de un NO, Si = 0.
+%% La CTE candidatos se reutiliza para el total y los positivos.
 %% ============================================================
 
-sql_cuentas(SQL) :-
+sql_estadisticas(SQL) :-
     cte_candidatos(CTE),
     atomic_list_concat([
         CTE,
-        'SELECT a.nombre,',
-        '       COUNT(ea.entidad_id) AS n_si,',
-        '       COUNT(*) - COUNT(ea.entidad_id) AS n_no',
-        'FROM candidatos c',
-        'CROSS JOIN dom d',
-        'JOIN atributos a ON a.dominio_id = d.id',
-        'LEFT JOIN entidad_atributo ea',
-        '  ON ea.entidad_id = c.id',
-        ' AND ea.atributo_id = a.id',
-        ' AND ea.valor IS TRUE',
-        'GROUP BY a.id, a.nombre',
-        'HAVING COUNT(ea.entidad_id) > 0',
-        '   AND COUNT(ea.entidad_id) < COUNT(*)'
+
+        ', total AS (',
+        '   SELECT COUNT(*) AS n',
+        '   FROM candidatos',
+        '), positivos AS (',
+        '   SELECT ea.atributo_id, COUNT(*) AS n_si',
+        '   FROM candidatos c',
+        '   JOIN entidad_atributo ea',
+        '     ON ea.entidad_id = c.id',
+        '    AND ea.valor IS TRUE',
+        '   GROUP BY ea.atributo_id',
+        '), cuentas AS (',
+        '   SELECT a.nombre,',
+        '          COALESCE(p.n_si, 0) AS n_si,',
+        '          t.n - COALESCE(p.n_si, 0) AS n_no',
+        '   FROM dom d',
+        '   JOIN atributos a ON a.dominio_id = d.id',
+        '   CROSS JOIN total t',
+        '   LEFT JOIN positivos p ON p.atributo_id = a.id',
+        '   WHERE COALESCE(p.n_si, 0) > 0',
+        '     AND COALESCE(p.n_si, 0) < t.n',
+        ')',
+
+        'SELECT t.n,',
+        '       (c.nombre IS NULL)::int,',
+        '       c.nombre,',
+        '       COALESCE(c.n_si, 0),',
+        '       COALESCE(c.n_no, 0)',
+        'FROM total t',
+        'LEFT JOIN cuentas c ON TRUE'
+
     ], ' ', SQL).
+
+%% ============================================================
+%% CONSULTA DE CANDIDATO ÚNICO
+%% ============================================================
 
 sql_unico(SQL) :-
     cte_candidatos(CTE),
     atomic_list_concat(
-        [CTE, 'SELECT id, nombre FROM candidatos LIMIT 1'],
-        ' ', SQL
+        [
+            CTE,
+            'SELECT id, nombre FROM candidatos LIMIT 1'
+        ],
+        ' ',
+        SQL
     ).
 
 %% ============================================================
@@ -128,32 +153,80 @@ sql_unico(SQL) :-
 
 estadisticas_candidatos(Respuestas, Total, Cuentas) :-
     parametros(Respuestas, Params),
-    sql_total(SqlTotal),
-    sql_cuentas(SqlCuentas),
+    sql_estadisticas(SQL),
+
     setup_call_cleanup(
         con_conexion_odbc(Cx),
-        ( ejecutar_consulta(Cx, SqlTotal, Params, [row(Total)]),
-          ejecutar_consulta(Cx, SqlCuentas, Params, Filas),
-          maplist(fila_a_cuenta, Filas, Cuentas)
+
+        (
+            ejecutar_consulta(
+                Cx,
+                SQL,
+                Params,
+                Filas
+            ),
+
+            filas_a_estadisticas(
+                Filas,
+                Total,
+                Cuentas
+            )
         ),
-        odbc_disconnect(Cx)
-    ).
 
-fila_a_cuenta(row(Nombre, Si, No), cuenta(Atributo, Si, No)) :-
-    atom_string(Atributo, Nombre).
-
-obtener_unico_candidato(Respuestas, Id, Nombre) :-
-    parametros(Respuestas, Params),
-    sql_unico(Sql),
-    setup_call_cleanup(
-        con_conexion_odbc(Cx),
-        once(ejecutar_consulta(Cx, Sql, Params, [row(Id, Nombre)|_])),
         odbc_disconnect(Cx)
     ).
 
 %% ============================================================
-%% PARÁMETROS: arrays PostgreSQL de atributos SÍ y NO.
-%% Se escapan comillas y barras invertidas para no romper el array.
+%% CONVERSIÓN DE RESULTADOS
+%% ============================================================
+
+filas_a_estadisticas(
+    [row(Total, _, _, _, _)|Filas],
+    Total,
+    Cuentas
+) :-
+    findall(
+        row(Nombre, Si, No),
+        member(row(_, 0, Nombre, Si, No), Filas),
+        FilasCuentas
+    ),
+    maplist(fila_a_cuenta, FilasCuentas, Cuentas).
+
+fila_a_cuenta(
+    row(Nombre, Si, No),
+    cuenta(Atributo, Si, No)
+) :-
+    atom_string(Atributo, Nombre).
+
+%% ============================================================
+%% OBTENER CANDIDATO ÚNICO
+%% ============================================================
+
+obtener_unico_candidato(Respuestas, Id, Nombre) :-
+    parametros(Respuestas, Params),
+    sql_unico(SQL),
+
+    setup_call_cleanup(
+        con_conexion_odbc(Cx),
+
+        (
+            ejecutar_consulta(
+                Cx,
+                SQL,
+                Params,
+                Filas
+            ),
+            Filas = [row(Id, Nombre)|_]
+        ),
+
+        odbc_disconnect(Cx)
+    ).
+
+%% ============================================================
+%% PARÁMETROS: ARRAYS POSTGRESQL DE ATRIBUTOS SÍ Y NO
+%%
+%% Se escapan comillas y barras invertidas para no romper
+%% la representación del array de PostgreSQL.
 %% ============================================================
 
 parametros(Respuestas, [SiArr, NoArr]) :-
@@ -169,7 +242,11 @@ lista_pg(Atributos, Arr) :-
 
 elemento_pg(Atributo, Elemento) :-
     atom_chars(Atributo, Caracteres),
-    maplist(escapar_caracter_array, Caracteres, Partes),
+    maplist(
+        escapar_caracter_array,
+        Caracteres,
+        Partes
+    ),
     append(Partes, Escapados),
     atom_chars(Contenido, Escapados),
     format(atom(Elemento), '"~w"', [Contenido]).
