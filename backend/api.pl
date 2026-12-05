@@ -12,50 +12,42 @@
 :- http_handler(root(api/siguiente), manejar_siguiente, [method(post)]).
 
 iniciar_api(Puerto) :-
-	http_server(http_dispatch,
-		[port(Puerto)]).
+    http_server(http_dispatch, [port(Puerto)]).
 
 %% Contrato: POST {"respuestas":[{"atributo":"hombre","valor":"si|no"}]}
 manejar_siguiente(Request) :-
-	catch(procesar(Request),
-		Error,
-		responder_error(Error)).
+    catch(procesar(Request), Error, responder_error(Error)).
 
 procesar(Request) :-
-	http_read_json_dict(Request, DictIn),
-	(get_dict(respuestas, DictIn, Lista),
-		is_list(Lista),
-		maplist(json_a_respuesta, Lista, Respuestas) ->
-	true;
-	throw(peticion_invalida)),
-	(siguiente_accion(Respuestas, Accion) ->
-	accion_a_json(Accion, Json),
-		reply_json_dict(Json);
-	throw(motor_sin_respuesta)).
+    http_read_json_dict(Request, DictIn),
+    (   get_dict(respuestas, DictIn, Lista),
+        is_list(Lista),
+        maplist(json_a_respuesta, Lista, Respuestas)
+    ->  true
+    ;   throw(peticion_invalida)
+    ),
+    (   siguiente_accion(Respuestas, Accion)
+    ->  accion_a_json(Accion, Json),
+        reply_json_dict(Json)
+    ;   throw(motor_sin_respuesta)
+    ).
 
-%% 400 si la petición es mala, 500 si falla el motor (visible en consola).
 responder_error(peticion_invalida) :-
-	!,
-	reply_json_dict(_{
-			tipo : "error",
-			mensaje : "Petición inválida"
-			},
-		[status(400)]).
+    !,
+    reply_json_dict(_{tipo:"error", mensaje:"Petición inválida"}, [status(400)]).
 responder_error(Error) :-
-	print_message(error, Error),
-	reply_json_dict(_{
-			tipo : "error",
-			mensaje : "Error en el motor lógico"
-			},
-		[status(500)]).
+    print_message(error, Error),
+    reply_json_dict(_{tipo:"error", mensaje:"Error en el motor lógico"}, [status(500)]).
 
-%% ---------------- Mappers ----------------
 json_a_respuesta(D, R) :-
-	get_dict(atributo, D, AS),
-	get_dict(valor, D, VS),
-	atom_string(A, AS),
-	atom_string(V, VS),
-	valor_respuesta(V, A, R).
+    is_dict(D),
+    get_dict(atributo, D, AS),
+    get_dict(valor, D, VS),
+    string(AS),
+    string(VS),
+    atom_string(A, AS),
+    atom_string(V, VS),
+    valor_respuesta(V, A, R).
 
 valor_respuesta(si, A, si(A)).
 valor_respuesta(no, A, no(A)).

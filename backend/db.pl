@@ -1,5 +1,6 @@
 %% ============================================================
 %% CAPA DE DATOS - db.pl
+%% Modelo cerrado: ausencia de relación = NO.
 %% ============================================================
 
 :- module(db, [
@@ -7,7 +8,6 @@
     obtener_unico_candidato/3
 ]).
 
-:- use_module(library(apply)).
 :- use_module(library(lists)).
 :- use_module(library(odbc)).
 
@@ -24,58 +24,103 @@ con_conexion_odbc(Cx) :-
 
 ejecutar_consulta(Cx, SQL, Params, Filas) :-
     setup_call_cleanup(
-        odbc_prepare(Cx, SQL, [default, default],Stmt),
+        odbc_prepare(Cx, SQL, [default, default], Stmt),
         findall(Fila, odbc_execute(Stmt, Params, Fila), Filas),
-        odbc_free_statement(Stmt)).
+        odbc_free_statement(Stmt)
+    ).
 
 %% ============================================================
-%% SQL (dominio 'personajes' hardcodeado)
+%% CANDIDATOS
+%%
+%% Parámetros:
+%%   1. Atributos respondidos SÍ.
+%%   2. Atributos respondidos NO.
+%%
+%% Modelo cerrado:
+%%   SÍ -> debe existir una relación TRUE.
+%%   NO -> no debe existir una relación TRUE.
 %% ============================================================
 
-cte_candidatos(Sql) :-
+cte_candidatos(SQL) :-
     atomic_list_concat([
-        'WITH candidatos AS (',
+        'WITH dom AS (',
+        '  SELECT id FROM dominios WHERE nombre = ''personajes''',
+        '), candidatos AS (',
         '  SELECT e.id, e.nombre',
         '  FROM entidades e',
-        '  JOIN dominios d ON d.id = e.dominio_id',
-        '  WHERE d.nombre = ''personajes''',          % <-- hardcodeado
-        '    AND NOT EXISTS (',
-        '      SELECT 1 FROM entidad_atributo ea',
-        '      JOIN atributos a ON a.id = ea.atributo_id',
-        '      WHERE ea.entidad_id = e.id',
-        '        AND a.dominio_id = e.dominio_id',
-        '        AND NOT ea.valor',
-        '        AND a.nombre = ANY(?::text[]))',
-        '    AND NOT EXISTS (',
-        '      SELECT 1 FROM entidad_atributo ea',
-        '      JOIN atributos a ON a.id = ea.atributo_id',
-        '      WHERE ea.entidad_id = e.id',
-        '        AND a.dominio_id = e.dominio_id',
-        '        AND ea.valor',
-        '        AND a.nombre = ANY(?::text[]))',
+        '  JOIN dom d ON d.id = e.dominio_id',
+        '  WHERE NOT EXISTS (',
+        '    SELECT 1',
+        '    FROM atributos a',
+        '    WHERE a.dominio_id = e.dominio_id',
+        '      AND a.nombre = ANY(?::text[])',
+        '      AND NOT EXISTS (',
+        '        SELECT 1',
+        '        FROM entidad_atributo ea',
+        '        WHERE ea.entidad_id = e.id',
+        '          AND ea.atributo_id = a.id',
+        '          AND ea.valor IS TRUE',
+        '      )',
+        '  )',
+        '  AND NOT EXISTS (',
+        '    SELECT 1',
+        '    FROM atributos a',
+        '    JOIN entidad_atributo ea',
+        '      ON ea.atributo_id = a.id',
+        '     AND ea.entidad_id = e.id',
+        '    WHERE a.dominio_id = e.dominio_id',
+        '      AND a.nombre = ANY(?::text[])',
+        '      AND ea.valor IS TRUE',
+        '  )',
         ')'
-    ], ' ', Sql).
+    ], ' ', SQL).
 
-sql_total(Sql) :-
-    cte_candidatos(C),
-    atomic_list_concat([C, 'SELECT count(*) FROM candidatos'], ' ', Sql).
+sql_total(SQL) :-
+    cte_candidatos(CTE),
+    atomic_list_concat(
+        [CTE, 'SELECT COUNT(*) FROM candidatos'],
+        ' ', SQL
+    ).
 
-sql_cuentas(Sql) :-
-    cte_candidatos(C),
+%% ============================================================
+%% CUENTAS
+%%
+%% Para cada atributo de personajes:
+%%   Si = candidatos con relación TRUE.
+%%   No = Total - Si.
+%%
+%% Solo devuelve atributos que dividen a los candidatos:
+%%   0 < Si < Total.
+%%
+%% Esto excluye automáticamente atributos ya respondidos:
+%% después de un SÍ, Si = Total; después de un NO, Si = 0.
+%% ============================================================
+
+sql_cuentas(SQL) :-
+    cte_candidatos(CTE),
     atomic_list_concat([
-        C,
+        CTE,
         'SELECT a.nombre,',
-        '       count(*) FILTER (WHERE ea.valor)     AS n_si,',
-        '       count(*) FILTER (WHERE NOT ea.valor) AS n_no',
+        '       COUNT(ea.entidad_id) AS n_si,',
+        '       COUNT(*) - COUNT(ea.entidad_id) AS n_no',
         'FROM candidatos c',
-        'JOIN entidad_atributo ea ON ea.entidad_id = c.id',
-        'JOIN atributos a ON a.id = ea.atributo_id',
-        'GROUP BY a.nombre'
-    ], ' ', Sql).
+        'CROSS JOIN dom d',
+        'JOIN atributos a ON a.dominio_id = d.id',
+        'LEFT JOIN entidad_atributo ea',
+        '  ON ea.entidad_id = c.id',
+        ' AND ea.atributo_id = a.id',
+        ' AND ea.valor IS TRUE',
+        'GROUP BY a.id, a.nombre',
+        'HAVING COUNT(ea.entidad_id) > 0',
+        '   AND COUNT(ea.entidad_id) < COUNT(*)'
+    ], ' ', SQL).
 
-sql_unico(Sql) :-
-    cte_candidatos(C),
-    atomic_list_concat([C, 'SELECT id, nombre FROM candidatos LIMIT 1'], ' ', Sql).
+sql_unico(SQL) :-
+    cte_candidatos(CTE),
+    atomic_list_concat(
+        [CTE, 'SELECT id, nombre FROM candidatos LIMIT 1'],
+        ' ', SQL
+    ).
 
 %% ============================================================
 %% API PÚBLICA
@@ -89,8 +134,10 @@ estadisticas_candidatos(Respuestas, Total, Cuentas) :-
         con_conexion_odbc(Cx),
         ( ejecutar_consulta(Cx, SqlTotal, Params, [row(Total)]),
           ejecutar_consulta(Cx, SqlCuentas, Params, Filas),
-          maplist(fila_a_cuenta, Filas, Cuentas) ),
-        odbc_disconnect(Cx)).
+          maplist(fila_a_cuenta, Filas, Cuentas)
+        ),
+        odbc_disconnect(Cx)
+    ).
 
 fila_a_cuenta(row(Nombre, Si, No), cuenta(Atributo, Si, No)) :-
     atom_string(Atributo, Nombre).
@@ -101,10 +148,12 @@ obtener_unico_candidato(Respuestas, Id, Nombre) :-
     setup_call_cleanup(
         con_conexion_odbc(Cx),
         once(ejecutar_consulta(Cx, Sql, Params, [row(Id, Nombre)|_])),
-        odbc_disconnect(Cx)).
+        odbc_disconnect(Cx)
+    ).
 
 %% ============================================================
-%% PARÁMETROS (solo 2 arrays: sí y no)
+%% PARÁMETROS: arrays PostgreSQL de atributos SÍ y NO.
+%% Se escapan comillas y barras invertidas para no romper el array.
 %% ============================================================
 
 parametros(Respuestas, [SiArr, NoArr]) :-
@@ -114,5 +163,17 @@ parametros(Respuestas, [SiArr, NoArr]) :-
     lista_pg(No, NoArr).
 
 lista_pg(Atributos, Arr) :-
-    atomic_list_concat(Atributos, ',', Interior),
+    maplist(elemento_pg, Atributos, Elementos),
+    atomic_list_concat(Elementos, ',', Interior),
     format(atom(Arr), '{~w}', [Interior]).
+
+elemento_pg(Atributo, Elemento) :-
+    atom_chars(Atributo, Caracteres),
+    maplist(escapar_caracter_array, Caracteres, Partes),
+    append(Partes, Escapados),
+    atom_chars(Contenido, Escapados),
+    format(atom(Elemento), '"~w"', [Contenido]).
+
+escapar_caracter_array('"', ['\\', '"']) :- !.
+escapar_caracter_array('\\', ['\\', '\\']) :- !.
+escapar_caracter_array(Caracter, [Caracter]).

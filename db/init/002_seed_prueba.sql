@@ -1,48 +1,52 @@
 -- ============================================================
--- 002_seed_prueba.sql - 30 personajes x 20 atributos (pruebas)
+-- 002_seed_prueba.sql - Datos de prueba de Akinoailu
 -- ============================================================
--- Seed COMPLETO: cada personaje recibe una fila por cada atributo,
--- TRUE si está en su lista de verdaderos y FALSE en caso contrario.
--- Así, para estos 30, no hay "desconocidos": si el usuario responde
--- con sinceridad, el personaje nunca se elimina por error.
+-- 30 personajes y 20 atributos.
+--
+-- Este seed está pensado para ejecutarse después de 001_esquema.sql
+-- sobre una base de datos nueva.
+--
+-- MODELO CERRADO:
+--   - Se insertan únicamente relaciones verdaderas.
+--   - La ausencia de una relación representa NO.
 -- ============================================================
 
+BEGIN;
+
+-- ------------------------------------------------------------
+-- Dominio
+-- ------------------------------------------------------------
 INSERT INTO dominios (nombre)
 VALUES ('personajes');
 
 -- ------------------------------------------------------------
--- Atributos del dominio 'personajes'
--- Significado de los nombres ambiguos:
---   americano           -> nacido en el continente americano
---   africano_o_asiatico -> nacido en África o Asia
---   nacido_antes_de_1900
+-- Atributos del dominio personajes
 -- ------------------------------------------------------------
 INSERT INTO atributos (dominio_id, nombre)
 SELECT d.id, a.nombre
-FROM dominios d,
-     unnest(ARRAY[
-        'hombre', 'vivo',
-        'europeo', 'americano', 'africano_o_asiatico', 'hispanohablante',
-        'nacido_antes_de_1900',
-        'deportista', 'futbolista', 'tenista',
-        'cantante', 'compositor', 'actor',
-        'escritor', 'cientifico', 'fisico',
-        'politico', 'jefe_de_estado',
-        'pintor', 'premio_nobel'
-     ]) AS a(nombre)
+FROM dominios d
+CROSS JOIN unnest(ARRAY[
+    'hombre', 'vivo',
+    'europeo', 'americano', 'africano_o_asiatico', 'hispanohablante',
+    'nacido_antes_de_1900',
+    'deportista', 'futbolista', 'tenista',
+    'cantante', 'compositor', 'actor',
+    'escritor', 'cientifico', 'fisico',
+    'politico', 'jefe_de_estado',
+    'pintor', 'premio_nobel'
+]) AS a(nombre)
 WHERE d.nombre = 'personajes';
 
 -- ------------------------------------------------------------
--- Personajes y SOLO sus atributos verdaderos.
--- (Los falsos se generan solos más abajo, sin riesgo de olvidos.)
+-- Personajes y sus atributos verdaderos
 -- ------------------------------------------------------------
 CREATE TEMP TABLE seed_personajes (
-    nombre     TEXT,
-    verdaderos TEXT[]
-);
+    nombre      TEXT PRIMARY KEY,
+    verdaderos  TEXT[] NOT NULL
+) ON COMMIT DROP;
 
 INSERT INTO seed_personajes (nombre, verdaderos) VALUES
--- Futbolistas y deportistas (pares casi idénticos a propósito)
+-- Deportes
 ('Lionel Messi',            ARRAY['hombre','vivo','americano','hispanohablante','deportista','futbolista']),
 ('Cristiano Ronaldo',       ARRAY['hombre','vivo','europeo','deportista','futbolista']),
 ('Diego Maradona',          ARRAY['hombre','americano','hispanohablante','deportista','futbolista']),
@@ -80,36 +84,42 @@ INSERT INTO seed_personajes (nombre, verdaderos) VALUES
 ('Meryl Streep',            ARRAY['vivo','americano','actor']);
 
 -- ------------------------------------------------------------
--- COMPROBACIONES (si fallan, la inicialización se aborta)
+-- Validar que todos los atributos declarados existen.
 -- ------------------------------------------------------------
 DO $$
 DECLARE
-    malos TEXT;
-    total INT;
-    distintos INT;
+    atributos_invalidos TEXT;
+    total_personajes INT;
+    personajes_distintos INT;
 BEGIN
-    -- 1. Ningún verdadero puede ser un atributo que no existe (typos).
-    SELECT string_agg(DISTINCT v, ', ') INTO malos
-    FROM seed_personajes s, unnest(s.verdaderos) AS v
-    WHERE v NOT IN (SELECT nombre FROM atributos);
-    IF malos IS NOT NULL THEN
-        RAISE EXCEPTION 'Atributos inexistentes en el seed: %', malos;
+    SELECT string_agg(DISTINCT v, ', ')
+    INTO atributos_invalidos
+    FROM seed_personajes s
+    CROSS JOIN LATERAL unnest(s.verdaderos) AS v
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM atributos a
+        JOIN dominios d ON d.id = a.dominio_id
+        WHERE d.nombre = 'personajes'
+          AND a.nombre = v
+    );
+
+    IF atributos_invalidos IS NOT NULL THEN
+        RAISE EXCEPTION 'Atributos inexistentes en el seed: %',
+            atributos_invalidos;
     END IF;
 
-    -- 2. No puede haber dos personajes con exactamente los mismos
-    --    atributos: serían imposibles de distinguir.
-    SELECT count(*), count(DISTINCT (SELECT array_agg(x ORDER BY x)
-                                     FROM unnest(verdaderos) AS x))
-      INTO total, distintos
+    SELECT COUNT(*), COUNT(DISTINCT nombre)
+    INTO total_personajes, personajes_distintos
     FROM seed_personajes;
-    IF total <> distintos THEN
-        RAISE EXCEPTION 'Hay personajes indistinguibles en el seed (% de %)',
-                        total - distintos, total;
+
+    IF total_personajes <> personajes_distintos THEN
+        RAISE EXCEPTION 'Hay nombres de personajes duplicados en el seed';
     END IF;
 END $$;
 
 -- ------------------------------------------------------------
--- Inserción real
+-- Insertar entidades
 -- ------------------------------------------------------------
 INSERT INTO entidades (dominio_id, nombre)
 SELECT d.id, s.nombre
@@ -117,11 +127,51 @@ FROM seed_personajes s
 CROSS JOIN dominios d
 WHERE d.nombre = 'personajes';
 
--- Una fila por (personaje, atributo): TRUE si está en su lista, FALSE si no.
+-- ------------------------------------------------------------
+-- Insertar únicamente relaciones positivas.
+-- No se insertan filas FALSE.
+-- ------------------------------------------------------------
 INSERT INTO entidad_atributo (atributo_id, entidad_id, valor)
-SELECT a.id, e.id, (a.nombre = ANY (s.verdaderos))
+SELECT a.id, e.id, TRUE
 FROM seed_personajes s
-JOIN entidades e ON e.nombre = s.nombre
-JOIN atributos a ON a.dominio_id = e.dominio_id;
+JOIN dominios d
+  ON d.nombre = 'personajes'
+JOIN entidades e
+  ON e.dominio_id = d.id
+ AND e.nombre = s.nombre
+CROSS JOIN LATERAL unnest(s.verdaderos) AS v(nombre)
+JOIN atributos a
+  ON a.dominio_id = d.id
+ AND a.nombre = v.nombre;
 
-DROP TABLE seed_personajes;
+-- ------------------------------------------------------------
+-- Resumen de los datos insertados
+-- ------------------------------------------------------------
+DO $$
+DECLARE
+    total_personajes INT;
+    total_atributos INT;
+    total_relaciones INT;
+BEGIN
+    SELECT COUNT(*) INTO total_personajes
+    FROM entidades e
+    JOIN dominios d ON d.id = e.dominio_id
+    WHERE d.nombre = 'personajes';
+
+    SELECT COUNT(*) INTO total_atributos
+    FROM atributos a
+    JOIN dominios d ON d.id = a.dominio_id
+    WHERE d.nombre = 'personajes';
+
+    SELECT COUNT(*) INTO total_relaciones
+    FROM entidad_atributo ea
+    JOIN entidades e ON e.id = ea.entidad_id
+    JOIN dominios d ON d.id = e.dominio_id
+    WHERE d.nombre = 'personajes';
+
+    RAISE NOTICE 'Personajes insertados: %', total_personajes;
+    RAISE NOTICE 'Atributos insertados: %', total_atributos;
+    RAISE NOTICE 'Relaciones positivas insertadas: %', total_relaciones;
+END $$;
+
+COMMIT;
