@@ -36,8 +36,8 @@ export function useAkinoailu() {
     obtenerAccion([]);
   }, [obtenerAccion]);
 
-  const responder = useCallback((atributo, valor) => {
-    const nuevasRespuestas = [...respuestas, { atributo, valor }];
+  const responder = useCallback((clave, valor) => {
+    const nuevasRespuestas = [...respuestas, { clave, valor }];
     setRespuestas(nuevasRespuestas);
     obtenerAccion(nuevasRespuestas);
   }, [respuestas, obtenerAccion]);
