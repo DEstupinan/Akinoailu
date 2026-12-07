@@ -173,8 +173,8 @@ WHERE d.nombre = 'test';
 -- Insertar únicamente relaciones positivas.
 -- No se insertan filas FALSE.
 -- ------------------------------------------------------------
-INSERT INTO entidad_atributo (atributo_id, entidad_id, valor)
-SELECT a.id, e.id, TRUE
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+SELECT a.id, e.id
 FROM seed_personajes s
 JOIN dominios d
   ON d.nombre = 'test'
