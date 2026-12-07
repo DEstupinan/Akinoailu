@@ -1,8 +1,8 @@
-export function QuestionPanel({ atributo, onAnswer }) {
+export function QuestionPanel({ pregunta, onAnswer }) {
   return (
     <>
       <p className="eyebrow">Pregunta actual</p>
-      <h2>¿Tiene el atributo <strong>{atributo}</strong>?</h2>
+      <h2>{pregunta}</h2>
       <div className="answer-actions">
         <button className="answer-button answer-button--yes" onClick={() => onAnswer('si')}>
           Sí
