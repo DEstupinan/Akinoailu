@@ -5,7 +5,7 @@
 
 CREATE TABLE dominios (
     id      SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nombre  TEXT NOT NULL UNIQUE
+    nombre  TEXT NOT NULL CHECK (btrim(nombre) <> '') UNIQUE
 );
 
 -- popularidad se conserva como dato disponible para usos futuros.
@@ -13,9 +13,9 @@ CREATE TABLE dominios (
 CREATE TABLE entidades (
     id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     dominio_id  SMALLINT NOT NULL REFERENCES dominios(id),
-    nombre      TEXT NOT NULL,
-    categoria   TEXT NOT NULL,
-    popularidad INTEGER NOT NULL
+    nombre      TEXT NOT NULL CHECK (btrim(nombre) <> ''),
+    categoria   TEXT NOT NULL CHECK (btrim(categoria) <> ''),
+    popularidad INTEGER NOT NULL CHECK (popularidad BETWEEN 0 AND 100)
 );
 
 -- Índice único funcional: PostgreSQL no permite expresiones dentro
@@ -28,8 +28,8 @@ CREATE UNIQUE INDEX uq_entidades_nombre
 CREATE TABLE atributos (
     id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     dominio_id  SMALLINT NOT NULL REFERENCES dominios(id),
-    nombre      TEXT NOT NULL,
-    pregunta    TEXT NOT NULL,
+    nombre      TEXT NOT NULL CHECK (btrim(nombre) <> ''),
+    pregunta    TEXT NOT NULL CHECK (btrim(pregunta) <> ''),
     UNIQUE (dominio_id, nombre)
 );
 
