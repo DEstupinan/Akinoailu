@@ -2377,7 +2377,7 @@ INSERT INTO atributos (id, dominio_id, nombre, pregunta) OVERRIDING SYSTEM VALUE
 VALUES
 (1, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_persona_real', '¿Es una persona real que existe o existió?'),
 (2, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_personaje_ficticio', '¿Es un personaje ficticio?'),
-(4, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_humano', '¿Es humano o tiene apariencia humana?'),
+(4, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_humano', '¿Es un ser humano?'),
 (5, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_animal', '¿Es un animal o un personaje basado en un animal?'),
 (6, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_ser_sobrenatural', '¿Es un ser sobrenatural?'),
 (7, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_deidad', '¿Es una deidad o un dios?'),
@@ -2389,7 +2389,7 @@ VALUES
 (13, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_adulto', '¿Se le representa normalmente como adulto?'),
 (14, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_menor', '¿Se le representa normalmente como niño o adolescente?'),
 (16, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_historico', '¿Es una figura histórica?'),
-(17, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_famoso_internet', '¿Es conocido principalmente por internet?'),
+(17, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_famoso_internet', '¿Es conocido principalmente por su actividad o presencia en internet?'),
 (19, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_anime', '¿Aparece en un anime?'),
 (20, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_manga', '¿Aparece en un manga?'),
 (21, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_animacion', '¿Aparece en una obra de animación?'),
@@ -2397,7 +2397,7 @@ VALUES
 (23, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_pelicula', '¿Aparece en una película?'),
 (24, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_videojuego', '¿Aparece en un videojuego?'),
 (25, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_comic', '¿Aparece en un cómic o historieta?'),
-(26, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_libro', '¿Aparece en un libro o novela?'),
+(26, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_libro', '¿Aparece en una obra publicada en formato de libro?'),
 (27, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_mitologia', '¿Pertenece a la mitología o al folclore?'),
 (28, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_obra_teatral', '¿Está asociado principalmente al teatro?'),
 (30, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_franquicia', '¿Forma parte de una franquicia con varias obras?'),
@@ -2447,7 +2447,7 @@ VALUES
 (76, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_delincuente', '¿Es conocido por cometer delitos o ser criminal?'),
 (77, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_prisionero', '¿Ha estado encarcelado o cautivo en su historia o biografía?'),
 (90, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'lleva_gafas', '¿Lleva gafas de forma característica?'),
-(91, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'tiene_barba', '¿Tiene barba o bigote característico?'),
+(91, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'tiene_barba', '¿Tiene barba característica?'),
 (94, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_calvo', '¿Es calvo o tiene muy poco pelo?'),
 (96, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'tiene_cicatriz', '¿Tiene una cicatriz característica?'),
 (101, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'puede_volar', '¿Puede volar?'),
@@ -2468,7 +2468,7 @@ VALUES
 (128, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'ambientado_misterio', '¿El misterio o la investigación son centrales en su historia?'),
 (129, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'tiene_identidad_secreta', '¿Tiene una identidad secreta?'),
 (130, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'busca_venganza', '¿La venganza es una motivación importante para él o ella?'),
-(132, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_personaje_principal_anime_manga', '¿Es un personaje principal en una serie de anime o manga?'),
+(132, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_personaje_principal_anime_manga', '¿Tiene un papel principal en una obra de anime o manga?'),
 (1168, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_personaje_secundario_anime', '¿Tiene un papel secundario en algún anime?'),
 (1171, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_estudiante', '¿Es estudiante?'),
 (1172, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_vampiro', '¿Es un vampiro?'),
@@ -2600,7 +2600,7 @@ VALUES
 (1848, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_jedi', '¿Fue entrenado como Jedi?'),
 (1853, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_mutante', '¿Es un mutante del universo Marvel?'),
 (1854, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_cuento_folclorico', '¿Pertenece a un cuento tradicional o folclórico?'),
-(1855, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_novela', '¿Aparece en una novela literaria?'),
+(1855, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_novela', '¿Es un personaje de una novela?'),
 (1859, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_jugador_ajedrez', '¿Es conocido por jugar ajedrez?'),
 (1860, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'nacio_en_estados_unidos', '¿Nació en Estados Unidos?'),
 (1861, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'nacio_en_reino_unido', '¿Nació en Reino Unido?'),
@@ -2703,7 +2703,7 @@ VALUES
 (3228, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_baja_estatura', '¿Es notablemente pequeño o bajo?'),
 (3229, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_norte_o_centroamerica_o_caribe', '¿Es originario de Norteamérica, Centroamérica o el Caribe?'),
 (3230, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_oceania', '¿Es de Oceanía?'),
-(3231, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_origen_hispano', '¿Es de origen hispano (España o Hispanoamérica)?'),
+(3231, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_origen_hispano', '¿Tiene un origen cultural o familiar hispano (España o Hispanoamérica)?'),
 (3232, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_de_sudamerica', '¿Es de Sudamérica?'),
 (3233, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_del_caribe', '¿Es del Caribe?'),
 (3235, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_director_de_cine', '¿Ha dirigido películas?'),
@@ -25457,6 +25457,65 @@ VALUES
 (3268, 6861),
 (1877, 6861);
 
+-- Correcciones de consistencia del catálogo y sus relaciones.
+-- Las relaciones se añaden solo cuando faltan; los IDs existentes se conservan.
+-- Una fecha anterior a 1500 también es anterior a 1800.
+-- Una fecha anterior a 1800 también es anterior a 1900.
+-- Los siete protagonistas identificados tienen un papel principal en anime o manga.
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3295, 531),
+    (3295, 562),
+    (3295, 946),
+    (3295, 1063),
+    (3295, 1294),
+    (3295, 1325),
+    (3295, 1395),
+    (3295, 1706),
+    (3295, 1784),
+    (3295, 1828),
+    (3295, 1850),
+    (3295, 1879),
+    (3295, 1965),
+    (3295, 2008),
+    (3295, 2015),
+    (3295, 2098),
+    (3295, 2110),
+    (3295, 2122),
+    (3295, 2184),
+    (3295, 2235),
+    (3295, 2328),
+    (3295, 2383),
+    (3295, 2457),
+    (3295, 2519),
+    (3295, 2577),
+    (3295, 2578),
+    (3295, 2591),
+    (3295, 2624),
+    (3295, 2676),
+    (3295, 2705),
+    (3295, 2782),
+    (3295, 2860),
+    (3295, 2869),
+    (3295, 2901),
+    (3295, 2980),
+    (3295, 3002),
+    (3295, 3035),
+    (2162, 403),
+    (2162, 440),
+    (2162, 1431),
+    (2162, 1453),
+    (2162, 2442),
+    (2162, 2778),
+    (132, 2),
+    (132, 10),
+    (132, 48),
+    (132, 56),
+    (132, 59),
+    (132, 168),
+    (132, 929)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
 SELECT setval(pg_get_serial_sequence('entidades', 'id'), (SELECT COALESCE(MAX(id), 1) FROM entidades), (SELECT COUNT(*) > 0 FROM entidades));
 
 SELECT setval(pg_get_serial_sequence('atributos', 'id'), (SELECT COALESCE(MAX(id), 1) FROM atributos), (SELECT COUNT(*) > 0 FROM atributos));
@@ -25465,4 +25524,4 @@ COMMIT;
 
 
 
--- Resumen: 2350 entidades, 548 atributos, 22395 relaciones.
+-- Resumen: 2350 entidades, 548 atributos, 22445 relaciones (incluye 50 correcciones idempotentes).
