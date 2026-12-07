@@ -1,5 +1,7 @@
 -- Catálogo de atributos y preguntas. Se preservan IDs y claves internas.
 
+BEGIN;
+
 INSERT INTO atributos (id, dominio_id, nombre, pregunta)
 OVERRIDING SYSTEM VALUE
 VALUES
@@ -502,7 +504,7 @@ VALUES
 (3560, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'musica_r_b', '¿Interpreta R&B (rhythm and blues)?'),
 (3561, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'musica_funk', '¿Interpreta música funk?'),
 (3562, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'puede_teletransportarse', '¿Puede teletransportarse o desplazarse instantáneamente de un lugar a otro?'),
-(3563, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'juega_de_extremo', '¿Juega o jugó como extremo en fútbol?');,
+(3563, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'juega_de_extremo', '¿Juega o jugó como extremo en fútbol?'),
 (3564, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_guitarrista', '¿Toca la guitarra como parte de su actividad musical?'),
 (3565, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_baterista', '¿Toca la batería como parte de su actividad musical?'),
 (3566, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'es_bajista', '¿Toca el bajo como parte de su actividad musical?'),
@@ -550,5 +552,7 @@ VALUES
 (3627, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'nacio_en_africa', '¿Nació en África?'),
 (3628, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'nacio_en_latinoamerica_o_caribe', '¿Nació en Latinoamérica o el Caribe (sin contar México, Argentina, Brasil ni Cuba)?'),
 (3629, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'ha_actuado_en_peliculas_de_marvel', '¿Ha actuado en alguna película de Marvel?'),
-(3630, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'ha_jugado_en_gran_club_europeo', '¿Ha jugado en un gran club europeo como Juventus, Liverpool, Inter, Atlético o Manchester City?');
+(3630, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'ha_jugado_en_gran_club_europeo', '¿Ha jugado en un gran club europeo como Juventus, Liverpool, Inter, Atlético o Manchester City?')
 ON CONFLICT DO NOTHING;
+
+COMMIT;

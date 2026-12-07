@@ -4876,3 +4876,18 @@ VALUES
 (3231, 6861),
 (111, 6861)
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
+
+-- Siete relaciones de protagonismo de anime o manga detectadas en la auditoría.
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+(132, 2),
+(132, 10),
+(132, 48),
+(132, 56),
+(132, 59),
+(132, 168),
+(132, 929)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;

@@ -1,0 +1,15 @@
+# Inicialización de la base de datos
+
+Los archivos SQL de esta carpeta se ejecutan automáticamente por orden alfabético cuando PostgreSQL inicializa un volumen de datos vacío.
+
+Orden de carga:
+
+1. `001_esquema_akinoailu_actualizado.sql`: crea tablas, claves e índices.
+2. `002_entidades.sql`: inserta las 2.350 entidades.
+3. `003_atributos.sql`: inserta los 548 atributos.
+4. `004` a `011`: cargan las relaciones por temática.
+5. `012_actualizar_secuencias.sql`: sincroniza las secuencias después de insertar IDs explícitos.
+
+Los IDs originales se conservan. Las relaciones usan `ON CONFLICT DO NOTHING`.
+
+**Importante:** PostgreSQL solo ejecuta los scripts de `docker-entrypoint-initdb.d` al crear un volumen vacío. Un volumen existente no vuelve a ejecutar los archivos al hacer `docker compose up`.

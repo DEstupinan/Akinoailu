@@ -1,5 +1,7 @@
 -- Entidades del dominio Personajes. Se preservan los IDs originales.
 
+BEGIN;
+
 INSERT INTO dominios (nombre)
 VALUES ('Personajes')
 ON CONFLICT (nombre) DO NOTHING;
@@ -506,7 +508,7 @@ VALUES
 (525, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'German Garmendia', 'youtubers_streamers', 74),
 (526, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Gloria Trevi', 'cantantes', 74),
 (527, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Godzilla', 'series_y_peliculas', 74),
-(528, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Harry Kane', 'deportistas', 74);,
+(528, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Harry Kane', 'deportistas', 74),
 (529, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Heath Ledger', 'actores_celebridades', 74),
 (530, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Henry Cavill', 'actores_celebridades', 74),
 (531, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Henry VIII of England', 'historia_ciencia_publicas', 74),
@@ -1006,7 +1008,7 @@ VALUES
 (1116, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Camila Cabello', 'cantantes', 68),
 (1117, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Charles Chaplin', 'actores_celebridades', 68),
 (1118, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Charlize Theron', 'actores_celebridades', 68),
-(1120, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Coraje el perro cobarde', 'animacion', 68);,
+(1120, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Coraje el perro cobarde', 'animacion', 68),
 (1121, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Cruella de Vil', 'series_y_peliculas', 68),
 (1122, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Dee Dee', 'animacion', 68),
 (1123, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Dexter (El laboratorio)', 'animacion', 68),
@@ -1506,7 +1508,7 @@ VALUES
 (1837, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Butt-Head', 'animacion', 62),
 (1838, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Campanita', 'animacion', 62),
 (1839, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Cersei Lannister', 'series_y_peliculas', 62),
-(1840, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Charlie Harper', 'series_y_peliculas', 62);,
+(1840, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Charlie Harper', 'series_y_peliculas', 62),
 (1841, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Cheryl Cole', 'artes_y_espectaculo', 62),
 (1843, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Chris (Todo el mundo odia a Chris)', 'series_y_peliculas', 62),
 (1845, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Coco Chanel', 'artes_y_espectaculo', 62),
@@ -2006,7 +2008,7 @@ VALUES
 (2640, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Francisco Goya', 'artes_y_espectaculo', 56),
 (2641, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Frank Lloyd Wright', 'artes_y_espectaculo', 56),
 (2642, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Frankie Muniz', 'artes_y_espectaculo', 56),
-(2643, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Franz Schubert', 'artes_y_espectaculo', 56);,
+(2643, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Franz Schubert', 'artes_y_espectaculo', 56),
 (2644, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'George VI of the United Kingdom', 'historia_ciencia_publicas', 56),
 (2647, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ho Chi Minh', 'historia_ciencia_publicas', 56),
 (2650, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Jackson Pollock', 'artes_y_espectaculo', 56),
@@ -2356,5 +2358,7 @@ VALUES
 (6853, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Compay Segundo', 'cantantes', 62),
 (6856, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Teófilo Stevenson', 'deportistas', 62),
 (6859, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ratoncito Pérez', 'libros_y_mitos', 61),
-(6861, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ana Fidelia Quirot', 'deportistas', 57);
+(6861, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ana Fidelia Quirot', 'deportistas', 57)
 ON CONFLICT DO NOTHING;
+
+COMMIT;
