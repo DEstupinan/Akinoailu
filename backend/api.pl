@@ -14,7 +14,7 @@
 iniciar_api(Puerto) :-
     http_server(http_dispatch, [port(Puerto)]).
 
-%% Contrato: POST {"respuestas":[{"atributo":"hombre","valor":"si|no"}]}
+%% Contrato: POST {"respuestas":[{"clave":"hombre","valor":"si|no"}]}
 manejar_siguiente(Request) :-
     catch(procesar(Request), Error, responder_error(Error)).
 
@@ -41,7 +41,7 @@ responder_error(Error) :-
 
 json_a_respuesta(D, R) :-
     is_dict(D),
-    get_dict(atributo, D, AS),
+    get_dict(clave, D, AS),
     get_dict(valor, D, VS),
     string(AS),
     string(VS),
@@ -52,7 +52,7 @@ json_a_respuesta(D, R) :-
 valor_respuesta(si, A, si(A)).
 valor_respuesta(no, A, no(A)).
 
-accion_a_json(preguntar(A), _{tipo:"preguntar", atributo:A}).
+accion_a_json(preguntar(Clave, Pregunta), _{tipo:"preguntar", clave:Clave, pregunta:Pregunta}).
 accion_a_json(adivinar(Id, N), _{tipo:"adivinar", id:Id, nombre:N}).
 accion_a_json(sin_preguntas, _{tipo:"sin_preguntas"}).
 accion_a_json(sin_candidatos, _{tipo:"sin_candidatos"}).
