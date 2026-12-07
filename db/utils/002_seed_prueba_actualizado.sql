@@ -3,8 +3,8 @@
 -- ============================================================
 -- 30 personajes y 20 atributos.
 --
--- Este seed está pensado para ejecutarse después de 001_esquema.sql
--- sobre una base de datos nueva.
+-- Este seed está pensado para ejecutarse después de
+-- 001_esquema_akinoailu_actualizado.sql sobre una base nueva.
 --
 -- MODELO CERRADO:
 --   - Se insertan únicamente relaciones verdaderas.
@@ -14,7 +14,7 @@
 BEGIN;
 
 -- ------------------------------------------------------------
--- Dominio
+-- Dominio aislado de pruebas (no modifica el dominio Personajes).
 -- ------------------------------------------------------------
 INSERT INTO dominios (nombre)
 VALUES ('test');
@@ -22,28 +22,44 @@ VALUES ('test');
 -- ------------------------------------------------------------
 -- Atributos del dominio personajes
 -- ------------------------------------------------------------
-INSERT INTO atributos (dominio_id, nombre)
-SELECT d.id, a.nombre
+INSERT INTO atributos (dominio_id, nombre, pregunta)
+SELECT d.id, a.nombre, a.pregunta
 FROM dominios d
-CROSS JOIN unnest(ARRAY[
-    'hombre', 'vivo',
-    'europeo', 'americano', 'africano_o_asiatico', 'hispanohablante',
-    'nacido_antes_de_1900',
-    'deportista', 'futbolista', 'tenista',
-    'cantante', 'compositor', 'actor',
-    'escritor', 'cientifico', 'fisico',
-    'politico', 'jefe_de_estado',
-    'pintor', 'premio_nobel'
-]) AS a(nombre)
+CROSS JOIN (VALUES
+    ('hombre', '¿Tu personaje es hombre?'),
+    ('vivo', '¿Tu personaje sigue vivo?'),
+    ('europeo', '¿Tu personaje es europeo?'),
+    ('americano', '¿Tu personaje es americano?'),
+    ('africano_o_asiatico', '¿Tu personaje es africano o asiático?'),
+    ('hispanohablante', '¿Tu personaje habla español?'),
+    ('nacido_antes_de_1900', '¿Tu personaje nació antes de 1900?'),
+    ('deportista', '¿Tu personaje es deportista?'),
+    ('futbolista', '¿Tu personaje es futbolista?'),
+    ('tenista', '¿Tu personaje es tenista?'),
+    ('cantante', '¿Tu personaje es cantante?'),
+    ('compositor', '¿Tu personaje compone música?'),
+    ('actor', '¿Tu personaje es actor o actriz?'),
+    ('escritor', '¿Tu personaje es escritor?'),
+    ('cientifico', '¿Tu personaje es científico?'),
+    ('fisico', '¿Tu personaje es físico?'),
+    ('politico', '¿Tu personaje es político?'),
+    ('jefe_de_estado', '¿Tu personaje fue jefe de Estado?'),
+    ('pintor', '¿Tu personaje es pintor?'),
+    ('premio_nobel', '¿Tu personaje recibió un Premio Nobel?')
+) AS a(nombre, pregunta)
 WHERE d.nombre = 'test';
 
 -- ------------------------------------------------------------
 -- Personajes y sus atributos verdaderos
 -- ------------------------------------------------------------
 CREATE TEMP TABLE seed_personajes (
-    nombre      TEXT PRIMARY KEY,
-    verdaderos  TEXT[] NOT NULL
+    nombre       TEXT PRIMARY KEY,
+    verdaderos   TEXT[] NOT NULL,
+    popularidad  INTEGER NOT NULL DEFAULT 0
 ) ON COMMIT DROP;
+
+-- Este seed no contiene puntuaciones de popularidad verificadas.
+-- Se usa 0 como valor neutro de prueba para satisfacer el esquema.
 
 INSERT INTO seed_personajes (nombre, verdaderos) VALUES
 -- Deportes
@@ -121,8 +137,34 @@ END $$;
 -- ------------------------------------------------------------
 -- Insertar entidades
 -- ------------------------------------------------------------
-INSERT INTO entidades (dominio_id, nombre)
-SELECT d.id, s.nombre
+INSERT INTO entidades (dominio_id, nombre, categoria, popularidad)
+SELECT
+    d.id,
+    s.nombre,
+    CASE
+        WHEN s.nombre IN (
+            'Lionel Messi', 'Cristiano Ronaldo', 'Diego Maradona',
+            'Rafael Nadal', 'Serena Williams', 'Michael Jordan'
+        ) THEN 'Deportes'
+        WHEN s.nombre IN (
+            'Shakira', 'Beyoncé', 'Michael Jackson', 'John Lennon',
+            'Wolfgang Amadeus Mozart'
+        ) THEN 'Música'
+        WHEN s.nombre IN (
+            'Albert Einstein', 'Marie Curie', 'Isaac Newton',
+            'Charles Darwin', 'Stephen Hawking'
+        ) THEN 'Ciencia'
+        WHEN s.nombre IN (
+            'Frida Kahlo', 'Pablo Picasso', 'Leonardo da Vinci',
+            'Gabriel García Márquez', 'Miguel de Cervantes', 'J. K. Rowling'
+        ) THEN 'Arte y literatura'
+        WHEN s.nombre IN (
+            'Mahatma Gandhi', 'Nelson Mandela', 'Barack Obama',
+            'Fidel Castro', 'Abraham Lincoln', 'Napoleón Bonaparte'
+        ) THEN 'Política'
+        ELSE 'Cine'
+    END,
+    s.popularidad
 FROM seed_personajes s
 CROSS JOIN dominios d
 WHERE d.nombre = 'test';
