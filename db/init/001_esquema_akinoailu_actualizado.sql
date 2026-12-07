@@ -23,8 +23,8 @@ CREATE TABLE entidades (
 CREATE UNIQUE INDEX uq_entidades_nombre
     ON entidades (dominio_id, lower(nombre));
 
--- cerrado se omite; nombre almacena atributo_clave y pregunta conserva
--- el texto mostrado al usuario.
+-- nombre almacena la clave interna y pregunta conserva el texto mostrado
+-- al usuario. La ausencia de una relación representa una respuesta NO.
 CREATE TABLE atributos (
     id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     dominio_id  SMALLINT NOT NULL REFERENCES dominios(id),
@@ -36,7 +36,6 @@ CREATE TABLE atributos (
 CREATE TABLE entidad_atributo (
     atributo_id  INT NOT NULL REFERENCES atributos(id) ON DELETE CASCADE,
     entidad_id   INT NOT NULL REFERENCES entidades(id) ON DELETE CASCADE,
-    valor        BOOLEAN NOT NULL DEFAULT TRUE CHECK (valor = TRUE),
     PRIMARY KEY (atributo_id, entidad_id)
 );
 
