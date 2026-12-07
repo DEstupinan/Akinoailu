@@ -43,14 +43,14 @@ ejecutar_consulta(Cx, SQL, Params, Filas) :-
 %%   2. Atributos respondidos NO.
 %%
 %% Modelo cerrado:
-%%   SÍ -> debe existir una relación TRUE.
-%%   NO -> no debe existir una relación TRUE.
+%%   SÍ -> debe existir la relación.
+%%   NO -> no debe existir la relación.
 %% ============================================================
 
 cte_candidatos(SQL) :-
     atomic_list_concat([
         'WITH dom AS (',
-        '  SELECT id FROM dominios WHERE nombre = ''personajes''',
+        '  SELECT id FROM dominios WHERE lower(nombre) = ''personajes''',
         '), candidatos AS (',
         '  SELECT e.id, e.nombre',
         '  FROM entidades e',
@@ -65,7 +65,6 @@ cte_candidatos(SQL) :-
         '        FROM entidad_atributo ea',
         '        WHERE ea.entidad_id = e.id',
         '          AND ea.atributo_id = a.id',
-        '          AND ea.valor IS TRUE',
         '      )',
         '  )',
         '  AND NOT EXISTS (',
@@ -76,7 +75,6 @@ cte_candidatos(SQL) :-
         '     AND ea.entidad_id = e.id',
         '    WHERE a.dominio_id = e.dominio_id',
         '      AND a.nombre = ANY(?::text[])',
-        '      AND ea.valor IS TRUE',
         '  )',
         ')'
     ], ' ', SQL).
@@ -108,10 +106,9 @@ sql_estadisticas(SQL) :-
         '   FROM candidatos c',
         '   JOIN entidad_atributo ea',
         '     ON ea.entidad_id = c.id',
-        '    AND ea.valor IS TRUE',
         '   GROUP BY ea.atributo_id',
         '), cuentas AS (',
-        '   SELECT a.nombre,',
+        '   SELECT a.nombre, a.pregunta,',
         '          COALESCE(p.n_si, 0) AS n_si,',
         '          t.n - COALESCE(p.n_si, 0) AS n_no',
         '   FROM dom d',
@@ -125,6 +122,7 @@ sql_estadisticas(SQL) :-
         'SELECT t.n,',
         '       (c.nombre IS NULL)::int,',
         '       c.nombre,',
+        '       c.pregunta,',
         '       COALESCE(c.n_si, 0),',
         '       COALESCE(c.n_no, 0)',
         'FROM total t',
@@ -181,20 +179,20 @@ estadisticas_candidatos(Respuestas, Total, Cuentas) :-
 %% ============================================================
 
 filas_a_estadisticas(
-    [row(Total, _, _, _, _)|Filas],
+    [row(Total, _, _, _, _, _)|Filas],
     Total,
     Cuentas
 ) :-
     findall(
-        row(Nombre, Si, No),
-        member(row(_, 0, Nombre, Si, No), Filas),
+        row(Nombre, Pregunta, Si, No),
+        member(row(_, 0, Nombre, Pregunta, Si, No), Filas),
         FilasCuentas
     ),
     maplist(fila_a_cuenta, FilasCuentas, Cuentas).
 
 fila_a_cuenta(
-    row(Nombre, Si, No),
-    cuenta(Atributo, Si, No)
+    row(Nombre, Pregunta, Si, No),
+    cuenta(Atributo, Pregunta, Si, No)
 ) :-
     atom_string(Atributo, Nombre).
 
