@@ -45,8 +45,8 @@ export function GamePage({
 
         {estado === GAME_STATES.QUESTION && accionActual && (
           <QuestionPanel
-            atributo={accionActual.atributo}
-            onAnswer={(valor) => responder(accionActual.atributo, valor)}
+            pregunta={accionActual.pregunta}
+            onAnswer={(valor) => responder(accionActual.clave, valor)}
           />
         )}
 
