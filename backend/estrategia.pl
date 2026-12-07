@@ -28,7 +28,7 @@
 %% Se conserva el argumento Respuestas por compatibilidad con
 %% interfaz.pl, pero la estrategia ya no necesita consultarlo.
 %%
-%% Cuentas = [cuenta(Atributo, Si, No), ...]
+%% Cuentas = [cuenta(Atributo, Pregunta, Si, No), ...]
 %%
 %% Minimax: minimiza el tamaño del grupo más grande.
 %% Como el modelo es cerrado, el peor caso es max(Si, No).
@@ -37,7 +37,7 @@ mejor_pregunta(Total, Cuentas, _Respuestas, MejorAtributo) :-
     integer(Total),
     Total > 1,
     findall(PeorCaso-Atributo,
-        ( member(cuenta(Atributo, Si, No), Cuentas),
+        ( member(cuenta(Atributo, _Pregunta, Si, No), Cuentas),
           conteos_validos(Total, Si, No),
           Si > 0,
           No > 0,
