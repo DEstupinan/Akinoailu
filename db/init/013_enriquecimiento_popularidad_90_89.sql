@@ -30,8 +30,8 @@
 -- https://www.segasammy.co.jp/en/segasami/85088/
 
 -- Luigi (90): Nintendo lo identifica como hermano menor de Mario y héroe.
--- https://play.nintendo.com/news-tips/tips-tricks/who-is-luigi/
--- https://www.nintendo.com/us/store/products/super-mario-bros-wonder-switch/
+-- https://play.nintendo.com/news-tips/news/learn-more-mushroom-kingdom-friends/
+-- https://play.nintendo.com/media/videos/meet-luigi/
 
 -- Donald Trump (90): la Biblioteca Presidencial indica que presentó y
 -- produjo The Apprentice, que tiene cinco hijos y que obtuvo la nominación
@@ -42,10 +42,6 @@
 -- jugar como extremo derecho.
 -- https://www.fcbarcelona.com/en/football/first-team/jugadores/129404/lamine-yamal
 
--- Sydney Sweeney (89): SXSW la identifica como actriz/productora y acredita
--- su compañía Fifty-Fifty Films; también aparece en los créditos de producción.
--- https://schedule.sxsw.com/2024/events/PP1145921
--- https://schedule.sxsw.com/2024/events/FS17079
 
 BEGIN;
 
@@ -63,8 +59,7 @@ VALUES
     (2220, 46),  -- Donald Trump: productor de The Apprentice
     (3259, 46),  -- Donald Trump: padre
     (3533, 46),  -- Donald Trump: afiliación al Partido Republicano
-    (3563, 718), -- Lamine Yamal: extremo
-    (2220, 766)  -- Sydney Sweeney: productora
+    (3563, 718)  -- Lamine Yamal: extremo
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 -- Verificación transaccional: todos los enlaces de esta tanda deben
@@ -88,8 +83,7 @@ BEGIN
         (2220, 46),
         (3259, 46),
         (3533, 46),
-        (3563, 718),
-        (2220, 766)
+        (3563, 718)
     ) AS esperadas(atributo_id, entidad_id)
     WHERE NOT EXISTS (
         SELECT 1
