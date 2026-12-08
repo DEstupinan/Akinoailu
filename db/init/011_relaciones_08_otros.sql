@@ -1967,3 +1967,113 @@ VALUES
     (3560, 31)
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Segunda pasada de cobertura por popularidad (niveles 95-85).
+-- One Piece: series, películas y juegos oficiales con Luffy:
+-- https://one-piece.com/about/
+-- https://one-piece.com/anime/
+-- https://one-piece.com/movie/
+-- https://en.bandainamcoent.eu/one-piece
+-- https://www.bandainamcoent.com/games/one-piece-world-seeker
+-- Harry Potter: franquicia y videojuegos oficiales:
+-- https://www.harrypotter.com/discover/films
+-- https://www.rwsentosa.com/-/jssmedia/project/non-gaming/rwsentosa/press-release/pdf/en/2024/30-oct-press-release-harry-potter-visions-of-magic-to-open-in-singapore-on-22-nov-at-resorts-world-s.pdf
+-- Naruto: franquicia y adaptación televisiva:
+-- https://naruto-official.com/en/about
+-- https://naruto-official.com/en/anime/naruto1
+-- https://naruto-official.com/en
+-- Death Note / Jujutsu Kaisen: franquicias y anime:
+-- https://www.viz.com/death-note
+-- https://jujutsukaisen.jp/
+-- Joker / Batman: catálogo oficial de DC:
+-- https://www.dc.com/blog/2025-09-29/how-to-watch-batman-s-animated-movies-in-order
+-- https://www.dc.com/games
+-- Sonic: SEGA documenta sus videojuegos, películas y animación:
+-- https://www.segasammy.co.jp/en/segasami/85088/
+-- Shrek: sitio oficial DreamWorks y franquicia multimedia:
+-- https://www.dreamworks.com/shrek
+-- https://www.nbcuniversal.com/article/dreamworks-shrek-celebrates-25-years-iconic-legacy-and-lasting-cultural-impact
+-- Bob Esponja: franquicia y películas, Paramount:
+-- https://www.paramountplus.com/sneak-peak/where-to-watch-spongebob/
+-- Iron Man: serie animada oficial de Disney:
+-- https://thewaltdisneycompany.org/news/iron-man-awesome-friends-premiere-date/index.html
+-- Lamine Yamal: ficha oficial del FC Barcelona:
+-- https://www.fcbarcelona.com/en/football/first-team/players/129404
+-- Kylian Mbappé: historial del Real Madrid:
+-- https://www.realmadrid.com/en-US/football/first-team/players/kylian-mbappe
+-- Sydney Sweeney y Jacob Elordi: biografías y filmografías:
+-- https://www.biography.com/actors/a66067133/sydney-sweeney
+-- https://www.biography.com/actors/a71896920/jacob-elordi
+-- Shakira: créditos oficiales de voz en Zootopia / Zootopia+:
+-- https://www.disneylatino.com/novedades/zootopia-quienes-hacen-las-voces-de-los-personajes
+-- https://www.disneylatino.com/novedades/shakira-volvio-a-interpretar-la-voz-original-de-gazelle-en-zootopia-plus
+-- Michael Jackson: biografía de sus tres hijos:
+-- https://people.com/michael-jackson-kids-everything-to-know-11957239
+-- LeBron James: perfil oficial NBA y datos familiares:
+-- https://www.nba.com/player/2544/lebronjames/bio
+-- Pelé: biografía de FIFA/CNN, familia y trayectoria:
+-- https://kvia.com/news/us-world/cnn-world/2025/10/13/pele-fast-facts-2/
+-- Dwayne Johnson: biografía y familia:
+-- https://dwaynejohnsonofficial.com/about.html
+-- David Beckham: información familiar:
+-- https://people.com/david-beckham-sings-christmas-songs-during-school-run-with-daughter-harper-video-12291339
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (22, 10),
+    (23, 10),
+    (24, 10),
+    (30, 10),
+    (24, 6),
+    (30, 6),
+    (22, 23),
+    (30, 23),
+    (22, 32),
+    (30, 32),
+    (22, 33),
+    (30, 33),
+    (22, 35),
+    (30, 35),
+    (22, 39),
+    (23, 39),
+    (30, 39),
+    (22, 40),
+    (30, 40),
+    (21, 26),
+    (22, 26),
+    (24, 26),
+    (30, 26),
+    (21, 28),
+    (22, 28),
+    (23, 28),
+    (22, 42),
+    (24, 42),
+    (23, 29),
+    (24, 29),
+    (23, 30),
+    (3496, 22),
+    (3495, 718),
+    (1302, 718),
+    (22, 766),
+    (23, 766),
+    (1302, 766),
+    (22, 710),
+    (23, 710),
+    (1302, 710),
+    (1873, 710),
+    (3259, 63),
+    (3259, 34),
+    (3259, 17),
+    (3259, 62),
+    (3259, 8),
+    (59, 17),
+    (3467, 86),
+    (23, 86),
+    (22, 86),
+    (21, 21),
+    (22, 21),
+    (24, 21),
+    (30, 21)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
