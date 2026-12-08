@@ -1881,14 +1881,14 @@ COMMIT;
 -- Pikachu: Pokémon Company, serie y películas:
 -- https://corporate.pokemon.co.jp/en/business/movies/
 -- Cristiano Ronaldo: Juventus y biografía familiar:
--- https://www.juventus.com/en/news/articles/cristiano-ronaldo-is-bianconero
--- https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+-- -- https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
 -- https://kesq.com/news/national-world/cnn-world/2026/11/05/cristiano-ronaldo-fast-facts-5/
 -- Naruto: sitio oficial, Hokage y padre de Boruto:
 -- https://naruto-official.com/en/about
--- https://naruto-official.com/en/anime/boruto
+-- https://naruto-official.com/en/news/01_1745
 -- Mickey Mouse: sitio oficial Disney:
--- https://mickey.disney.com/
+-- https://d23.com/a-to-z/mickey-mouse/
+-- https://thewaltdisneycompany.com/trailers/
 -- Spider-Man: perfil oficial Marvel:
 -- https://www.marvel.com/characters/spider-man-peter-parker/
 -- Batman: medios oficiales DC:
@@ -1901,7 +1901,7 @@ COMMIT;
 -- https://www.bmi.com/news/bmi_mourns_the_passing_of_michael_jackson
 -- https://rockhall.com/inductees/michael-jackson/
 -- Darth Vader: Databank oficial StarWars:
--- https://www.starwars.com/databank/darth-vader
+-- https://www.starwars.com/databank/Darth-Vader
 -- Michael Jordan: NBA, biografía y familia:
 -- https://www.nba.com/news/history-nba-legend-michael-jordan
 -- https://cdn.nba.com/teams/uploads/sites/1610612766/2026/05/2025-26-Charlotte-Hornets-YB.pdf#page=6
@@ -1912,8 +1912,7 @@ COMMIT;
 -- Elvis Presley: Graceland y Recording Academy:
 -- https://www.graceland.com/quick-facts
 -- https://www.grammy.com/artists/elvis-presley/6033
--- https://rockhall.com/inductees/elvis-presley/
-BEGIN;
+-- BEGIN;
 INSERT INTO entidad_atributo (atributo_id, entidad_id)
 VALUES
     (22, 2),
@@ -1985,12 +1984,12 @@ COMMIT;
 -- https://naruto-official.com/en
 -- Death Note / Jujutsu Kaisen: franquicias y anime:
 -- https://www.viz.com/death-note
--- https://jujutsukaisen.jp/
+-- https://jujutsukaisen.jp/character/index_2nd.php
 -- Joker / Batman: catálogo oficial de DC:
 -- https://www.dc.com/blog/2025-09-29/how-to-watch-batman-s-animated-movies-in-order
 -- https://www.dc.com/games
 -- Sonic: SEGA documenta sus videojuegos, películas y animación:
--- https://www.segasammy.co.jp/en/segasami/85088/
+-- https://www.segasammy.co.jp/cms/wp-content/uploads/pdf/en/ir/20241028_sonic_100_e.pdf#page=3
 -- Shrek: sitio oficial DreamWorks y franquicia multimedia:
 -- https://www.dreamworks.com/shrek
 -- https://www.nbcuniversal.com/article/dreamworks-shrek-celebrates-25-years-iconic-legacy-and-lasting-cultural-impact
