@@ -28,14 +28,12 @@ VALUES
     (1484, 792),  -- aparece_en_los_picapiedra
     (30, 792),    -- es_de_franquicia
     (22, 792),    -- es_de_serie_tv
-    (21, 792),    -- es_de_animacion
     (125, 792),   -- ambientado_comedia
 
     -- Vaca (La vaca y el pollito), entidad 1204.
     (14, 1204),   -- es_menor
     (22, 1204),   -- es_de_serie_tv
     (30, 1204),   -- es_de_franquicia
-    (21, 1204),   -- es_de_animacion
     (125, 1204),  -- ambientado_comedia
     (3596, 1204), -- es_hermano_menor
 
