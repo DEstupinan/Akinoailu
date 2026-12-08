@@ -10,6 +10,7 @@ Orden de carga:
 4. `004` a `011`: cargan las relaciones por temática.
 5. `012_actualizar_secuencias.sql`: sincroniza las secuencias después de insertar IDs explícitos.
 6. `013_enriquecimiento_01_personajes_baja_cobertura.sql`: añade relaciones afirmativas verificadas para personajes con baja cobertura.
+7. `014_enriquecimiento_02_franquicias_principales.sql`: amplía perfiles de personajes de Naruto, Dragon Ball y One Piece con relaciones afirmativas nuevas.
 
 Los IDs originales se conservan. Las relaciones usan `ON CONFLICT DO NOTHING`.
 
