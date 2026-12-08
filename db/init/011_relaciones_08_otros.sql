@@ -2226,3 +2226,32 @@ VALUES
     (3259, 1539)  -- Pablo Escobar: es padre
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría cronológica: nacimientos en el siglo XX (1901-2000).
+-- Kylian Mbappé nació en 1998; fuente oficial del Real Madrid.
+-- https://www.realmadrid.com/en-US/football/squad/kylian-mbappe
+-- Neymar nació en 1992; fuente oficial del FC Barcelona.
+-- https://players.fcbarcelona.com/en/player/603-neymar-neymar-da-silva-santos-junior
+-- Bad Bunny nació en 1994; Biography.com.
+-- https://www.biography.com/musicians/bad-bunny
+-- Dwayne Johnson nació en 1972; su web oficial.
+-- https://dwaynejohnsonofficial.com/about.html
+-- Romeo Santos nació en 1981; AllMusic.
+-- https://www.allmusic.com/artist/romeo-santos-mn0002367865/biography
+-- Thalía nació en 1971; Univision.
+-- https://www.univision.com/famosos/thalia-hijos-no-gusta-fama-papas
+-- Papa Francisco nació en 1936; biografía oficial del Vaticano.
+-- https://www.vatican.va/content/francesco/en/biography/documents/papa-francesco-biografia-bergoglio.html
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (1302, 22),   -- Kylian Mbappé
+    (1302, 27),   -- Neymar
+    (1302, 60),   -- Bad Bunny
+    (1302, 63),   -- Dwayne Johnson
+    (1302, 307),  -- Romeo Santos
+    (1302, 575),  -- Thalía
+    (1302, 1542)  -- Papa Francisco
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
