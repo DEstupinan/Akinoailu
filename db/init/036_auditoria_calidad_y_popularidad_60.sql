@@ -8,7 +8,7 @@
 -- https://darksouls.wiki.fextralife.com/Artorias+the+Abysswalker
 -- Beast Boy es un adolescente humano con capacidad de transformarse en animales.
 -- https://www.dc.com/characters/beast-boy
--- Constantine es humano, adulto, protagonista, mago y ladrón/conman.
+-- Constantine es humano, adulto, protagonista, mago y estafador/conman.
 -- https://www.dc.com/characters/john-constantine
 -- Hornet es una guerrera que protagoniza Hollow Knight: Silksong y combate con aguja.
 -- https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/
@@ -31,11 +31,10 @@ VALUES
     (31, 2128),
     (36, 2128),
 
-    -- Constantine: humano, adulto, protagonista y ladrón/conman; ya consta magia.
+    -- Constantine: humano, adulto y protagonista; ya consta magia.
     (4, 2130),
     (13, 2130),
     (31, 2130),
-    (3247, 2130),
 
     -- Hornet: protagonista y usuaria de su aguja como arma.
     (31, 2155),
@@ -57,7 +56,7 @@ BEGIN
     FROM (VALUES
         (4, 2107), (13, 2107),
         (4, 2128), (14, 2128), (31, 2128), (36, 2128),
-        (4, 2130), (13, 2130), (31, 2130), (3247, 2130),
+        (4, 2130), (13, 2130), (31, 2130),
         (31, 2155), (3451, 2155),
         (13, 2223),
         (13, 2238)
