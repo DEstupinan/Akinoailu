@@ -2136,3 +2136,26 @@ VALUES
     (3249, 86) -- Shakira: madre de Milan y Sasha
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de vínculos familiares: personajes de alta popularidad.
+-- Sasuke Uchiha es padre de Sarada (fuente oficial Naruto/Boruto).
+-- https://naruto-official.com/en/news/01_1750
+-- Batman es padre biológico de Damian Wayne (fuente oficial DC).
+-- https://www.dc.com/characters/damian-wayne
+-- Superman es padre de Jon Kent (fuente oficial DC).
+-- https://www.dc.com/characters/jon-kent
+-- Bowser es padre de Bowser Jr. (fuente oficial Nintendo).
+-- https://www.nintendo.com/us/whatsnew/join-the-father-son-duo-as-they-take-on-the-competition/
+-- Shrek y Fiona tienen tres hijos (Fergus, Farkle y Felicia).
+-- https://ew.com/shrek-5-casts-marcello-hernandez-skyler-gisondo-as-shrek-and-fionas-sons-11858513
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3259, 23), -- Sasuke Uchiha
+    (3259, 12), -- Batman
+    (3259, 18), -- Superman
+    (3259, 43), -- Bowser
+    (3259, 42)  -- Shrek
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
