@@ -13,6 +13,7 @@ Los scripts de esta carpeta se ejecutan automáticamente por orden alfabético a
 7. `013_enriquecimiento_popularidad_90_89.sql`: segunda auditoría de omisiones en perfiles de alta popularidad.
 8. `014_enriquecimiento_popularidad_88_85.sql`: tercera auditoría focalizada en personajes con popularidad 88–85.
 9. `015_enriquecimiento_popularidad_84_80.sql`: cuarta auditoría de cobertura para personajes con popularidad 84–80.
+10. `016_auditoria_calidad_y_popularidad_79.sql`: correcciones de relaciones erróneas/redundantes en perfiles ya revisados y enriquecimiento de personajes con popularidad 79.
 
 Los enriquecimientos que antes estaban separados en tres archivos se integraron en el módulo complementario. Las normalizaciones que antes se ejecutaban como parches se consolidaron en el paso final. Se preservan los IDs de las entidades y atributos que siguen vigentes.
 
