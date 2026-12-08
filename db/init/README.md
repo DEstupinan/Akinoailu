@@ -33,3 +33,4 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 14. `020_auditoria_calidad_y_popularidad_76.sql`: corrige orígenes falsos, edades no sustentadas y clasificaciones redundantes; completa perfiles de anime, Disney, cine y música con popularidad 76.
 15. `021_auditoria_redundancias_popularidad_75.sql`: elimina preguntas geográficas y temporales redundantes en perfiles de popularidad 75 y corrige la clasificación histórica de Cleopatra y Julio César.
 16. `022_auditoria_calidad_y_popularidad_74.sql`: depura redundancias de nacimiento, corrige la clasificación de Pancho Villa y añade relaciones de profesión, especie, poderes y habilidades a perfiles de popularidad 74.
+17. `023_auditoria_calidad_y_popularidad_73.sql`: completa habilidades y clasificaciones faltantes, corrige relaciones de especie y añade datos de nacimiento verificados en perfiles de popularidad 73.
