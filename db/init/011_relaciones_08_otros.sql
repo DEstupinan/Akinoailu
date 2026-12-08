@@ -1882,6 +1882,7 @@ COMMIT;
 -- https://corporate.pokemon.co.jp/en/business/movies/
 -- Cristiano Ronaldo: Juventus y biografía familiar:
 -- -- https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+-- https://www.uefa.com/european-qualifiers/news/02a6-20d15939ace8-5cc9254d0851-1000--portugal-at-the-world-cup-2026-squad-fixtures-group-and-hi/
 -- https://kesq.com/news/national-world/cnn-world/2026/11/05/cristiano-ronaldo-fast-facts-5/
 -- Naruto: sitio oficial, Hokage y padre de Boruto:
 -- https://naruto-official.com/en/about
