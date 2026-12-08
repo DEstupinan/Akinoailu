@@ -78,7 +78,7 @@ VALUES
     (30, 256), -- Stitch
     (23, 256), -- Stitch
     (10, 256), -- Stitch
-    (8, 256), -- Stitch
+    -- Stitch
     (3409, 256), -- Stitch
     (3252, 256), -- Stitch
     (21, 324), -- Baymax
@@ -86,7 +86,7 @@ VALUES
     (23, 324), -- Baymax
     (9, 324), -- Baymax
     (3252, 324), -- Baymax
-    (73, 324), -- Baymax
+    -- Baymax
     (21, 344), -- Judy Hopps
     (30, 344), -- Judy Hopps
     (23, 344), -- Judy Hopps
@@ -194,7 +194,7 @@ VALUES
     (3454, 141), -- Geralt de Rivia
     (24, 146), -- Kratos
     (30, 146), -- Kratos
-    (4, 146), -- Kratos
+    (7, 146), -- Kratos
     (38, 146), -- Kratos
     (3454, 146), -- Kratos
     (3409, 146), -- Kratos
@@ -206,7 +206,7 @@ VALUES
     (24, 217), -- Creeper (Minecraft)
     (30, 217), -- Creeper (Minecraft)
     (8, 217), -- Creeper (Minecraft)
-    (32, 217), -- Creeper (Minecraft)
+    -- Creeper (Minecraft)
     (24, 223), -- Enderman (Minecraft)
     (30, 223), -- Enderman (Minecraft)
     (8, 223), -- Enderman (Minecraft)
@@ -224,8 +224,8 @@ VALUES
     (24, 441), -- Kirby
     (30, 441), -- Kirby
     (36, 441), -- Kirby
-    (3404, 441), -- Kirby
-    (3409, 441), -- Kirby
+    -- Kirby
+    -- Kirby
     (24, 407), -- Crash Bandicoot
     (30, 407), -- Crash Bandicoot
     (5, 407), -- Crash Bandicoot
