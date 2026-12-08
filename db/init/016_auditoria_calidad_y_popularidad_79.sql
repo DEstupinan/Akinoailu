@@ -29,7 +29,8 @@
 -- https://goldenglobes.com/articles/hitting-hitman-keanu-back-thirds/
 -- Darth Vader es un personaje de Star Wars:
 -- https://www.starwars.com/databank/darth-vader
--- Apollo Creed es campeón mundial de peso pesado:
+-- Apollo Creed es campeón mundial de peso pesado y Adonis sigue sus pasos
+-- en el boxeo, según el tráiler oficial de MGM:
 -- https://www.youtube.com/watch?v=N__-Apy1NjQ
 
 BEGIN;
@@ -52,7 +53,9 @@ VALUES
     (3248, 187), -- John Wick: destaca en combate cuerpo a cuerpo
     (3452, 187), -- John Wick: utiliza armas de fuego
     (3172, 13),  -- Darth Vader: aparece en Star Wars
-    (2218, 171)  -- Apollo Creed: boxeador
+    (2218, 171), -- Apollo Creed: boxeador
+    (3259, 171), -- Apollo Creed: padre de Adonis Creed
+    (2218, 208)  -- Adonis Creed: boxeador
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 -- Verificación de relaciones añadidas y correcciones de calidad.
@@ -69,7 +72,9 @@ BEGIN
         (3248, 187),
         (3452, 187),
         (3172, 13),
-        (2218, 171)
+        (2218, 171),
+        (3259, 171),
+        (2218, 208)
     ) AS esperadas(atributo_id, entidad_id)
     WHERE NOT EXISTS (
         SELECT 1
