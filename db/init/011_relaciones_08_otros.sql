@@ -2255,3 +2255,34 @@ VALUES
     (1302, 1542)  -- Papa Francisco
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de premios, cronología y presencia en medios: popularidad 81-83.
+-- Lady Gaga ganó dos Globos de Oro y actuó en American Horror Story y películas.
+-- https://goldenglobes.com/person/lady-gaga/
+-- Andrés Manuel López Obrador nació en 1953 y es mexicano.
+-- https://www.gob.mx/amlo/estructuras/andres-manuel-lopez-obrador
+-- Erling Haaland nació en 2000.
+-- https://www.mancity.com/players/erling-haaland
+-- John Lennon tuvo dos hijos, Julian y Sean.
+-- https://people.com/meet-john-lennon-children-12076638
+-- Boruto, Sakura, Neji y Obito forman parte de la franquicia Naruto;
+-- sus personajes aparecen en la serie y en videojuegos de la franquicia.
+-- https://naruto-official.com/es/about
+-- https://naruto-official.com/en/anime/boruto
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3466, 147), -- Lady Gaga: Globo de Oro
+    (22, 147),   -- Lady Gaga: serie de televisión
+    (23, 147),   -- Lady Gaga: película
+    (1302, 2497), -- AMLO: siglo XX
+    (3229, 2497), -- AMLO: Norte/Centroamérica o Caribe
+    (1302, 97),   -- Erling Haaland: siglo XX (nació en 2000)
+    (3259, 100),  -- John Lennon: padre
+    (22, 92), (24, 92), (30, 92), (20, 92), -- Boruto
+    (22, 114), (24, 114), (30, 114),        -- Sakura
+    (22, 107), (24, 107), (30, 107),        -- Neji
+    (22, 108), (24, 108), (30, 108)         -- Obito
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
