@@ -2351,7 +2351,6 @@ VALUES
     (3259, 130),  -- Anuel AA: padre
     (3259, 150),  -- Maluma: padre
     (3259, 158),  -- Ozuna: padre
-    (59, 139),    -- Feid: compositor
     (59, 158),    -- Ozuna: compositor
     (59, 162)     -- Rauw Alejandro: compositor
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
