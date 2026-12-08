@@ -1804,3 +1804,20 @@ VALUES
     (3277, 529)   -- Heath Ledger: The Dark Knight
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Tercera pasada de cobertura de premios Emmy (atributo 3464).
+-- Personas del catálogo con victorias verificadas por la Television Academy.
+-- https://www.televisionacademy.com/bios/ellen-degeneres
+-- https://www.televisionacademy.com/bios/oprah-winfrey
+-- https://www.televisionacademy.com/bios/tina-fey
+-- https://www.televisionacademy.com/bios/neil-patrick-harris
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3464, 1862), -- Ellen DeGeneres: ganadora de un Emmy
+    (3464, 1938), -- Oprah Winfrey: dos Emmys
+    (3464, 2712), -- Tina Fey: diez Emmys
+    (3464, 1061)  -- Neil Patrick Harris: cinco Emmys
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
