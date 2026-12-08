@@ -2286,3 +2286,27 @@ VALUES
     (22, 108), (24, 108), (30, 108)         -- Obito
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría adicional de perfiles de popularidad 83.
+-- Zendaya tiene créditos en cine y televisión, pertenece a franquicias
+-- cinematográficas y ganó un Globo de Oro por Euphoria.
+-- https://www.zendaya.com/
+-- https://goldenglobes.com/person/zendaya/
+-- Karol G nació en 1991 y está acreditada como compositora de sus canciones.
+-- https://www.biography.com/musicians/a19830009/karol-g
+-- https://credits.fm/musician/de22adae-f8ac-414f-b653-b0162611bd60
+-- Andrés Manuel López Obrador tiene cuatro hijos.
+-- https://kesq.com/news/national-world/cnn-world/2026/10/29/andres-manuel-lopez-obrador-fast-facts-5/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (22, 992),   -- Zendaya: serie de televisión
+    (23, 992),   -- Zendaya: película
+    (30, 992),   -- Zendaya: franquicia
+    (3466, 992), -- Zendaya: Globo de Oro
+    (1302, 1499), -- Karol G: siglo XX
+    (59, 1499),   -- Karol G: compositora
+    (3259, 2497)  -- AMLO: padre
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
