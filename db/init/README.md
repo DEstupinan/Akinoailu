@@ -36,3 +36,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 17. `023_auditoria_calidad_y_popularidad_73.sql`: completa habilidades y clasificaciones faltantes, corrige relaciones de especie y añade datos de nacimiento verificados en perfiles de popularidad 73.
 18. `024_auditoria_calidad_y_popularidad_72.sql`: corrige redundancias geográficas, depura atributos inadecuados y completa especie, identidad y profesión en personajes de popularidad 72.
 19. `025_auditoria_calidad_y_popularidad_71.sql`: completa rasgos de especie, edad, identidad, protagonismo, habilidades y poderes de perfiles con popularidad 71.
+
+20. `026_auditoria_calidad_y_popularidad_70.sql`: completa rasgos de identidad, edad, protagonismo, habilidades y naturaleza en perfiles seleccionados de popularidad 70.
