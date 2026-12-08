@@ -1867,3 +1867,103 @@ VALUES
     (3277, 547)   -- Matt Damon
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Primera pasada de cobertura de personajes de máxima popularidad (95-99).
+-- Se priorizan relaciones positivas claras y atributos ya existentes en el catálogo.
+-- Goku / Vegeta: Dragon Ball Official Site, medios de la franquicia:
+-- https://en.dragon-ball-official.com/about
+-- Lionel Messi: capitanía AFA y datos familiares:
+-- https://www.afa.com.ar/es/posts/lionel-messi-el-capitan-que-transformo-el-liderazgo-de-la-seleccion-argentina
+-- https://kesq.com/news/national-world/cnn-world/2026/10/08/lionel-messi-fast-facts-8/
+-- Mario: anuncio oficial de película animada de Nintendo:
+-- https://www.nintendo.co.jp/corporate/release/en/2024/240310.html
+-- Pikachu: Pokémon Company, serie y películas:
+-- https://corporate.pokemon.co.jp/en/business/movies/
+-- Cristiano Ronaldo: Juventus y biografía familiar:
+-- https://www.juventus.com/en/news/articles/cristiano-ronaldo-is-bianconero
+-- https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+-- https://kesq.com/news/national-world/cnn-world/2026/11/05/cristiano-ronaldo-fast-facts-5/
+-- Naruto: sitio oficial, Hokage y padre de Boruto:
+-- https://naruto-official.com/en/about
+-- https://naruto-official.com/en/anime/boruto
+-- Mickey Mouse: sitio oficial Disney:
+-- https://mickey.disney.com/
+-- Spider-Man: perfil oficial Marvel:
+-- https://www.marvel.com/characters/spider-man-peter-parker/
+-- Batman: medios oficiales DC:
+-- https://www.dc.com/blog/2025-09-29/how-to-watch-batman-s-animated-movies-in-order
+-- https://www.dc.com/games
+-- Maradona: Ministerio de Relaciones Exteriores de Argentina, reconocimiento de su hijo:
+-- https://www.cancilleria.gob.ar/en/announcements/news/diego-maradonas-italian-son-granted-argentine-citizenship
+-- Michael Jackson: Songwriters Hall of Fame, BMI y Rock & Roll Hall of Fame:
+-- https://www.songhall.org/profiles/michael-jackson
+-- https://www.bmi.com/news/bmi_mourns_the_passing_of_michael_jackson
+-- https://rockhall.com/inductees/michael-jackson/
+-- Darth Vader: Databank oficial StarWars:
+-- https://www.starwars.com/databank/darth-vader
+-- Michael Jordan: NBA, biografía y familia:
+-- https://www.nba.com/news/history-nba-legend-michael-jordan
+-- https://cdn.nba.com/teams/uploads/sites/1610612766/2026/05/2025-26-Charlotte-Hornets-YB.pdf#page=6
+-- Superman: filmografía animada, televisión y juegos oficiales DC:
+-- https://www.dc.com/blog/2025/06/18/how-to-watch-superman-s-animated-movies-in-order
+-- https://www.dc.com/tv
+-- https://www.dc.com/games
+-- Elvis Presley: Graceland y Recording Academy:
+-- https://www.graceland.com/quick-facts
+-- https://www.grammy.com/artists/elvis-presley/6033
+-- https://rockhall.com/inductees/elvis-presley/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (22, 2),
+    (23, 2),
+    (24, 2),
+    (30, 2),
+    (3259, 3),
+    (39, 3),
+    (21, 4),
+    (23, 4),
+    (22, 5),
+    (23, 5),
+    (30, 5),
+    (3259, 1),
+    (39, 1),
+    (3521, 1),
+    (22, 7),
+    (30, 7),
+    (3259, 7),
+    (39, 7),
+    (22, 9),
+    (30, 9),
+    (21, 11),
+    (22, 11),
+    (24, 11),
+    (30, 11),
+    (3259, 14),
+    (21, 12),
+    (22, 12),
+    (24, 12),
+    (30, 12),
+    (59, 8),
+    (3558, 8),
+    (3560, 8),
+    (21, 13),
+    (22, 13),
+    (30, 13),
+    (39, 13),
+    (3259, 16),
+    (21, 18),
+    (22, 18),
+    (24, 18),
+    (30, 18),
+    (22, 20),
+    (23, 20),
+    (24, 20),
+    (30, 20),
+    (23, 31),
+    (3465, 31),
+    (3259, 31),
+    (3560, 31)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
