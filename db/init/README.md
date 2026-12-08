@@ -46,3 +46,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 23. `029_auditoria_calidad_y_popularidad_67.sql`: completa naturaleza, edad, protagonismo, poderes, magia, combate y capacidades intelectuales en perfiles seleccionados de popularidad 67.
 
 24. `030_auditoria_calidad_y_popularidad_66.sql`: completa especie, edad, habilidades, deporte y trayectoria artística en perfiles seleccionados de popularidad 66.
+
+25. `031_auditoria_calidad_y_popularidad_65.sql`: completa identidad, adultez, profesión militar, combate, equipo y composición musical en perfiles seleccionados de popularidad 65.
