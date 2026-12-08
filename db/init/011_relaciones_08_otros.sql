@@ -1855,3 +1855,18 @@ VALUES
     (3466, 689)   -- Cillian Murphy
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de rasgos físicos: omisiones en es_calvo (atributo 94).
+-- Agente 47 y Kingpin ya existen como entidades y cumplen el rasgo.
+-- Fuentes:
+-- https://www.youtube.com/watch?v=o4tbzELZ3aA (PlayStation: los desarrolladores describen a Agent 47 como calvo)
+-- https://www.marvel.com/characters/kingpin/
+-- https://www.marvel.com/comics/issue/ (material oficial de referencia visual de Kingpin)
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (94, 865),  -- Agente 47
+    (94, 1153)  -- Kingpin (Wilson Fisk)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
