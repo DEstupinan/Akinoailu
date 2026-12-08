@@ -48,7 +48,7 @@ WHERE (atributo_id, entidad_id) IN (
     (3293, 249), -- Nicki Nicole: ya consta trap latino
     (3293, 253), -- Sebastián Yatra: ya consta reguetón
     (3625, 264), -- Vito Corleone: ya consta Italia como país de nacimiento
-    (1529, 240)  -- Kurisu: ya está clasificada como personaje principal de anime
+    (1168, 240)  -- Kurisu: ya está clasificada como personaje principal de anime
 );
 
 INSERT INTO entidad_atributo (atributo_id, entidad_id)
@@ -105,7 +105,7 @@ BEGIN
         (3293, 249),
         (3293, 253),
         (3625, 264),
-        (1529, 240)
+        (1168, 240)
     ) AS retiradas(atributo_id, entidad_id)
     WHERE EXISTS (
         SELECT 1 FROM entidad_atributo ea
