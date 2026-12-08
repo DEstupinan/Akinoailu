@@ -72,3 +72,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 36. `042_auditoria_calidad_y_popularidad_54.sql`: completa rasgos de edad, liderazgo, naturaleza folclórica y trayectoria en perfiles seleccionados de popularidad 54.
 
 37. `043_auditoria_calidad_y_popularidad_53.sql`: completa edad, liderazgo, profesiones y antagonismo en perfiles seleccionados de popularidad 53.
+
+38. `044_auditoria_calidad_y_popularidad_52.sql`: completa edad, liderazgo, composición musical, danza, actuación, entrenamiento y transformaciones en perfiles seleccionados de popularidad 52.
