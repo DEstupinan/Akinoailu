@@ -2136,15 +2136,3 @@ VALUES
     (3249, 86) -- Shakira: madre de Milan y Sasha
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
-
-
--- Auditoría de rasgos físicos en perfiles de alta popularidad.
--- Dwayne Johnson presenta la cabeza afeitada; el atributo es_calvo (94)
--- contempla expresamente a quienes tienen muy poco pelo o la cabeza calva.
--- https://www.gq.com/story/dwayne-johnson-men-of-the-year-cover-2024
-BEGIN;
-INSERT INTO entidad_atributo (atributo_id, entidad_id)
-VALUES
-    (94, 63) -- Dwayne Johnson
-ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
-COMMIT;
