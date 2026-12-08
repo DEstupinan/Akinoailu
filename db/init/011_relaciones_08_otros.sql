@@ -1753,3 +1753,17 @@ VALUES
     (3277, 469)   -- Robert Downey Jr.: actor ganador por Oppenheimer
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de cobertura de premios Emmy (atributo 3464).
+-- Ganadores presentes en el catálogo sin relación registrada.
+-- Fuentes oficiales de la Television Academy:
+-- https://www.televisionacademy.com/bios/bryan-cranston
+-- https://www.televisionacademy.com/bios/zendaya
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3464, 2365), -- Bryan Cranston: siete premios Emmy
+    (3464, 992)   -- Zendaya: dos premios Emmy
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
