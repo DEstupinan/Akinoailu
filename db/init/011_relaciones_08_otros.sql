@@ -2103,3 +2103,23 @@ VALUES
     (59, 60)    -- Bad Bunny: compositor
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Cuarta pasada: verificar apariciones en videojuegos de personajes de máxima popularidad.
+-- Star Wars: Lucasfilm confirma a Luke Skywalker y Darth Vader en Galaxy of Heroes:
+-- https://www.lucasfilm.com/what-we-do/games/
+-- Naruto y Sasuke: videojuego oficial de Naruto anunciado por Bandai:
+-- https://www.bandai.co.jp/en/info/press_261011.pdf
+-- Homer Simpson: aparece como personaje jugable en The Simpsons Game:
+-- https://www.nintendo.com/en-gb/Games/Nintendo-DS/The-Simpsons-Game-273344.html
+-- https://s204.q4cdn.com/701424631/files/doc_news/2007/10/1/313881.pdf
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (24, 13), -- Darth Vader
+    (24, 38), -- Luke Skywalker
+    (24, 15), -- Homer Simpson
+    (24, 7),  -- Naruto Uzumaki
+    (24, 23)  -- Sasuke Uchiha
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
