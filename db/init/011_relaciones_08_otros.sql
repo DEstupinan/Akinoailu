@@ -2200,3 +2200,29 @@ VALUES
     (24, 52)    -- James Bond: videojuego
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de vínculos familiares en perfiles de popularidad 85-86.
+-- Thalía es madre de Sabrina y Matthew.
+-- https://www.elespectador.com/revista-vea/famosos/thalia-habla-de-sus-hijos-y-su-rol-de-mama-exclusivo-vea-portada-vea/
+-- Romeo Santos es padre de cinco hijos.
+-- https://www.univision.com/famosos/romeo-santos-hijo-autismo-fundacion
+-- Muhammad Ali tuvo nueve hijos.
+-- https://alicenter.org/meet-ali/in-his-corner/
+-- Rafael Nadal tiene un hijo.
+-- https://www.atptour.com/en/players/cswiki/N409/bio
+-- Usain Bolt es padre de al menos una hija.
+-- https://www.biography.com/athletes/a45897247/usain-bolt
+-- Pablo Escobar tuvo dos hijos.
+-- https://www.biography.com/crime/pablo-escobar
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3249, 575),  -- Thalía: es madre
+    (3259, 307),  -- Romeo Santos: es padre
+    (3259, 76),   -- Muhammad Ali: es padre
+    (3259, 83),   -- Rafael Nadal: es padre
+    (3259, 87),   -- Usain Bolt: es padre
+    (3259, 1539)  -- Pablo Escobar: es padre
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
