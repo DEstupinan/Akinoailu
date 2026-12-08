@@ -1,8 +1,7 @@
+%% db.pl - Acceso a PostgreSQL y conversión entre filas SQL y términos Prolog.
+%% Modelo actual: la ausencia de una relación entidad_atributo se interpreta como NO.
 
-%% ============================================================
-%% CAPA DE DATOS - db.pl
-%% Modelo cerrado: ausencia de relación = NO.
-%% ============================================================
+
 
 :- module(db, [
     estadisticas_candidatos/3,
@@ -12,10 +11,7 @@
 :- use_module(library(lists)).
 :- use_module(library(odbc)).
 
-%% ============================================================
-%% CONEXIÓN
-%% ============================================================
-
+%% con_conexion_odbc(-Conexion): abre la conexión ODBC configurada para Akinoailu.
 con_conexion_odbc(Cx) :-
     odbc_connect('akinoailu_dsn', Cx,
         [
@@ -24,6 +20,7 @@ con_conexion_odbc(Cx) :-
             open(multiple)
         ]).
 
+%% ejecutar_consulta(+Conexion, +SQL, +Parametros, -Filas): ejecuta una consulta preparada y recoge sus filas.
 ejecutar_consulta(Cx, SQL, Params, Filas) :-
     setup_call_cleanup(
         odbc_prepare(Cx, SQL, [default, default], Stmt),
@@ -35,18 +32,7 @@ ejecutar_consulta(Cx, SQL, Params, Filas) :-
         odbc_free_statement(Stmt)
     ).
 
-%% ============================================================
-%% CANDIDATOS
-%%
-%% Parámetros:
-%%   1. Atributos respondidos SÍ.
-%%   2. Atributos respondidos NO.
-%%
-%% Modelo cerrado:
-%%   SÍ -> debe existir la relación.
-%%   NO -> no debe existir la relación.
-%% ============================================================
-
+%% cte_candidatos(-SQL): genera la consulta base que filtra entidades según respuestas SÍ y NO.
 cte_candidatos(SQL) :-
     atomic_list_concat([
         'WITH dom AS (',
@@ -79,20 +65,7 @@ cte_candidatos(SQL) :-
         ')'
     ], ' ', SQL).
 
-%% ============================================================
-%% ESTADÍSTICAS COMBINADAS
-%%
-%% Calcula en una sola consulta:
-%%   - Total de candidatos.
-%%   - Cantidad de candidatos con cada atributo (SÍ).
-%%   - Cantidad de candidatos sin cada atributo (NO).
-%%
-%% Solo devuelve atributos que dividen a los candidatos:
-%%   0 < Si < Total.
-%%
-%% La CTE candidatos se reutiliza para el total y los positivos.
-%% ============================================================
-
+%% sql_estadisticas(-SQL): genera la consulta que cuenta candidatos y divisiones posibles por atributo.
 sql_estadisticas(SQL) :-
     cte_candidatos(CTE),
     atomic_list_concat([
@@ -130,10 +103,7 @@ sql_estadisticas(SQL) :-
 
     ], ' ', SQL).
 
-%% ============================================================
-%% CONSULTA DE CANDIDATO ÚNICO
-%% ============================================================
-
+%% sql_unico(-SQL): genera la consulta para recuperar el candidato restante.
 sql_unico(SQL) :-
     cte_candidatos(CTE),
     atomic_list_concat(
@@ -145,10 +115,7 @@ sql_unico(SQL) :-
         SQL
     ).
 
-%% ============================================================
-%% API PÚBLICA
-%% ============================================================
-
+%% estadisticas_candidatos(+Respuestas, -Total, -Cuentas): devuelve el total y una lista de cuenta(Clave, Pregunta, Si, No).
 estadisticas_candidatos(Respuestas, Total, Cuentas) :-
     parametros(Respuestas, Params),
     sql_estadisticas(SQL),
@@ -174,10 +141,7 @@ estadisticas_candidatos(Respuestas, Total, Cuentas) :-
         odbc_disconnect(Cx)
     ).
 
-%% ============================================================
-%% CONVERSIÓN DE RESULTADOS
-%% ============================================================
-
+%% filas_a_estadisticas(+Filas, -Total, -Cuentas): transforma el resultado ODBC en estadísticas del motor.
 filas_a_estadisticas(
     [row(Total, _, _, _, _, _)|Filas],
     Total,
@@ -190,16 +154,14 @@ filas_a_estadisticas(
     ),
     maplist(fila_a_cuenta, FilasCuentas, Cuentas).
 
+%% fila_a_cuenta(+Fila, -Cuenta): convierte una fila SQL en cuenta(Clave, Pregunta, Si, No).
 fila_a_cuenta(
     row(Nombre, Pregunta, Si, No),
     cuenta(Atributo, Pregunta, Si, No)
 ) :-
     atom_string(Atributo, Nombre).
 
-%% ============================================================
-%% OBTENER CANDIDATO ÚNICO
-%% ============================================================
-
+%% obtener_unico_candidato(+Respuestas, -Id, -Nombre): recupera el personaje si queda un único candidato.
 obtener_unico_candidato(Respuestas, Id, Nombre) :-
     parametros(Respuestas, Params),
     sql_unico(SQL),
@@ -220,24 +182,20 @@ obtener_unico_candidato(Respuestas, Id, Nombre) :-
         odbc_disconnect(Cx)
     ).
 
-%% ============================================================
-%% PARÁMETROS: ARRAYS POSTGRESQL DE ATRIBUTOS SÍ Y NO
-%%
-%% Se escapan comillas y barras invertidas para no romper
-%% la representación del array de PostgreSQL.
-%% ============================================================
-
+%% parametros(+Respuestas, -Parametros): separa atributos SÍ/NO y los prepara como arrays PostgreSQL.
 parametros(Respuestas, [SiArr, NoArr]) :-
     findall(A, member(si(A), Respuestas), Si),
     findall(A, member(no(A), Respuestas), No),
     lista_pg(Si, SiArr),
     lista_pg(No, NoArr).
 
+%% lista_pg(+Atributos, -Array): serializa una lista de átomos como array de PostgreSQL.
 lista_pg(Atributos, Arr) :-
     maplist(elemento_pg, Atributos, Elementos),
     atomic_list_concat(Elementos, ',', Interior),
     format(atom(Arr), '{~w}', [Interior]).
 
+%% elemento_pg(+Atributo, -Elemento): escapa y entrecomilla un elemento del array.
 elemento_pg(Atributo, Elemento) :-
     atom_chars(Atributo, Caracteres),
     maplist(
@@ -249,6 +207,7 @@ elemento_pg(Atributo, Elemento) :-
     atom_chars(Contenido, Escapados),
     format(atom(Elemento), '"~w"', [Contenido]).
 
+%% escapar_caracter_array(+Caracter, -Partes): escapa comillas y barras invertidas para arrays PostgreSQL.
 escapar_caracter_array('"', ['\\', '"']) :- !.
 escapar_caracter_array('\\', ['\\', '\\']) :- !.
 escapar_caracter_array(Caracter, [Caracter]).

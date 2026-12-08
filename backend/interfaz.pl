@@ -1,18 +1,18 @@
-%% ============================================================
-%% CAPA PUBLICA / ORQUESTADOR
-%% ============================================================
+%% interfaz.pl - Orquestador del motor: combina el filtrado de candidatos y la estrategia.
+
 :- module(interfaz, [siguiente_accion/2]).
 
 :- use_module(estrategia).
 :- use_module(db).
 
-%% Respuestas = [si(Atributo), no(OtroAtributo), ...]
-%% Accion = adivinar(Id, Nombre) | preguntar(Clave, Pregunta)
-%%        | sin_candidatos | sin_preguntas
+%% siguiente_accion(+Respuestas, -Accion): calcula estadísticas y determina la acción siguiente.
+%% Accion: preguntar(Clave, Pregunta), adivinar(Id, Nombre), sin_candidatos o sin_preguntas.
 siguiente_accion(Respuestas, Accion) :-
     estadisticas_candidatos(Respuestas, Total, Cuentas),
     decidir_accion(Total, Cuentas, Respuestas, Accion).
 
+%% decidir_accion(+Total, +Cuentas, +Respuestas, -Accion): resuelve los casos terminales
+%% o delega en mejor_pregunta/4 cuando quedan varios candidatos.
 decidir_accion(Total, _Cuentas, _Respuestas, sin_candidatos) :-
     Total =:= 0,
     !.
