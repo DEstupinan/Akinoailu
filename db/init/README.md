@@ -9,6 +9,7 @@ Orden de carga:
 3. `003_atributos.sql`: inserta los 548 atributos.
 4. `004` a `011`: cargan las relaciones por temática.
 5. `012_actualizar_secuencias.sql`: sincroniza las secuencias después de insertar IDs explícitos.
+6. `013_enriquecimiento_01_personajes_baja_cobertura.sql`: añade relaciones afirmativas verificadas para personajes con baja cobertura.
 
 Los IDs originales se conservan. Las relaciones usan `ON CONFLICT DO NOTHING`.
 
