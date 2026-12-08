@@ -17,8 +17,8 @@
 -- https://www.youtube.com/watch?v=k3Jl86HCoBE
 -- Widowmaker es una adulta, asesina profesional y francotiradora.
 -- https://overwatch.blizzard.com/en-us/heroes/widowmaker/
--- Arwen pertenece a la realeza élfica y renuncia a su inmortalidad.
--- https://www.theonering.net/torwp/2010/12/29/41422-character-profile-thorin-oakenshield/
+-- Arwen es hija de Elrond, posteriormente reina y elige la mortalidad.
+-- https://tolkiengateway.net/wiki/Arwen
 
 BEGIN;
 
