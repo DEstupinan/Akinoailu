@@ -1,0 +1,88 @@
+.detective {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1;
+    margin: 0;
+    isolation: isolate;
+}
+
+/* Iluminación ambiental detrás del personaje. */
+.detective::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            rgba(180, 125, 70, 0.16),
+            rgba(35, 45, 68, 0.12) 45%,
+            transparent 72%);
+    filter: blur(35px);
+}
+
+/* Ilustración principal. */
+.detective__image {
+    display: block;
+    width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+
+    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.55));
+
+    /* Difumina el borde de la imagen para integrarla con el fondo. */
+    -webkit-mask-image: radial-gradient(ellipse at center,
+            #000 55%,
+            rgba(0, 0, 0, 0.9) 70%,
+            transparent 96%);
+
+    mask-image: radial-gradient(ellipse at center,
+            #000 55%,
+            rgba(0, 0, 0, 0.9) 70%,
+            transparent 96%);
+
+    animation:
+        detective-appear 700ms ease both,
+        detective-float 6s ease-in-out 700ms infinite;
+}
+
+/* Movimiento de reposo. */
+@keyframes detective-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* Entrada cuando cambia la pose. */
+@keyframes detective-appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Durante la carga permanece más concentrado. */
+.detective--loading .detective__image {
+    animation:
+        detective-appear 700ms ease both,
+        detective-float 3s ease-in-out 700ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .detective__image {
+        animation: none;
+    }
+}

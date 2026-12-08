@@ -1,43 +1,77 @@
 .game-card {
-  width: min(620px, calc(100vw - 40px));
-  min-height: 350px;
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  min-height: 370px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 48px;
+  gap: 22px;
+
+  padding: clamp(30px, 4vw, 52px);
   text-align: center;
-  border: 1px solid rgba(23, 32, 51, 0.08);
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 24px 70px rgba(49, 65, 89, 0.12);
+
+  border: 1px solid rgba(194, 151, 91, 0.38);
+  border-radius: 20px;
+
+  background:
+    linear-gradient(145deg,
+      rgba(24, 29, 43, 0.97),
+      rgba(10, 13, 21, 0.96));
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.5),
+    inset 0 0 30px rgba(204, 161, 99, 0.025);
+}
+
+.game-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 8px;
+
+  border: 1px solid rgba(194, 151, 91, 0.13);
+  border-radius: 14px;
+
+  pointer-events: none;
 }
 
 .eyebrow {
-  color: #4a9bab;
-  font-size: 13px;
+  position: relative;
+  color: #d3a967;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .game-card h2 {
+  position: relative;
   max-width: 480px;
-  font-family: system-ui, sans-serif;
-  font-size: clamp(26px, 5vw, 38px);
-  line-height: 1.15;
+
+  color: #f0e6d7;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .helper-text,
 .error-text {
-  max-width: 460px;
-  color: #677083;
-  line-height: 1.6;
+  position: relative;
+  max-width: 440px;
+
+  color: #aaa8aa;
+  line-height: 1.7;
 }
 
 .error-text {
-  color: #b54a4a;
+  color: #d98c83;
 }
 
 .primary-button,
@@ -45,35 +79,80 @@
 .text-button {
   border: 0;
   cursor: pointer;
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
 }
 
 .primary-button {
-  min-width: 180px;
-  padding: 15px 24px;
-  border-radius: 14px;
-  background: #172033;
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 12px 24px rgba(23, 32, 51, 0.18);
+  position: relative;
+
+  min-width: 210px;
+  padding: 16px 27px;
+
+  border: 1px solid #e8bd7d;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg,
+      #e6bf83,
+      #bd8644);
+
+  color: #18120d;
+  font-weight: 800;
+
+  box-shadow:
+    0 8px 28px rgba(193, 139, 70, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.4);
 }
 
-.primary-button:hover,
-.answer-button:hover {
-  transform: translateY(-2px);
+.primary-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 35px rgba(193, 139, 70, 0.32),
+    inset 0 1px rgba(255, 255, 255, 0.4);
 }
 
+.primary-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.primary-button:focus-visible,
+.answer-button:focus-visible,
+.text-button:focus-visible {
+  outline: 2px solid #e9be7b;
+  outline-offset: 4px;
+}
+
+/* Indicador de carga. */
 .loader {
-  width: 46px;
-  height: 46px;
-  border: 5px solid #e6ebef;
-  border-top-color: #4a9bab;
+  width: 48px;
+  height: 48px;
+
+  border: 3px solid rgba(207, 166, 104, 0.18);
+  border-top-color: #d7ad70;
   border-radius: 50%;
-  animation: spin 800ms linear infinite;
+
+  animation: spin 900ms linear infinite;
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .primary-button,
+  .answer-button,
+  .text-button {
+    transition: none;
+  }
+
+  .loader {
+    animation-duration: 2.5s;
   }
 }

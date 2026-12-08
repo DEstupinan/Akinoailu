@@ -1,35 +1,66 @@
 .game-shell {
+  position: relative;
+  isolation: isolate;
+
   min-height: 100vh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 28px;
-  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 30px;
+  padding: 36px clamp(20px, 5vw, 80px);
+
+  overflow: hidden;
+
+  color: #eee6d9;
+
   background:
-    radial-gradient(circle at 15% 15%, rgba(83, 170, 189, 0.16), transparent 28%),
-    radial-gradient(circle at 85% 85%, rgba(244, 184, 96, 0.18), transparent 24%),
-    #f2f5f7;
+    radial-gradient(ellipse at 20% 45%,
+      rgba(65, 77, 108, 0.22),
+      transparent 42%),
+    radial-gradient(ellipse at 80% 75%,
+      rgba(157, 104, 51, 0.12),
+      transparent 38%),
+    linear-gradient(135deg,
+      #080b13,
+      #101522 55%,
+      #090c13);
 }
 
+/* Identidad de Akinoailu. */
 .brand {
+  width: min(1120px, 100%);
   display: flex;
   align-items: center;
-  gap: 14px;
-  width: min(620px, 100%);
+  gap: 16px;
+
+  position: relative;
+  z-index: 1;
 }
 
 .brand-mark {
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
+
   display: grid;
   place-items: center;
+
+  border: 1px solid rgba(205, 160, 94, 0.6);
   border-radius: 16px;
-  background: #172033;
-  color: #ffffff;
-  font-family: system-ui, sans-serif;
-  font-size: 24px;
+
+  background: linear-gradient(145deg,
+      #292319,
+      #12151e);
+
+  color: #e0b775;
+  font-family: Georgia, serif;
+  font-size: 27px;
   font-weight: 700;
-  box-shadow: 0 12px 24px rgba(23, 32, 51, 0.16);
+
+  box-shadow:
+    0 0 24px rgba(199, 148, 78, 0.12),
+    inset 0 0 15px rgba(199, 148, 78, 0.06);
 }
 
 .brand p,
@@ -41,19 +72,69 @@
 }
 
 .brand p {
-  color: #718096;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  color: #bd9b6c;
+  font-size: 11px;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
 }
 
 .brand h1 {
-  font-family: system-ui, sans-serif;
-  font-size: 28px;
+  color: #f0dfc3;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 0.04em;
 }
 
+/* Personaje + tarjeta. */
+.game-stage {
+  width: min(1120px, 100%);
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr) minmax(380px, 1.05fr);
+
+  align-items: center;
+  gap: clamp(20px, 4vw, 65px);
+}
+
+/* Contador de respuestas. */
 .answer-count {
+  width: min(1120px, 100%);
   margin: 0;
-  color: #7c8494;
+
+  color: #8f929e;
   font-size: 13px;
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .game-shell {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 25px 18px 35px;
+  }
+
+  .brand {
+    margin-bottom: 5px;
+  }
+
+  .brand h1 {
+    font-size: 26px;
+  }
+
+  .game-stage {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .detective {
+    width: min(75vw, 340px);
+    justify-self: center;
+    margin-bottom: -25px;
+    z-index: 1;
+  }
+
+  .answer-count {
+    text-align: center;
+  }
 }
