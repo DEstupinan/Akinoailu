@@ -50,3 +50,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 25. `031_auditoria_calidad_y_popularidad_65.sql`: completa identidad, adultez, profesión militar, combate, equipo y composición musical en perfiles seleccionados de popularidad 65.
 
 26. `032_auditoria_calidad_y_popularidad_64.sql`: completa liderazgo, combate, armas, especie, capacidades y naturaleza en perfiles seleccionados de popularidad 64.
+
+27. `033_auditoria_calidad_y_popularidad_63.sql`: completa especie, edad, liderazgo, poderes, protagonismo y capacidades distintivas en perfiles seleccionados de popularidad 63.
