@@ -12,7 +12,6 @@ BEGIN;
 INSERT INTO entidad_atributo (atributo_id, entidad_id)
 VALUES
     -- Animación
-    -- Videojuegos
     (21, 15), -- Homer Simpson
     (30, 15), -- Homer Simpson
     (22, 15), -- Homer Simpson
@@ -78,7 +77,6 @@ VALUES
     (30, 256), -- Stitch
     (23, 256), -- Stitch
     (10, 256), -- Stitch
-    -- Stitch
     (3409, 256), -- Stitch
     (3252, 256), -- Stitch
     (21, 324), -- Baymax
@@ -86,7 +84,6 @@ VALUES
     (23, 324), -- Baymax
     (9, 324), -- Baymax
     (3252, 324), -- Baymax
-    -- Baymax
     (21, 344), -- Judy Hopps
     (30, 344), -- Judy Hopps
     (23, 344), -- Judy Hopps
@@ -131,6 +128,7 @@ VALUES
     (14, 1101), -- Ben Tennyson
     (36, 1101), -- Ben Tennyson
     (3404, 1101), -- Ben Tennyson
+    -- Videojuegos
     (24, 4), -- Mario (Super Mario)
     (30, 4), -- Mario (Super Mario)
     (31, 4), -- Mario (Super Mario)
@@ -206,7 +204,6 @@ VALUES
     (24, 217), -- Creeper (Minecraft)
     (30, 217), -- Creeper (Minecraft)
     (8, 217), -- Creeper (Minecraft)
-    -- Creeper (Minecraft)
     (24, 223), -- Enderman (Minecraft)
     (30, 223), -- Enderman (Minecraft)
     (8, 223), -- Enderman (Minecraft)
@@ -224,7 +221,6 @@ VALUES
     (24, 441), -- Kirby
     (30, 441), -- Kirby
     (36, 441), -- Kirby
-    -- Kirby
     -- Kirby
     (24, 407), -- Crash Bandicoot
     (30, 407), -- Crash Bandicoot
