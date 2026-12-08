@@ -1783,3 +1783,24 @@ VALUES
     (3276, 2202)  -- Niels Henrik David Bohr: Nobel de Física 1922
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Segunda pasada de cobertura de premios Óscar (atributo 3277).
+-- Ganadores adicionales ya presentes en el catálogo.
+-- Fuentes oficiales de la Academy of Motion Picture Arts and Sciences:
+-- https://www.oscars.org/oscars/ceremonies/1991
+-- https://www.oscars.org/oscars/ceremonies/2004
+-- https://www.oscars.org/oscars/ceremonies/2005
+-- https://www.oscars.org/oscars/ceremonies/2009
+-- https://www.oscars.org/oscars/ceremonies/2011
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3277, 2600), -- Whoopi Goldberg: Ghost
+    (3277, 925),  -- Jamie Foxx: Ray
+    (3277, 1118), -- Charlize Theron: Monster
+    (3277, 505),  -- Christian Bale: The Fighter
+    (3277, 836),  -- Natalie Portman: Black Swan
+    (3277, 529)   -- Heath Ledger: The Dark Knight
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
