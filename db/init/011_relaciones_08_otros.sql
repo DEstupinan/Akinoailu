@@ -2159,3 +2159,18 @@ VALUES
     (3259, 42)  -- Shrek
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de premios Óscar en perfiles de popularidad 85.
+-- Leonardo DiCaprio ganó el Óscar al mejor actor por The Revenant (2016).
+-- https://www.oscars.org/es/oscars/ceremonies/2016/F--J
+-- Kobe Bryant ganó el Óscar al mejor cortometraje animado como coautor
+-- de Dear Basketball (2018); el atributo cubre cualquier categoría.
+-- https://www.oscars.org/oscars/ceremonies/2018
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3277, 72), -- Leonardo DiCaprio
+    (3277, 70)  -- Kobe Bryant
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
