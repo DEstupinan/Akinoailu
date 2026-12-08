@@ -1767,3 +1767,19 @@ VALUES
     (3464, 992)   -- Zendaya: dos premios Emmy
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de cobertura del Nobel (atributo 3276).
+-- Laureados ya presentes en el catálogo y sin relación registrada.
+-- Fuentes oficiales de NobelPrize.org:
+-- https://www.nobelprize.org/prizes/literature/1954/summary/
+-- https://www.nobelprize.org/prizes/literature/1950/summary/
+-- https://www.nobelprize.org/prizes/physics/1922/summary/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3276, 1128), -- Ernest Hemingway: Nobel de Literatura 1954
+    (3276, 2921), -- Bertrand Russell: Nobel de Literatura 1950
+    (3276, 2202)  -- Niels Henrik David Bohr: Nobel de Física 1922
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
