@@ -1821,3 +1821,37 @@ VALUES
     (3464, 1061)  -- Neil Patrick Harris: cinco Emmys
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de cobertura de Globos de Oro (atributo 3466).
+-- Ganadores presentes en el catálogo que no tenían relación registrada.
+-- Fuentes oficiales de GoldenGlobes.com:
+-- https://goldenglobes.com/person/leonardo-dicaprio/
+-- https://goldenglobes.com/person/tom-hanks/
+-- https://goldenglobes.com/person/brad-pitt/
+-- https://goldenglobes.com/person/meryl-streep/
+-- https://goldenglobes.com/person/denzel-washington/
+-- https://goldenglobes.com/person/christian-bale/
+-- https://goldenglobes.com/person/kate-winslet/
+-- https://goldenglobes.com/person/robert-downey-jr/
+-- https://goldenglobes.com/person/jennifer-lawrence/
+-- https://goldenglobes.com/person/emma-stone/
+-- https://goldenglobes.com/person/cate-blanchett/
+-- https://goldenglobes.com/person/cillian-murphy/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3466, 72),   -- Leonardo DiCaprio
+    (3466, 485),  -- Tom Hanks
+    (3466, 134),  -- Brad Pitt
+    (3466, 2439), -- Meryl Streep
+    (3466, 1854), -- Denzel Washington
+    (3466, 505),  -- Christian Bale
+    (3466, 1366), -- Kate Winslet
+    (3466, 469),  -- Robert Downey Jr.
+    (3466, 2165), -- Jennifer Lawrence
+    (3466, 695),  -- Emma Stone
+    (3466, 2368), -- Cate Blanchett
+    (3466, 689)   -- Cillian Murphy
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
