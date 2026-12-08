@@ -82,3 +82,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 41. `047_auditoria_cobertura_global_71_70.sql`: segundo barrido de perfiles con menor cobertura en los niveles 71 y 70; completa identidad, edad, protagonismo, liderazgo, familia y capacidades.
 
 42. `048_auditoria_cobertura_global_69_68.sql`: segundo barrido de perfiles con menor cobertura en los niveles 69 y 68; completa identidad, edad, protagonismo, liderazgo, naturaleza y capacidades.
+
+43. `049_auditoria_cobertura_global_70.sql`: completa perfiles restantes de baja cobertura en popularidad 70, priorizando identidad, edad, protagonismo, poderes y liderazgo.
