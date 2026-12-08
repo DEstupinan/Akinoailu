@@ -1848,3 +1848,22 @@ VALUES
     (94, 1153)  -- Kingpin (Wilson Fisk)
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Completar ganadores del Óscar detectados en la auditoría de cobertura (atributo 3277).
+-- Se excluyen Jennifer Lawrence y Robert Downey Jr., cuyas relaciones ya existían.
+-- Fuentes oficiales de la Academy of Motion Picture Arts and Sciences:
+-- https://www.oscars.org/oscars/ceremonies/2024
+-- https://www.oscars.org/es/oscars/ceremonies/2005/S
+-- https://www.oscars.org/oscars/ceremonies/2000
+-- https://www.oscars.org/oscars/ceremonies/1998
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3277, 695),  -- Emma Stone
+    (3277, 2368), -- Cate Blanchett
+    (3277, 689),  -- Cillian Murphy
+    (3277, 2663), -- Kevin Spacey
+    (3277, 547)   -- Matt Damon
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
