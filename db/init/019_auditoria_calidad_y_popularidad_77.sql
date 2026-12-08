@@ -22,6 +22,13 @@
 -- https://www.netflix.com/tudum/articles/wednesday-character-cast-guide-season-1
 -- Disney identifica al Gato de Cheshire como personaje de Alicia:
 -- https://movies.disney.com/alice-in-wonderland-1951
+-- Steam, en la descripción oficial del juego de Scott Cawthon, define a
+-- Freddy y sus compañeros como robots animatrónicos:
+-- https://store.steampowered.com/app/319510/Five_Nights_at_Freddys/
+-- Disney identifica a Shere Khan como tigre y a Mowgli como humano:
+-- https://movies.disney.com/the-jungle-book-1967
+-- Disney describe a Tigger como tigre:
+-- https://characters.disney.com/winnie-the-pooh/tigger
 
 BEGIN;
 
@@ -81,7 +88,6 @@ VALUES
     (4, 303),    -- Norman Bates: humano
     (4, 314),    -- Tío Lucas: humano
     (4, 316),    -- William Afton: humano
-    (5, 279),    -- Gato de Cheshire: animal (idempotente)
     (5, 311),    -- Shere Khan: tigre
     (1527, 311), -- Shere Khan: animal antropomórfico
     (5, 313),    -- Tigger: tigre
