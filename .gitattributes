@@ -1,0 +1,2 @@
+# Excluir los scripts de inicialización de las estadísticas de lenguajes de GitHub
+db/init/*.sql linguist-detectable=false
