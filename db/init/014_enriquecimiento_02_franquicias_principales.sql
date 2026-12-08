@@ -1,5 +1,5 @@
 -- ============================================================
--- 014_enriquecimiento_02_fr nauquicias_principales.sql
+-- 014_enriquecimiento_02_franquicias_principales.sql
 -- Segunda tanda: personajes de Naruto, Dragon Ball y One Piece.
 --
 -- Se incorporan únicamente relaciones afirmativas nuevas usando
@@ -174,7 +174,7 @@ VALUES
     (36, 987), -- Tsunade (Naruto): tiene_superpoderes,
     (38, 1194), -- Shikamaru Nara: es_guerrero,
     (39, 1194), -- Shikamaru Nara: es_lider,
-    (1171, 1194), -- Shikamaru Nara: es_estudiante
+    (1171, 1194) -- Shikamaru Nara: es_estudiante
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 COMMIT;
