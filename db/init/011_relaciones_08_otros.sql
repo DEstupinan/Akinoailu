@@ -1700,3 +1700,34 @@ VALUES
     (3465, 61)    -- Beyoncé
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Segunda pasada de auditoría de ha_recibido_grammy (3465).
+-- Ganadores adicionales contrastados con los perfiles oficiales de la Recording Academy.
+-- https://www.grammy.com/artists/justin-timberlake/15478/
+-- https://www.grammy.com/artists/jay-z/9815/
+-- https://www.grammy.com/artists/ed-sheeran/6178/
+-- https://www.grammy.com/artists/50-cent/2468/
+-- https://www.grammy.com/artists/amy-winehouse/15694/
+-- https://www.grammy.com/artists/ariana-grande/18441/
+-- https://www.grammy.com/artists/john-lennon/3905/
+-- https://www.grammy.com/artists/bruno-mars/5082/
+-- https://www.grammy.com/artists/drake/12370/
+-- https://www.grammy.com/artists/kanye-west/6900/
+-- https://www.grammy.com/artists/paul-mccartney/4678/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3465, 818),  -- Justin Timberlake
+    (3465, 1357), -- Jay-Z
+    (3465, 898),  -- Ed Sheeran
+    (3465, 1307), -- 50 Cent
+    (3465, 1823), -- Amy Winehouse
+    (3465, 390),  -- Ariana Grande
+    (3465, 100),  -- John Lennon
+    (3465, 1109), -- Bruno Mars
+    (3465, 895),  -- Drake
+    (3465, 1151), -- Kanye West
+    (3465, 739)   -- Paul McCartney
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
