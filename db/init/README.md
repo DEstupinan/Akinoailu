@@ -58,3 +58,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 29. `035_auditoria_calidad_y_popularidad_61.sql`: completa profesiones creativas, edad, escolaridad, deporte, poderes e identidad secreta en perfiles seleccionados de popularidad 61.
 
 30. `036_auditoria_calidad_y_popularidad_60.sql`: completa edad, identidad, protagonismo, poderes y rasgos de combate en perfiles seleccionados de popularidad 60.
+
+31. `037_auditoria_calidad_y_popularidad_59.sql`: completa identidad, edad, capacidades distintivas y rasgos narrativos en perfiles seleccionados de popularidad 59.
