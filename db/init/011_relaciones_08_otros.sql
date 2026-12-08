@@ -2077,3 +2077,29 @@ VALUES
     (30, 21)
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Tercera pasada de verificación de relaciones positivas en figuras populares.
+-- Mario: presencia en serie de televisión:
+-- https://tv.apple.com/us/show/the-super-mario-bros-super-show/umc.cmc.6lfmkf0qolvqbb20c37t6jt6f
+-- Mickey Mouse: videojuego oficial Disney Epic Mickey:
+-- https://www.nintendo.com/us/store/products/disney-epic-mickey-rebrushed-switch-2/
+-- Bob Esponja: catálogo oficial de Nickelodeon, que incluye juegos:
+-- https://www.nick.com/fan-hub/spongebob-squarepants
+-- Neymar: CNN Brasil confirma a Davi Lucca como su hijo:
+-- https://www.cnnbrasil.com.br/pop/celebridades/davi-lucca-revela-se-pretende-seguir-legado-de-neymar-no-futebol/
+-- Ronaldinho: relación padre-hijo confirmada por BBC:
+-- https://www.myjoyonline.com/i-dont-feel-pressure-of-being-ronaldinhos-son/
+-- Bad Bunny: créditos de composición reconocidos por Recording Academy:
+-- https://www.grammy.com/songs/dtmf/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (22, 4),    -- Mario: The Super Mario Bros. Super Show!
+    (24, 9),    -- Mickey Mouse: Disney Epic Mickey
+    (24, 30),   -- Bob Esponja: videojuegos oficiales
+    (3259, 27), -- Neymar: padre
+    (3259, 85), -- Ronaldinho: padre
+    (59, 60)    -- Bad Bunny: compositor
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
