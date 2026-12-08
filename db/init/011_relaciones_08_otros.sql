@@ -2174,3 +2174,29 @@ VALUES
     (3277, 70)  -- Kobe Bryant
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de atributos biográficos y de obras en perfiles con baja cobertura.
+-- Elon Musk: padre, nacido en Pretoria (Sudáfrica) en 1971.
+-- https://www.biography.com/business-leaders/elon-musk
+-- PAC-MAN: protagonista de una franquicia con serie animada y aparición
+-- cinematográfica en Pixels; historial oficial de PAC-MAN.
+-- https://www.pacman.com/en/history/
+-- James Bond: personaje adulto de una franquicia con videojuegos oficiales,
+-- incluido 007 First Light (2026), desarrollado por IO Interactive.
+-- https://www.gamespress.com/en-US/THE-NAMES-BOND-JAMES-BOND-007-FIRST-LIGHT-FROM-IO-INTERACTIVE-AND-AMAZ
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3259, 65), -- Elon Musk: es padre
+    (3357, 65), -- Elon Musk: nació en Sudáfrica
+    (1302, 65), -- Elon Musk: nació en el siglo XX
+    (30, 78),   -- PAC-MAN: franquicia
+    (22, 78),   -- PAC-MAN: serie de televisión
+    (21, 78),   -- PAC-MAN: animación
+    (23, 78),   -- PAC-MAN: aparece en película
+    (13, 52),   -- James Bond: adulto
+    (30, 52),   -- James Bond: franquicia
+    (24, 52)    -- James Bond: videojuego
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
