@@ -6,6 +6,8 @@
 -- Fuentes:
 -- Beetlejuice es un demonio fantasmal y agente del caos.
 -- https://www.youtube.com/watch?v=t80XeiXBsks
+-- Charles Manson fue adulto y líder de la Manson Family.
+-- https://www.britannica.com/biography/Charles-Manson
 -- Sabretooth es un mutante humano con fuerza, sentidos y regeneración sobrehumanos.
 -- https://www.marvel.com/characters/sabretooth
 -- Escanor posee el poder Sunshine y capacidades físicas extraordinarias.
@@ -47,6 +49,10 @@ INSERT INTO entidad_atributo (atributo_id, entidad_id)
 VALUES
     -- Beetlejuice: antagonista de la película original.
     (32, 782),
+
+    -- Charles Manson: adulto y líder de la Manson Family.
+    (13, 788),
+    (39, 788),
 
     -- Sabretooth: mutante humano con poderes y capacidad de combate.
     (4, 791),
@@ -158,6 +164,7 @@ BEGIN
     INTO relaciones_faltantes
     FROM (VALUES
         (32, 782),
+        (13, 788), (39, 788),
         (4, 791), (36, 791), (38, 791),
         (13, 800), (36, 800), (38, 800),
         (4, 803), (14, 803), (1171, 803), (31, 803), (39, 803),
