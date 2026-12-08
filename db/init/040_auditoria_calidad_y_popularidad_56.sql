@@ -36,10 +36,9 @@ VALUES
     -- Eddie Guerrero: adulto; ya consta como luchador profesional.
     (13, 2631),
 
-    -- Mortadelo: adulto, agente secreto y capaz de cambiar de apariencia.
+    -- Mortadelo: adulto y agente secreto; sus disfraces no se modelan como transformación sobrenatural.
     (13, 2680),
     (3258, 2680),
-    (3404, 2680),
 
     -- Nicolás Guillén: periodista; ya consta como escritor y poeta.
     (72, 2683),
@@ -60,7 +59,7 @@ BEGIN
         (4, 2692),
         (4, 2728), (1171, 2728),
         (13, 2631),
-        (13, 2680), (3258, 2680), (3404, 2680),
+        (13, 2680), (3258, 2680),
         (72, 2683),
         (68, 2716), (46, 2716)
     ) AS esperadas(atributo_id, entidad_id)
