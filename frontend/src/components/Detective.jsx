@@ -1,16 +1,14 @@
 
 import { GAME_STATES } from '../constants/game';
-
-import inicio from '../assets/detective/akinoailu-inicio.webp';
 import pensando from '../assets/detective/akinoailu-pensando.webp';
 import preguntando from '../assets/detective/akinoailu-preguntando.webp';
 import adivinando from '../assets/detective/akinoailu-adivinando.webp';
 import error from '../assets/detective/akinoailu-error.webp';
 import final from '../assets/detective/akinoailu-final.webp';
-
+import menuDetective from '../assets/detective/menu-detective.webp';
 const POSES = {
     [GAME_STATES.IDLE]: {
-        imagen: inicio,
+        imagen: menuDetective,
         descripcion: 'Akinoailu espera el comienzo de la investigación',
     },
 
