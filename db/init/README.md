@@ -27,3 +27,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 - El objetivo de enriquecimiento es un mínimo práctico de 10 relaciones útiles por personaje y, además, suficientes rasgos distintivos para separarlo de personajes similares. No se fuerza una cuota cuando no hay información verificable.
 
 **Importante:** PostgreSQL solo ejecuta `docker-entrypoint-initdb.d` cuando el volumen está vacío. Para aplicar esta versión de inicialización, recrea el volumen si no necesitas conservar sus datos.
+
+12. `018_auditoria_calidad_y_popularidad_78.sql`: corrige datos de nacimiento y profesión, elimina solapamientos de género musical y enriquece perfiles de popularidad 78.
