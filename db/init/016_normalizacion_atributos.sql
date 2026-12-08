@@ -114,6 +114,13 @@ WHERE id = 3075;
 DELETE FROM atributos
 WHERE id IN (1320, 3040, 3076, 3183);
 
+-- 6. Completa una relación afirmativa respaldada por la fuente oficial:
+-- Charli D'Amelio es descrita por TikTok como creadora de la plataforma.
+-- https://newsroom.tiktok.com/congratulations-charli-damelio-for-100-million-followers-paving-the-way-for-creators-everywhere/?lang=en
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES (3226, 2258)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
 -- Comprobaciones transaccionales: si la cobertura no coincide con
 -- el resultado esperado, se revierte toda la migración.
 DO $$
@@ -146,6 +153,13 @@ BEGIN
         WHERE id IN (1320, 3040, 3076, 3183)
     ) THEN
         RAISE EXCEPTION 'Persisten atributos redundantes que debían eliminarse';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM entidad_atributo
+        WHERE atributo_id = 3226 AND entidad_id = 2258
+    ) THEN
+        RAISE EXCEPTION 'Falta la relación de creador de internet para Charli D’Amelio';
     END IF;
 
     IF NOT EXISTS (
