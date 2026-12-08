@@ -37,9 +37,9 @@ VALUES
     (13, 3188),
     (61, 3188),
 
-    -- Miroslav Klose: adulto y entrenador.
+    -- Miroslav Klose: adulto y entrenador/director técnico.
     (13, 3265),
-    (42, 3265),
+    (56, 3265),
 
     -- Shinji Kagawa: adulto; ya consta como futbolista profesional.
     (13, 3297),
@@ -61,7 +61,7 @@ BEGIN
         (13, 3266),
         (59, 3295), (60, 3295),
         (13, 3188), (61, 3188),
-        (13, 3265), (42, 3265),
+        (13, 3265), (56, 3265),
         (13, 3297),
         (31, 3182), (36, 3182), (3404, 3182)
     ) AS esperadas(atributo_id, entidad_id)
