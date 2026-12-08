@@ -1081,3 +1081,594 @@ VALUES
 (3402, 6856),
 (3267, 6861)
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
+
+-- Normalización Disney/Disney-Pixar integrada al seed base.
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id) VALUES
+    (3039, 9),
+    (3039, 66),
+    (3039, 80),
+    (3039, 117),
+    (3039, 152),
+    (3039, 256),
+    (3039, 391),
+    (3039, 422),
+    (3039, 684),
+    (3039, 740),
+    (3039, 866),
+    (3039, 875),
+    (3039, 1099),
+    (3039, 1178),
+    (3039, 1377),
+    (3039, 1384),
+    (3039, 1435),
+    (3039, 1473),
+    (3039, 1538),
+    (3039, 1550),
+    (3039, 1838),
+    (3039, 1889),
+    (3039, 1955),
+    (3039, 2124),
+    (3039, 2196),
+    (3041, 132),
+    (3041, 154),
+    (3041, 155),
+    (3041, 160),
+    (3041, 161),
+    (3041, 165),
+    (3041, 169),
+    (3041, 174),
+    (3041, 177),
+    (3041, 182),
+    (3041, 183),
+    (3041, 188),
+    (3041, 190),
+    (3041, 192),
+    (3041, 194),
+    (3041, 196),
+    (3041, 198),
+    (3041, 200),
+    (3041, 202),
+    (3041, 207),
+    (3041, 212),
+    (3041, 224),
+    (3041, 226),
+    (3041, 229),
+    (3041, 230),
+    (3041, 234),
+    (3041, 239),
+    (3041, 252),
+    (3041, 257),
+    (3041, 267),
+    (3041, 268),
+    (3041, 269),
+    (3041, 275),
+    (3041, 279),
+    (3041, 285),
+    (3041, 290),
+    (3041, 295),
+    (3041, 298),
+    (3041, 302),
+    (3041, 305),
+    (3041, 311),
+    (3041, 313),
+    (3041, 318),
+    (3041, 324),
+    (3041, 333),
+    (3041, 344),
+    (3041, 355),
+    (3041, 361),
+    (3041, 363),
+    (3041, 376)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
+
+-- Enriquecimiento complementario de personajes (relaciones afirmativas).
+
+-- Integrado desde 013_enriquecimiento_01_personajes_baja_cobertura.sql
+-- ============================================================
+-- 013_enriquecimiento_01_personajes_baja_cobertura.sql
+-- Primera tanda de enriquecimiento de personajes con baja cobertura.
+--
+-- Solo se agregan relaciones afirmativas respaldadas por fuentes.
+-- No se infieren respuestas negativas ni se modifica el esquema.
+-- ============================================================
+
+BEGIN;
+
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    -- Marceline (Hora de aventuras), entidad 1652.
+    -- Vampira, música/cantante, ser sobrenatural, adulta y rasgos
+    -- de su serie/franquicia.
+    (1172, 1652), -- es_vampiro
+    (6, 1652),    -- es_ser_sobrenatural
+    (57, 1652),   -- es_musico
+    (58, 1652),   -- es_cantante
+    (30, 1652),   -- es_de_franquicia
+    (22, 1652),   -- es_de_serie_tv
+    (122, 1652),  -- ambientado_fantasia
+    (13, 1652),   -- es_adulto
+    (1342, 1652), -- tiene_pelo_negro
+
+    -- Dino (Los Picapiedra), entidad 792.
+    (3252, 792),  -- es_mascota_o_companero
+    (1484, 792),  -- aparece_en_los_picapiedra
+    (30, 792),    -- es_de_franquicia
+    (22, 792),    -- es_de_serie_tv
+    (125, 792),   -- ambientado_comedia
+
+    -- Vaca (La vaca y el pollito), entidad 1204.
+    (14, 1204),   -- es_menor
+    (22, 1204),   -- es_de_serie_tv
+    (30, 1204),   -- es_de_franquicia
+    (125, 1204),  -- ambientado_comedia
+    (3596, 1204), -- es_hermano_menor
+
+    -- Pochita (Chainsaw Man), entidad 641.
+    (6, 641),     -- es_ser_sobrenatural
+    (5, 641),     -- es_animal (representado como perro)
+    (3252, 641),  -- es_mascota_o_companero
+    (30, 641),    -- es_de_franquicia
+    (26, 641),    -- es_de_libro (manga publicado en volúmenes)
+
+    -- Moby Dick, entidad 2444.
+    (32, 2444)    -- es_antagonista
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
+COMMIT;
+
+
+-- Integrado desde 014_enriquecimiento_02_franquicias_principales.sql
+-- ============================================================
+-- 014_enriquecimiento_02_franquicias_principales.sql
+-- Segunda tanda: personajes de Naruto, Dragon Ball y One Piece.
+--
+-- Se incorporan únicamente relaciones afirmativas nuevas usando
+-- atributos ya existentes. No se agregan atributos ni se infieren
+-- respuestas negativas. Las ausencias siguen siendo No según el
+-- modelo cerrado actual del catálogo.
+-- ============================================================
+
+BEGIN;
+
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (32, 49), -- Freezer (Dragon Ball): es_antagonista,
+    (39, 49), -- Freezer (Dragon Ball): es_lider,
+    (38, 49), -- Freezer (Dragon Ball): es_guerrero,
+    (13, 49), -- Freezer (Dragon Ball): es_adulto,
+    (4, 92), -- Boruto Uzumaki: es_humano,
+    (14, 92), -- Boruto Uzumaki: es_menor,
+    (31, 92), -- Boruto Uzumaki: es_protagonista,
+    (38, 92), -- Boruto Uzumaki: es_guerrero,
+    (1171, 92), -- Boruto Uzumaki: es_estudiante,
+    (4, 103), -- Minato Namikaze: es_humano,
+    (13, 103), -- Minato Namikaze: es_adulto,
+    (38, 103), -- Minato Namikaze: es_guerrero,
+    (39, 103), -- Minato Namikaze: es_lider,
+    (3259, 103), -- Minato Namikaze: es_padre,
+    (36, 103), -- Minato Namikaze: tiene_superpoderes,
+    (4, 107), -- Neji Hyuga: es_humano,
+    (14, 107), -- Neji Hyuga: es_menor,
+    (38, 107), -- Neji Hyuga: es_guerrero,
+    (3248, 107), -- Neji Hyuga: es_luchador_cuerpo_a_cuerpo,
+    (1171, 107), -- Neji Hyuga: es_estudiante,
+    (4, 122), -- Choji Akimichi: es_humano,
+    (14, 122), -- Choji Akimichi: es_menor,
+    (38, 122), -- Choji Akimichi: es_guerrero,
+    (3248, 122), -- Choji Akimichi: es_luchador_cuerpo_a_cuerpo,
+    (1171, 122), -- Choji Akimichi: es_estudiante,
+    (36, 122), -- Choji Akimichi: tiene_superpoderes,
+    (4, 123), -- Deidara (Naruto): es_humano,
+    (13, 123), -- Deidara (Naruto): es_adulto,
+    (38, 123), -- Deidara (Naruto): es_guerrero,
+    (36, 123), -- Deidara (Naruto): tiene_superpoderes,
+    (3455, 123), -- Deidara (Naruto): utiliza_explosivos,
+    (101, 123), -- Deidara (Naruto): puede_volar,
+    (4, 124), -- Ino Yamanaka: es_humano,
+    (14, 124), -- Ino Yamanaka: es_menor,
+    (38, 124), -- Ino Yamanaka: es_guerrero,
+    (1171, 124), -- Ino Yamanaka: es_estudiante,
+    (36, 124), -- Ino Yamanaka: tiene_superpoderes,
+    (4, 125), -- Kabuto Yakushi: es_humano,
+    (13, 125), -- Kabuto Yakushi: es_adulto,
+    (73, 125), -- Kabuto Yakushi: es_medico,
+    (38, 125), -- Kabuto Yakushi: es_guerrero,
+    (36, 125), -- Kabuto Yakushi: tiene_superpoderes,
+    (13, 126), -- Kisame (Naruto): es_adulto,
+    (38, 126), -- Kisame (Naruto): es_guerrero,
+    (36, 126), -- Kisame (Naruto): tiene_superpoderes,
+    (3454, 126), -- Kisame (Naruto): utiliza_espada,
+    (4, 127), -- Konan (Naruto): es_humano,
+    (13, 127), -- Konan (Naruto): es_adulto,
+    (38, 127), -- Konan (Naruto): es_guerrero,
+    (36, 127), -- Konan (Naruto): tiene_superpoderes,
+    (4, 128), -- Might Guy: es_humano,
+    (13, 128), -- Might Guy: es_adulto,
+    (38, 128), -- Might Guy: es_guerrero,
+    (3248, 128), -- Might Guy: es_luchador_cuerpo_a_cuerpo,
+    (13, 129), -- Pain (Naruto): es_adulto,
+    (36, 129), -- Pain (Naruto): tiene_superpoderes,
+    (38, 129), -- Pain (Naruto): es_guerrero,
+    (6, 133), -- Bills (Dragon Ball): es_ser_sobrenatural,
+    (36, 133), -- Bills (Dragon Ball): tiene_superpoderes,
+    (101, 133), -- Bills (Dragon Ball): puede_volar,
+    (13, 133), -- Bills (Dragon Ball): es_adulto,
+    (38, 133), -- Bills (Dragon Ball): es_guerrero,
+    (36, 136), -- Broly (Dragon Ball): tiene_superpoderes,
+    (3409, 136), -- Broly (Dragon Ball): tiene_gran_fuerza,
+    (3282, 136), -- Broly (Dragon Ball): lanza_energia,
+    (3404, 136), -- Broly (Dragon Ball): puede_transformarse,
+    (38, 136), -- Broly (Dragon Ball): es_guerrero,
+    (101, 136), -- Broly (Dragon Ball): puede_volar,
+    (36, 142), -- Goten (Dragon Ball): tiene_superpoderes,
+    (3282, 142), -- Goten (Dragon Ball): lanza_energia,
+    (3404, 142), -- Goten (Dragon Ball): puede_transformarse,
+    (101, 142), -- Goten (Dragon Ball): puede_volar,
+    (38, 142), -- Goten (Dragon Ball): es_guerrero,
+    (1171, 142), -- Goten (Dragon Ball): es_estudiante,
+    (10, 145), -- Jiren (Dragon Ball): es_alienigena,
+    (36, 145), -- Jiren (Dragon Ball): tiene_superpoderes,
+    (3409, 145), -- Jiren (Dragon Ball): tiene_gran_fuerza,
+    (3282, 145), -- Jiren (Dragon Ball): lanza_energia,
+    (101, 145), -- Jiren (Dragon Ball): puede_volar,
+    (38, 145), -- Jiren (Dragon Ball): es_guerrero,
+    (13, 145), -- Jiren (Dragon Ball): es_adulto,
+    (4, 166), -- Videl (Dragon Ball): es_humano,
+    (13, 166), -- Videl (Dragon Ball): es_adulto,
+    (49, 166), -- Videl (Dragon Ball): es_deportista,
+    (3248, 166), -- Videl (Dragon Ball): es_luchador_cuerpo_a_cuerpo,
+    (38, 166), -- Videl (Dragon Ball): es_guerrero,
+    (7, 167), -- Whis (Dragon Ball): es_deidad,
+    (36, 167), -- Whis (Dragon Ball): tiene_superpoderes,
+    (101, 167), -- Whis (Dragon Ball): puede_volar,
+    (4, 170), -- Android 17: es_humano,
+    (13, 170), -- Android 17: es_adulto,
+    (36, 170), -- Android 17: tiene_superpoderes,
+    (3409, 170), -- Android 17: tiene_gran_fuerza,
+    (4, 175), -- Chaoz (Dragon Ball): es_humano,
+    (36, 175), -- Chaoz (Dragon Ball): tiene_superpoderes,
+    (3282, 175), -- Chaoz (Dragon Ball): lanza_energia,
+    (101, 175), -- Chaoz (Dragon Ball): puede_volar,
+    (38, 175), -- Chaoz (Dragon Ball): es_guerrero,
+    (13, 191), -- Milk (Dragon Ball): es_adulto,
+    (3249, 191), -- Milk (Dragon Ball): es_madre,
+    (3248, 191), -- Milk (Dragon Ball): es_luchador_cuerpo_a_cuerpo,
+    (13, 204), -- Yamcha (Dragon Ball): es_adulto,
+    (36, 204), -- Yamcha (Dragon Ball): tiene_superpoderes,
+    (3282, 204), -- Yamcha (Dragon Ball): lanza_energia,
+    (101, 204), -- Yamcha (Dragon Ball): puede_volar,
+    (3248, 204), -- Yamcha (Dragon Ball): es_luchador_cuerpo_a_cuerpo,
+    (13, 213), -- Big Mom: es_adulto,
+    (39, 213), -- Big Mom: es_lider,
+    (36, 213), -- Big Mom: tiene_superpoderes,
+    (32, 213), -- Big Mom: es_antagonista,
+    (33, 213), -- Big Mom: es_villano,
+    (13, 215), -- Buggy el Payaso: es_adulto,
+    (39, 215), -- Buggy el Payaso: es_lider,
+    (32, 215), -- Buggy el Payaso: es_antagonista,
+    (38, 215), -- Buggy el Payaso: es_guerrero,
+    (13, 218), -- Doflamingo (One Piece): es_adulto,
+    (39, 218), -- Doflamingo (One Piece): es_lider,
+    (36, 218), -- Doflamingo (One Piece): tiene_superpoderes,
+    (38, 218), -- Doflamingo (One Piece): es_guerrero,
+    (13, 270), -- Barbablanca (One Piece): es_adulto,
+    (39, 270), -- Barbablanca (One Piece): es_lider,
+    (36, 270), -- Barbablanca (One Piece): tiene_superpoderes,
+    (38, 270), -- Barbablanca (One Piece): es_guerrero,
+    (3409, 270), -- Barbablanca (One Piece): tiene_gran_fuerza,
+    (13, 271), -- Barbanegra (One Piece): es_adulto,
+    (39, 271), -- Barbanegra (One Piece): es_lider,
+    (36, 271), -- Barbanegra (One Piece): tiene_superpoderes,
+    (38, 271), -- Barbanegra (One Piece): es_guerrero,
+    (3409, 271), -- Barbanegra (One Piece): tiene_gran_fuerza,
+    (13, 276), -- Crocodile (One Piece): es_adulto,
+    (39, 276), -- Crocodile (One Piece): es_lider,
+    (36, 276), -- Crocodile (One Piece): tiene_superpoderes,
+    (38, 276), -- Crocodile (One Piece): es_guerrero,
+    (33, 276), -- Crocodile (One Piece): es_villano,
+    (13, 280), -- Enel (One Piece): es_adulto,
+    (36, 280), -- Enel (One Piece): tiene_superpoderes,
+    (3282, 280), -- Enel (One Piece): lanza_energia,
+    (32, 280), -- Enel (One Piece): es_antagonista,
+    (39, 280), -- Enel (One Piece): es_lider,
+    (13, 292), -- Jinbe (One Piece): es_adulto,
+    (38, 292), -- Jinbe (One Piece): es_guerrero,
+    (3248, 292), -- Jinbe (One Piece): es_luchador_cuerpo_a_cuerpo,
+    (4, 309), -- Sabo (One Piece): es_humano,
+    (13, 309), -- Sabo (One Piece): es_adulto,
+    (38, 309), -- Sabo (One Piece): es_guerrero,
+    (36, 309), -- Sabo (One Piece): tiene_superpoderes,
+    (3282, 309), -- Sabo (One Piece): lanza_energia,
+    (39, 309), -- Sabo (One Piece): es_lider,
+    (13, 319), -- Yamato (One Piece): es_adulto,
+    (36, 319), -- Yamato (One Piece): tiene_superpoderes,
+    (3454, 319), -- Yamato (One Piece): utiliza_espada,
+    (13, 320), -- Akainu (One Piece): es_adulto,
+    (39, 320), -- Akainu (One Piece): es_lider,
+    (36, 320), -- Akainu (One Piece): tiene_superpoderes,
+    (38, 320), -- Akainu (One Piece): es_guerrero,
+    (13, 370), -- Shanks (One Piece): es_adulto,
+    (38, 370), -- Shanks (One Piece): es_guerrero,
+    (13, 987), -- Tsunade (Naruto): es_adulto,
+    (38, 987), -- Tsunade (Naruto): es_guerrero,
+    (36, 987), -- Tsunade (Naruto): tiene_superpoderes,
+    (38, 1194), -- Shikamaru Nara: es_guerrero,
+    (39, 1194), -- Shikamaru Nara: es_lider,
+    (1171, 1194) -- Shikamaru Nara: es_estudiante
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
+COMMIT;
+
+
+-- Integrado desde 015_enriquecimiento_03_videojuegos_animacion.sql
+-- ============================================================
+-- 015_enriquecimiento_03_videojuegos_animacion.sql
+-- Tercera tanda: perfiles de animación y videojuegos.
+--
+-- Solo añade relaciones afirmativas usando atributos existentes.
+-- No se modifican entidades, atributos ni el esquema; no se infieren
+-- relaciones negativas. Las relaciones repetidas se ignoran.
+-- ============================================================
+
+BEGIN;
+
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    -- Animación
+    (21, 15), -- Homer Simpson
+    (30, 15), -- Homer Simpson
+    (22, 15), -- Homer Simpson
+    (4, 15), -- Homer Simpson
+    (13, 15), -- Homer Simpson
+    (3259, 15), -- Homer Simpson
+    (21, 29), -- Bart Simpson
+    (30, 29), -- Bart Simpson
+    (22, 29), -- Bart Simpson
+    (4, 29), -- Bart Simpson
+    (14, 29), -- Bart Simpson
+    (1171, 29), -- Bart Simpson
+    (21, 30), -- Bob Esponja
+    (30, 30), -- Bob Esponja
+    (22, 30), -- Bob Esponja
+    (21, 42), -- Shrek
+    (30, 42), -- Shrek
+    (23, 42), -- Shrek
+    (8, 42), -- Shrek
+    (13, 42), -- Shrek
+    (3409, 42), -- Shrek
+    (21, 44), -- Bugs Bunny
+    (30, 44), -- Bugs Bunny
+    (22, 44), -- Bugs Bunny
+    (5, 44), -- Bugs Bunny
+    (3257, 44), -- Bugs Bunny
+    (21, 66), -- Elsa (Frozen)
+    (30, 66), -- Elsa (Frozen)
+    (23, 66), -- Elsa (Frozen)
+    (4, 66), -- Elsa (Frozen)
+    (13, 66), -- Elsa (Frozen)
+    (36, 66), -- Elsa (Frozen)
+    (21, 80), -- Pato Donald
+    (30, 80), -- Pato Donald
+    (23, 80), -- Pato Donald
+    (5, 80), -- Pato Donald
+    (3257, 80), -- Pato Donald
+    (21, 94), -- Buzz Lightyear
+    (30, 94), -- Buzz Lightyear
+    (23, 94), -- Buzz Lightyear
+    (3593, 94), -- Buzz Lightyear
+    (3252, 94), -- Buzz Lightyear
+    (21, 117), -- Simba (El rey león)
+    (30, 117), -- Simba (El rey león)
+    (23, 117), -- Simba (El rey león)
+    (5, 117), -- Simba (El rey león)
+    (3588, 117), -- Simba (El rey león)
+    (13, 117), -- Simba (El rey león)
+    (39, 117), -- Simba (El rey león)
+    (21, 120), -- Woody (Toy Story)
+    (30, 120), -- Woody (Toy Story)
+    (23, 120), -- Woody (Toy Story)
+    (3593, 120), -- Woody (Toy Story)
+    (39, 120), -- Woody (Toy Story)
+    (3252, 120), -- Woody (Toy Story)
+    (21, 149), -- Lisa Simpson
+    (30, 149), -- Lisa Simpson
+    (22, 149), -- Lisa Simpson
+    (4, 149), -- Lisa Simpson
+    (14, 149), -- Lisa Simpson
+    (1171, 149), -- Lisa Simpson
+    (21, 256), -- Stitch
+    (30, 256), -- Stitch
+    (23, 256), -- Stitch
+    (10, 256), -- Stitch
+    (3409, 256), -- Stitch
+    (3252, 256), -- Stitch
+    (21, 324), -- Baymax
+    (30, 324), -- Baymax
+    (23, 324), -- Baymax
+    (9, 324), -- Baymax
+    (3252, 324), -- Baymax
+    (21, 344), -- Judy Hopps
+    (30, 344), -- Judy Hopps
+    (23, 344), -- Judy Hopps
+    (5, 344), -- Judy Hopps
+    (3585, 344), -- Judy Hopps
+    (3263, 344), -- Judy Hopps
+    (21, 355), -- Nick Wilde
+    (30, 355), -- Nick Wilde
+    (23, 355), -- Nick Wilde
+    (5, 355), -- Nick Wilde
+    (3586, 355), -- Nick Wilde
+    (3263, 355), -- Nick Wilde
+    (21, 662), -- Aang (Avatar: La leyenda de Aang)
+    (30, 662), -- Aang (Avatar: La leyenda de Aang)
+    (22, 662), -- Aang (Avatar: La leyenda de Aang)
+    (4, 662), -- Aang (Avatar: La leyenda de Aang)
+    (14, 662), -- Aang (Avatar: La leyenda de Aang)
+    (36, 662), -- Aang (Avatar: La leyenda de Aang)
+    (38, 662), -- Aang (Avatar: La leyenda de Aang)
+    (21, 686), -- Chimuelo (Cómo entrenar a tu dragón)
+    (30, 686), -- Chimuelo (Cómo entrenar a tu dragón)
+    (23, 686), -- Chimuelo (Cómo entrenar a tu dragón)
+    (8, 686), -- Chimuelo (Cómo entrenar a tu dragón)
+    (101, 686), -- Chimuelo (Cómo entrenar a tu dragón)
+    (3409, 686), -- Chimuelo (Cómo entrenar a tu dragón)
+    (21, 706), -- Hipo (Cómo entrenar a tu dragón)
+    (30, 706), -- Hipo (Cómo entrenar a tu dragón)
+    (23, 706), -- Hipo (Cómo entrenar a tu dragón)
+    (4, 706), -- Hipo (Cómo entrenar a tu dragón)
+    (14, 706), -- Hipo (Cómo entrenar a tu dragón)
+    (38, 706), -- Hipo (Cómo entrenar a tu dragón)
+    (21, 964), -- Rick Sanchez
+    (30, 964), -- Rick Sanchez
+    (22, 964), -- Rick Sanchez
+    (4, 964), -- Rick Sanchez
+    (13, 964), -- Rick Sanchez
+    (3244, 964), -- Rick Sanchez
+    (21, 1101), -- Ben Tennyson
+    (30, 1101), -- Ben Tennyson
+    (22, 1101), -- Ben Tennyson
+    (4, 1101), -- Ben Tennyson
+    (14, 1101), -- Ben Tennyson
+    (36, 1101), -- Ben Tennyson
+    (3404, 1101), -- Ben Tennyson
+    -- Videojuegos
+    (24, 4), -- Mario (Super Mario)
+    (30, 4), -- Mario (Super Mario)
+    (31, 4), -- Mario (Super Mario)
+    (4, 4), -- Mario (Super Mario)
+    (13, 4), -- Mario (Super Mario)
+    (24, 28), -- Sonic (Sonic the Hedgehog)
+    (30, 28), -- Sonic (Sonic the Hedgehog)
+    (31, 28), -- Sonic (Sonic the Hedgehog)
+    (5, 28), -- Sonic (Sonic the Hedgehog)
+    (3215, 28), -- Sonic (Sonic the Hedgehog)
+    (24, 36), -- Link (The Legend of Zelda)
+    (30, 36), -- Link (The Legend of Zelda)
+    (31, 36), -- Link (The Legend of Zelda)
+    (4, 36), -- Link (The Legend of Zelda)
+    (38, 36), -- Link (The Legend of Zelda)
+    (3454, 36), -- Link (The Legend of Zelda)
+    (3453, 36), -- Link (The Legend of Zelda)
+    (24, 37), -- Luigi (Super Mario)
+    (30, 37), -- Luigi (Super Mario)
+    (31, 37), -- Luigi (Super Mario)
+    (4, 37), -- Luigi (Super Mario)
+    (13, 37), -- Luigi (Super Mario)
+    (24, 43), -- Bowser (Super Mario)
+    (30, 43), -- Bowser (Super Mario)
+    (32, 43), -- Bowser (Super Mario)
+    (33, 43), -- Bowser (Super Mario)
+    (39, 43), -- Bowser (Super Mario)
+    (3409, 43), -- Bowser (Super Mario)
+    (24, 71), -- Lara Croft
+    (30, 71), -- Lara Croft
+    (31, 71), -- Lara Croft
+    (4, 71), -- Lara Croft
+    (13, 71), -- Lara Croft
+    (3451, 71), -- Lara Croft
+    (3452, 71), -- Lara Croft
+    (24, 82), -- Princesa Peach
+    (30, 82), -- Princesa Peach
+    (4, 82), -- Princesa Peach
+    (13, 82), -- Princesa Peach
+    (39, 82), -- Princesa Peach
+    (24, 96), -- Donkey Kong
+    (30, 96), -- Donkey Kong
+    (31, 96), -- Donkey Kong
+    (5, 96), -- Donkey Kong
+    (3594, 96), -- Donkey Kong
+    (3409, 96), -- Donkey Kong
+    (24, 109), -- Princesa Zelda
+    (30, 109), -- Princesa Zelda
+    (4, 109), -- Princesa Zelda
+    (13, 109), -- Princesa Zelda
+    (39, 109), -- Princesa Zelda
+    (24, 121), -- Yoshi (Super Mario)
+    (30, 121), -- Yoshi (Super Mario)
+    (5, 121), -- Yoshi (Super Mario)
+    (3252, 121), -- Yoshi (Super Mario)
+    (24, 141), -- Geralt de Rivia
+    (30, 141), -- Geralt de Rivia
+    (4, 141), -- Geralt de Rivia
+    (13, 141), -- Geralt de Rivia
+    (38, 141), -- Geralt de Rivia
+    (3454, 141), -- Geralt de Rivia
+    (24, 146), -- Kratos
+    (30, 146), -- Kratos
+    (7, 146), -- Kratos
+    (38, 146), -- Kratos
+    (3454, 146), -- Kratos
+    (3409, 146), -- Kratos
+    (36, 146), -- Kratos
+    (24, 254), -- Steve (Minecraft)
+    (30, 254), -- Steve (Minecraft)
+    (4, 254), -- Steve (Minecraft)
+    (31, 254), -- Steve (Minecraft)
+    (24, 217), -- Creeper (Minecraft)
+    (30, 217), -- Creeper (Minecraft)
+    (8, 217), -- Creeper (Minecraft)
+    (24, 223), -- Enderman (Minecraft)
+    (30, 223), -- Enderman (Minecraft)
+    (8, 223), -- Enderman (Minecraft)
+    (3562, 223), -- Enderman (Minecraft)
+    (24, 310), -- Sans (Undertale)
+    (30, 310), -- Sans (Undertale)
+    (8, 310), -- Sans (Undertale)
+    (36, 310), -- Sans (Undertale)
+    (3418, 310), -- Sans (Undertale)
+    (3282, 310), -- Sans (Undertale)
+    (24, 282), -- Freddy Fazbear
+    (30, 282), -- Freddy Fazbear
+    (9, 282), -- Freddy Fazbear
+    (32, 282), -- Freddy Fazbear
+    (24, 441), -- Kirby
+    (30, 441), -- Kirby
+    (36, 441), -- Kirby
+    -- Kirby
+    (24, 407), -- Crash Bandicoot
+    (30, 407), -- Crash Bandicoot
+    (5, 407), -- Crash Bandicoot
+    (31, 407), -- Crash Bandicoot
+    (24, 404), -- Cloud Strife
+    (30, 404), -- Cloud Strife
+    (4, 404), -- Cloud Strife
+    (38, 404), -- Cloud Strife
+    (3454, 404), -- Cloud Strife
+    (24, 478), -- Spyro
+    (30, 478), -- Spyro
+    (8, 478), -- Spyro
+    (101, 478), -- Spyro
+    (3409, 478), -- Spyro
+    (24, 506), -- Clank
+    (30, 506), -- Clank
+    (9, 506), -- Clank
+    (3252, 506), -- Clank
+    (24, 556), -- Ness
+    (30, 556), -- Ness
+    (4, 556), -- Ness
+    (14, 556), -- Ness
+    (36, 556), -- Ness
+    (3418, 556), -- Ness
+    (24, 522), -- Fox McCloud
+    (30, 522), -- Fox McCloud
+    (5, 522), -- Fox McCloud
+    (3586, 522), -- Fox McCloud
+    (31, 522), -- Fox McCloud
+    (3260, 522) -- Fox McCloud
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
+COMMIT;
+
+
+-- Relación verificada por fuente oficial de TikTok; ya se inserta también en el módulo 005.
+
+-- Sincronización final de secuencias después de todos los IDs explícitos.
+-- Sincroniza las secuencias tras insertar IDs explícitos.
+
+BEGIN;
+SELECT setval(pg_get_serial_sequence('entidades', 'id'), (SELECT COALESCE(MAX(id), 1) FROM entidades), EXISTS (SELECT 1 FROM entidades));
+SELECT setval(pg_get_serial_sequence('atributos', 'id'), (SELECT COALESCE(MAX(id), 1) FROM atributos), EXISTS (SELECT 1 FROM atributos));
+COMMIT;
