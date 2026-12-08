@@ -2310,3 +2310,49 @@ VALUES
     (3259, 2497)  -- AMLO: padre
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría cronológica y de profesiones: perfiles de popularidad 80-82.
+-- Fechas de nacimiento verificadas en perfiles oficiales/de referencia:
+-- Ronaldo Nazário (1976): https://www.realmadrid.com/en-US/the-club/history/football-legends/ronaldo-luis-nazario-de-lima
+-- Anuel AA (1992): https://www.imdb.com/es/name/nm10122288/bio/
+-- Feid (1992): https://www.allmusic.com/artist/mn0001411771
+-- Maluma (1994): https://www.imdb.com/es-es/name/nm8349062/bio/
+-- Novak Djokovic (1987): https://www.atptour.com/en/players/djokovic-novak/d643/overview
+-- Ozuna (1992): https://www.allmusic.com/artist/ozuna-mn0003526883/biography
+-- Rauw Alejandro (1993): https://www.redbull.com/us-en/artist/rauw-alejandro
+-- Belinda (1989): https://musicbrainz.org/artist/14d78134-bb77-4c1e-8c9b-b74284abf1cc
+-- Vinícius Júnior (2000): https://www.realmadrid.com/es-ES/futbol/primer-equipo-masculino/plantilla/vinicius-paixao-de-oliveira-junior/
+-- Zendaya (1996): https://www.goldenglobes.com/person/zendaya/
+-- Javier Milei (1970): https://www.exteriores.gob.es/Documents/FichasPais/ARGENTINA_FICHA%20PAIS.pdf
+-- Claudia Sheinbaum (1962): https://www.exteriores.gob.es/Documents/FichasPais/MEXICO_FICHA%20PAIS.pdf
+-- Anuel AA, Maluma y Ozuna son padres; fuentes biográficas.
+-- https://www.imdb.com/es/name/nm10122288/bio/
+-- https://www.imdb.com/es-es/name/nm8349062/bio/
+-- https://www.allmusic.com/artist/ozuna-mn0003526883/biography
+-- Feid y Rauw Alejandro tienen créditos como compositores.
+-- https://www.allmusic.com/artist/mn0001411771
+-- https://www.redbull.com/us-en/artist/rauw-alejandro
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (1302, 112),  -- Ronaldo Nazário
+    (1302, 130),  -- Anuel AA
+    (1302, 139),  -- Feid
+    (1302, 150),  -- Maluma
+    (1302, 157),  -- Novak Djokovic
+    (1302, 158),  -- Ozuna
+    (1302, 162),  -- Rauw Alejandro
+    (1302, 499),  -- Belinda
+    (1302, 770),  -- Vinícius Júnior (nació en 2000)
+    (1302, 992),  -- Zendaya
+    (1302, 2401), -- Javier Milei
+    (1302, 2513), -- Claudia Sheinbaum
+    (3259, 130),  -- Anuel AA: padre
+    (3259, 150),  -- Maluma: padre
+    (3259, 158),  -- Ozuna: padre
+    (59, 139),    -- Feid: compositor
+    (59, 158),    -- Ozuna: compositor
+    (59, 162)     -- Rauw Alejandro: compositor
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
