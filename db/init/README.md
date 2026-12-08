@@ -25,6 +25,6 @@ La migración `016` conserva los IDs de los atributos que permanecen y elimina, 
 
 La clasificación Disney se consolida en `aparece_en_disney` (75 personajes) y `aparece_en_disney_o_pixar` (83 personajes). La segunda incluye a todos los personajes Disney y los personajes Pixar ya registrados. La migración valida estos totales y revierte la transacción si no coinciden.
 
-Los atributos de origen geográfico, fama en internet y música no se fusionan en esta migración: sus conjuntos presentan diferencias que requieren una definición semántica y revisión de datos, no una eliminación automática.
+Los atributos de origen geográfico y música no se fusionan en esta migración: sus conjuntos presentan diferencias que requieren una definición semántica y revisión de datos, no una eliminación automática. Se conserva la distinción entre fama en internet y creación de contenido; además, se completa la relación de Charli D’Amelio como creadora, respaldada por la fuente oficial de TikTok.
 
 **Volúmenes existentes:** los scripts de inicialización no se vuelven a ejecutar al hacer `docker compose up` sobre un volumen ya creado. Para una base existente, aplicar `016_normalizacion_atributos.sql` manualmente una sola vez; para una inicialización desde cero, el archivo se ejecuta después de `015` por orden alfabético.
