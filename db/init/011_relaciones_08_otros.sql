@@ -1581,6 +1581,3 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 COMMIT;
 
-
--- Relación verificada por fuente oficial de TikTok; ya se inserta también en el módulo 005.
-

@@ -1,5 +1,5 @@
 -- ============================================================
--- 016_normalizacion_atributos.sql
+-- 012_finalizar_catalogo.sql
 -- Normaliza atributos redundantes y corrige la clasificación Disney.
 --
 -- Se conservan los IDs de los atributos que permanecen.
