@@ -1581,3 +1581,68 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 COMMIT;
 
+-- ============================================================
+-- Enriquecimiento focalizado de perfiles críticos
+-- Relaciones afirmativas verificadas; se reutilizan atributos existentes.
+-- ============================================================
+
+-- Captain Tsubasa: Kojiro Hyuga (Mark Lenders) y Tsubasa Ozora (Oliver Atom).
+-- Perfiles de delantero, futbolista, capitanía y rasgos de juego.
+-- https://captain-tsubasa.world/en/character/
+-- https://www.tsubasa-dreamteam.com/es/character/005/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (49, 1161),
+    (50, 1161),
+    (120, 1161),
+    (1529, 1161),
+    (3280, 1161),
+    (3222, 1161),
+    (3409, 1161),
+    (32, 1161),
+    (49, 1171),
+    (50, 1171),
+    (120, 1171),
+    (1529, 1171),
+    (3280, 1171),
+    (3222, 1171),
+    (31, 1171),
+    (30, 1213),
+    (31, 1213),
+    (21, 1213),
+    (123, 1213),
+    (43, 1213),
+    (30, 1441),
+    (3252, 1441),
+    (21, 1441),
+    (24, 1441),
+    (22, 1441),
+    (3228, 1441),
+    (3206, 1441),
+    (30, 419),
+    (23, 419),
+    (31, 419),
+    (3207, 419),
+    (30, 488),
+    (23, 488),
+    (31, 488),
+    (3204, 488),
+    (5, 996),
+    (8, 996),
+    (30, 996),
+    (24, 996),
+    (3212, 996),
+    (3206, 996),
+    (4, 928),
+    (14, 928),
+    (1171, 928),
+    (31, 928),
+    (1653, 928),
+    (5, 2399),
+    (1527, 2399),
+    (30, 2399),
+    (20, 2399),
+    (31, 2399)
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
