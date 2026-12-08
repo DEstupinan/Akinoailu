@@ -80,3 +80,5 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 40. `046_auditoria_calidad_y_popularidad_50.sql`: completa identidad, edad, profesión, protagonismo, antagonismo y equipo en perfiles seleccionados de popularidad 50; cierra el recorrido 71–50.
 
 41. `047_auditoria_cobertura_global_71_70.sql`: segundo barrido de perfiles con menor cobertura en los niveles 71 y 70; completa identidad, edad, protagonismo, liderazgo, familia y capacidades.
+
+42. `048_auditoria_cobertura_global_69_68.sql`: segundo barrido de perfiles con menor cobertura en los niveles 69 y 68; completa identidad, edad, protagonismo, liderazgo, naturaleza y capacidades.
