@@ -98,25 +98,6 @@ VALUES
     (39, 601),   -- Doctor Doom: líder
     (40, 601),   -- Doctor Doom: gobernante de Latveria
     (37, 601),   -- Doctor Doom: utiliza magia
-    (4, 566),    -- Reed Richards: humano
-    (44, 566),   -- Reed Richards: científico
-    (45, 566),   -- Reed Richards: inventor
-    (3244, 566), -- Reed Richards: genio
-    (36, 566),   -- Reed Richards: superpoderes
-    (4, 535),    -- Joe Gardner: humano
-    (57, 535),   -- Joe Gardner: músico
-    (74, 535),   -- Joe Gardner: profesor
-    (5, 520),    -- Falco Lombardi: ave
-    (1527, 520), -- Falco Lombardi: ave antropomórfica
-    (4, 523),    -- Frozone: humano
-    (36, 523),   -- Frozone: poderes de hielo
-    (4, 570),    -- Soldado del Invierno: humano
-    (36, 570),   -- Soldado del Invierno: capacidades sobrehumanas
-    (4, 572),    -- Suguru Geto: humano
-    (36, 572),   -- Suguru Geto: poderes sobrenaturales
-    (4, 573),    -- Síndrome: humano
-    (45, 573),   -- Síndrome: inventor
-    (3244, 573)  -- Síndrome: genio
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 DO $$
@@ -142,9 +123,6 @@ BEGIN
         (4, 601), (39, 601), (40, 601), (37, 601),
         (4, 566), (44, 566), (45, 566), (3244, 566), (36, 566),
         (4, 535), (57, 535), (74, 535),
-        (5, 520), (1527, 520), (4, 523), (36, 523),
-        (4, 570), (36, 570), (4, 572), (36, 572),
-        (4, 573), (45, 573), (3244, 573)
     ) AS esperadas(atributo_id, entidad_id)
     WHERE NOT EXISTS (
         SELECT 1 FROM entidad_atributo ea
