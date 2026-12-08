@@ -1733,28 +1733,6 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría de cobertura de premios Óscar (atributo 3277).
--- Ganadores presentes en el catálogo que no tenían registrada la relación.
--- Fuentes oficiales de la Academy of Motion Picture Arts and Sciences:
--- https://www.oscars.org/oscars/ceremonies/2024
--- https://www.oscars.org/oscars/ceremonies/2013
--- https://www.oscars.org/es/oscars/ceremonies/2005/S
--- https://www.oscars.org/oscars/ceremonies/2000
--- https://www.oscars.org/oscars/ceremonies/1998
-BEGIN;
-INSERT INTO entidad_atributo (atributo_id, entidad_id)
-VALUES
-    (3277, 695),  -- Emma Stone: actriz ganadora por La La Land y Poor Things
-    (3277, 2165), -- Jennifer Lawrence: actriz ganadora por Silver Linings Playbook
-    (3277, 2368), -- Cate Blanchett: actriz ganadora por The Aviator y Blue Jasmine
-    (3277, 689),  -- Cillian Murphy: actor ganador por Oppenheimer
-    (3277, 2663), -- Kevin Spacey: actor ganador por The Usual Suspects y American Beauty
-    (3277, 547),  -- Matt Damon: ganador como guionista de Good Will Hunting
-    (3277, 469)   -- Robert Downey Jr.: actor ganador por Oppenheimer
-ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
-COMMIT;
-
-
 -- Auditoría de cobertura de premios Emmy (atributo 3464).
 -- Ganadores presentes en el catálogo sin relación registrada.
 -- Fuentes oficiales de la Television Academy:
