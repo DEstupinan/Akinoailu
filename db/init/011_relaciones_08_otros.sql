@@ -1666,3 +1666,37 @@ VALUES
     (31, 2399)
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de cobertura de premios: ganadores del GRAMMY omitidos.
+-- Se reutiliza ha_recibido_grammy (3465), ya existente en el catálogo.
+-- Fuentes oficiales de la Recording Academy:
+-- https://www.grammy.com/artists/michael-jackson/13202/
+-- https://www.grammy.com/artists/taylor-swift/15450/
+-- https://www.grammy.com/artists/alicia-keys/12104/
+-- https://www.grammy.com/artists/adele/528/
+-- https://www.grammy.com/artists/eminem/8580/
+-- https://www.grammy.com/artists/rihanna/5943/
+-- https://www.grammy.com/artists/lady-gaga/3611/
+-- https://www.grammy.com/artists/shakira/17393/
+-- https://www.grammy.com/artists/billie-eilish/251741/
+-- https://www.grammy.com/artists/elton-john/12074/
+-- https://www.grammy.com/artists/bad-bunny/243129/
+-- https://www.grammy.com/artists/beyonce-knowles/12474/
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3465, 8),    -- Michael Jackson: 13 GRAMMYs
+    (3465, 19),   -- Taylor Swift
+    (3465, 1595), -- Alicia Keys
+    (3465, 663),  -- Adele
+    (3465, 222),  -- Eminem
+    (3465, 163),  -- Rihanna
+    (3465, 147),  -- Lady Gaga
+    (3465, 86),   -- Shakira
+    (3465, 680),  -- Billie Eilish
+    (3465, 1465), -- Elton John
+    (3465, 60),   -- Bad Bunny
+    (3465, 61)    -- Beyoncé
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
