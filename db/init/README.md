@@ -29,3 +29,4 @@ Los enriquecimientos que antes estaban separados en tres archivos se integraron 
 **Importante:** PostgreSQL solo ejecuta `docker-entrypoint-initdb.d` cuando el volumen está vacío. Para aplicar esta versión de inicialización, recrea el volumen si no necesitas conservar sus datos.
 
 12. `018_auditoria_calidad_y_popularidad_78.sql`: corrige datos de nacimiento y profesión, elimina solapamientos de género musical y enriquece perfiles de popularidad 78.
+13. `019_auditoria_calidad_y_popularidad_77.sql`: corrige una clasificación geográfica errónea, elimina solapamientos y completa atributos de personajes, animatrónicos y músicos con popularidad 77.
