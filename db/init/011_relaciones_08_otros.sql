@@ -2123,3 +2123,16 @@ VALUES
     (24, 23)  -- Sasuke Uchiha
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
+
+
+-- Auditoría de vínculos familiares en perfiles de alta popularidad.
+-- Shakira es madre de Milan y Sasha; se reutiliza es_madre (3249).
+-- Fuentes biográficas y cobertura periodística:
+-- https://www.biography.com/musicians/shakira
+-- https://abcnews.com/GMA/Family/shakira-brings-sons-latin-grammys-features-live-performance/story?id=104978018
+BEGIN;
+INSERT INTO entidad_atributo (atributo_id, entidad_id)
+VALUES
+    (3249, 86) -- Shakira: madre de Milan y Sasha
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+COMMIT;
