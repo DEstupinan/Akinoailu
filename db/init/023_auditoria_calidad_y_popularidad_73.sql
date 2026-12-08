@@ -97,7 +97,7 @@ VALUES
     (4, 601),    -- Doctor Doom: humano
     (39, 601),   -- Doctor Doom: líder
     (40, 601),   -- Doctor Doom: gobernante de Latveria
-    (37, 601),   -- Doctor Doom: utiliza magia
+    (37, 601)    -- Doctor Doom: utiliza magia
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 DO $$
@@ -120,9 +120,7 @@ BEGIN
         (4, 658), (3219, 658), (3248, 658),
         (4, 654), (13, 654), (39, 654), (43, 654), (31, 654),
         (3248, 608), (3452, 608),
-        (4, 601), (39, 601), (40, 601), (37, 601),
-        (4, 566), (44, 566), (45, 566), (3244, 566), (36, 566),
-        (4, 535), (57, 535), (74, 535),
+        (4, 601), (39, 601), (40, 601), (37, 601)
     ) AS esperadas(atributo_id, entidad_id)
     WHERE NOT EXISTS (
         SELECT 1 FROM entidad_atributo ea
