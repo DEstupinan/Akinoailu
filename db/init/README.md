@@ -12,6 +12,7 @@ Los scripts de esta carpeta se ejecutan automáticamente por orden alfabético a
 6. `012_finalizar_catalogo.sql`: normalización final, comprobaciones y sincronización de secuencias.
 7. `013_enriquecimiento_popularidad_90_89.sql`: segunda auditoría de omisiones en perfiles de alta popularidad.
 8. `014_enriquecimiento_popularidad_88_85.sql`: tercera auditoría focalizada en personajes con popularidad 88–85.
+9. `015_enriquecimiento_popularidad_84_80.sql`: cuarta auditoría de cobertura para personajes con popularidad 84–80.
 
 Los enriquecimientos que antes estaban separados en tres archivos se integraron en el módulo complementario. Las normalizaciones que antes se ejecutaban como parches se consolidaron en el paso final. Se preservan los IDs de las entidades y atributos que siguen vigentes.
 
