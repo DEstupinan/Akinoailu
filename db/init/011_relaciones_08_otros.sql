@@ -1862,7 +1862,7 @@ COMMIT;
 -- Fuentes:
 -- https://www.youtube.com/watch?v=o4tbzELZ3aA (PlayStation: los desarrolladores describen a Agent 47 como calvo)
 -- https://www.marvel.com/characters/kingpin/
--- https://www.marvel.com/comics/issue/ (material oficial de referencia visual de Kingpin)
+-- https://i.annihil.us/u/prod/marvel/i/pdf/MMRPG_1.3_CHARACTER_PROFILES_UPDATE_112222.pdf#page=17 (perfil oficial de Kingpin con ilustración)
 BEGIN;
 INSERT INTO entidad_atributo (atributo_id, entidad_id)
 VALUES
