@@ -5,47 +5,40 @@
 -- Solo lectura: no inserta, actualiza ni elimina relaciones.
 -- Ejecutar después de cargar el seed o aplicar las migraciones.
 --
--- El orden de entidad_id conserva el orden del catálogo original.
--- Se usa como criterio de desempate, no como una columna formal
--- de popularidad (el esquema actual no almacena popularidad).
+-- El orden de entidad_id conserva el orden original del catálogo.
+-- El esquema no guarda un campo de popularidad independiente.
 --
 -- Resultados:
--- 1. Resumen global: perfiles sin datos, solo positivos, solo
---    negativos o con ambos valores.
--- 2. Distribución de cobertura por perfil.
--- 3. Próxima tanda de 300 personajes desde el ID 101. Prioriza
---    perfiles sin datos, después los que solo tienen positivos
---    y finalmente los de menor cobertura; desempata por ID.
--- 4. Cobertura por atributo para localizar preguntas poco usadas.
+-- 1. Resumen global y perfiles que solo tienen TRUE.
+-- 2. Distribución de cobertura por personaje.
+-- 3. Siguiente tanda de 300 desde el ID 101: desconocidos primero,
+--    luego perfiles con solo positivos y cobertura menor.
+-- 4. Cobertura por atributo.
 -- ============================================================
 
-\\pset pager off
-\\echo '=== 1. Resumen global de cobertura ==='
+\pset pager off
+\echo '=== 1. Resumen global de cobertura ==='
 
 WITH dominio AS (
-    SELECT id
-    FROM dominios
-    WHERE lower(nombre) = 'personajes'
+    SELECT id FROM dominios WHERE lower(nombre) = 'personajes'
 ),
 total_atributos AS (
     SELECT COUNT(*)::INT AS total
-    FROM atributos a
-    JOIN dominio d ON d.id = a.dominio_id
+    FROM atributos a JOIN dominio d ON d.id = a.dominio_id
 ),
 perfiles AS (
     SELECT
         e.id,
-        e.nombre,
-        COUNT(ea.atributo_id)::INT AS conocidas,
-        COUNT(ea.atributo_id) FILTER (WHERE ea.valor IS TRUE)::INT AS afirmativas,
-        COUNT(ea.atributo_id) FILTER (WHERE ea.valor IS FALSE)::INT AS negativas
+        COUNT(a.id)::INT AS conocidas,
+        COUNT(a.id) FILTER (WHERE ea.valor IS TRUE)::INT AS afirmativas,
+        COUNT(a.id) FILTER (WHERE ea.valor IS FALSE)::INT AS negativas
     FROM entidades e
     JOIN dominio d ON d.id = e.dominio_id
     LEFT JOIN entidad_atributo ea ON ea.entidad_id = e.id
     LEFT JOIN atributos a
         ON a.id = ea.atributo_id
        AND a.dominio_id = d.id
-    GROUP BY e.id, e.nombre
+    GROUP BY e.id
 )
 SELECT
     COUNT(*) AS personajes,
@@ -60,7 +53,7 @@ SELECT
     ROUND(AVG(conocidas)::NUMERIC, 2) AS media_relaciones_por_personaje
 FROM perfiles;
 
-\\echo '=== 2. Distribución de cobertura por personaje ==='
+\echo '=== 2. Distribución de cobertura por personaje ==='
 
 WITH dominio AS (
     SELECT id FROM dominios WHERE lower(nombre) = 'personajes'
@@ -68,9 +61,9 @@ WITH dominio AS (
 perfiles AS (
     SELECT
         e.id,
-        COUNT(ea.atributo_id)::INT AS conocidas,
-        COUNT(ea.atributo_id) FILTER (WHERE ea.valor IS TRUE)::INT AS afirmativas,
-        COUNT(ea.atributo_id) FILTER (WHERE ea.valor IS FALSE)::INT AS negativas
+        COUNT(a.id)::INT AS conocidas,
+        COUNT(a.id) FILTER (WHERE ea.valor IS TRUE)::INT AS afirmativas,
+        COUNT(a.id) FILTER (WHERE ea.valor IS FALSE)::INT AS negativas
     FROM entidades e
     JOIN dominio d ON d.id = e.dominio_id
     LEFT JOIN entidad_atributo ea ON ea.entidad_id = e.id
@@ -93,24 +86,23 @@ FROM perfiles
 GROUP BY 1
 ORDER BY MIN(conocidas), nivel_cobertura;
 
-\\echo '=== 3. Próxima tanda: 300 perfiles desde el ID 101 ==='
-\\echo 'Prioridad: sin relaciones > solo positivas > cobertura baja > resto; desempate por ID.'
+\echo '=== 3. Próxima tanda: 300 perfiles desde el ID 101 ==='
+\echo 'Prioridad: sin relaciones > solo positivas > cobertura baja > resto; desempate por ID.'
 
 WITH dominio AS (
     SELECT id FROM dominios WHERE lower(nombre) = 'personajes'
 ),
 total_atributos AS (
     SELECT COUNT(*)::INT AS total
-    FROM atributos a
-    JOIN dominio d ON d.id = a.dominio_id
+    FROM atributos a JOIN dominio d ON d.id = a.dominio_id
 ),
 perfiles AS (
     SELECT
         e.id,
         e.nombre,
-        COUNT(ea.atributo_id)::INT AS conocidas,
-        COUNT(ea.atributo_id) FILTER (WHERE ea.valor IS TRUE)::INT AS afirmativas,
-        COUNT(ea.atributo_id) FILTER (WHERE ea.valor IS FALSE)::INT AS negativas
+        COUNT(a.id)::INT AS conocidas,
+        COUNT(a.id) FILTER (WHERE ea.valor IS TRUE)::INT AS afirmativas,
+        COUNT(a.id) FILTER (WHERE ea.valor IS FALSE)::INT AS negativas
     FROM entidades e
     JOIN dominio d ON d.id = e.dominio_id
     LEFT JOIN entidad_atributo ea ON ea.entidad_id = e.id
@@ -145,16 +137,15 @@ ORDER BY
     p.id
 LIMIT 300;
 
-\\echo '=== 4. Cobertura por atributo ==='
-\\echo 'Una cobertura baja no implica que el atributo sea inútil; sirve para detectar preguntas que necesitan auditoría.'
+\echo '=== 4. Cobertura por atributo ==='
+\echo 'Una cobertura baja no implica que el atributo sea inútil; requiere revisión cualitativa.'
 
 WITH dominio AS (
     SELECT id FROM dominios WHERE lower(nombre) = 'personajes'
 ),
 total_personajes AS (
     SELECT COUNT(*)::INT AS total
-    FROM entidades e
-    JOIN dominio d ON d.id = e.dominio_id
+    FROM entidades e JOIN dominio d ON d.id = e.dominio_id
 )
 SELECT
     a.id,
@@ -164,10 +155,8 @@ SELECT
     COUNT(ea.entidad_id) FILTER (WHERE ea.valor IS TRUE)::INT AS respuestas_true,
     COUNT(ea.entidad_id) FILTER (WHERE ea.valor IS FALSE)::INT AS respuestas_false,
     tp.total - COUNT(ea.entidad_id)::INT AS desconocidas,
-    ROUND(
-        100.0 * COUNT(ea.entidad_id)::NUMERIC / NULLIF(tp.total, 0),
-        2
-    ) AS porcentaje_cobertura
+    ROUND(100.0 * COUNT(ea.entidad_id)::NUMERIC / NULLIF(tp.total, 0), 2)
+        AS porcentaje_cobertura
 FROM atributos a
 JOIN dominio d ON d.id = a.dominio_id
 CROSS JOIN total_personajes tp
