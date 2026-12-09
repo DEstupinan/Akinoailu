@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { solicitarSiguienteAccion } from '../services/gameService';
 import { GAME_STATES } from '../constants/game';
 
-const DURACION_MINIMA_CARGA_MS = 450;
+const DURACION_MINIMA_CARGA_MS = 0;
 
 async function mantenerCargaVisible(desde) {
   const transcurrido = Date.now() - desde;
