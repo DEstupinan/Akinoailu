@@ -9,7 +9,8 @@ Los scripts de esta carpeta se ejecutan en orden alfabético al crear un volumen
 3. `004` a `007`: relaciones agrupadas por temática.
 4. `008_finalizar_catalogo.sql`: normalización y secuencias.
 5. `009_enriquecimiento_catalogo.sql`: auditorías y cobertura complementaria.
-6. `010_relaciones_negativas.sql`: primer lote de 350 negativas explícitas para las entidades 1–50.
+6. `010_relaciones_negativas.sql`: primer lote de negativas explícitas para las entidades prioritarias 1–50.
+7. `011_clasificaciones_generales.sql`: completa las parejas persona real/ficticio y masculino/femenino cuando existe un lado positivo verificado.
 
 ## Modelo abierto
 
@@ -27,6 +28,12 @@ Ejecutar las migraciones en orden desde la raíz del repositorio:
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/001_modelo_abierto.sql
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/002_eliminar_cerrado.sql
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/003_relaciones_negativas.sql
+psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/004_clasificaciones_generales.sql
 ```
 
 Ajusta las credenciales a tu configuración y haz una copia de seguridad antes de migrar datos importantes. Los scripts de inicialización no se vuelven a ejecutar sobre un volumen existente; no elimines el volumen para aplicar estas migraciones.
+
+
+## Cobertura de clasificaciones generales
+
+La carga completa el valor opuesto como FALSE cuando una entidad ya tiene una afirmación TRUE en las parejas persona real/personaje ficticio y masculino/femenino. Si ambos lados carecen de información, permanecen DESCONOCIDOS. Las parejas adulto/menor y humano/animal no se completan automáticamente porque requieren revisar sus casos temporales o no excluyentes.
