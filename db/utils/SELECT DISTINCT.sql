@@ -7,5 +7,5 @@ JOIN entidad_atributo ea
     ON ea.entidad_id = e.id
 JOIN atributos a
     ON a.id = ea.atributo_id
-WHERE e.nombre ILIKE 'Chimuelo (Cómo entrenar a tu dragón)'
+WHERE e.nombre ILIKE 'Gabriel García Márquez'
 ORDER BY a.nombre;
