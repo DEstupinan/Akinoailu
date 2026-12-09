@@ -30,8 +30,7 @@ psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/002_eliminar_cerrado.sql
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/003_relaciones_negativas.sql
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/004_clasificaciones_generales.sql
-psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/005_clasificaciones_generales_ampliadas.sql
-psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/006_relaciones_temporales_geograficas.sql
+psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/005_relaciones_temporales_geograficas.sql
 ```
 
 Ajusta las credenciales a tu configuración y haz una copia de seguridad antes de migrar datos importantes. Los scripts de inicialización no se vuelven a ejecutar sobre un volumen existente; no elimines el volumen para aplicar estas migraciones.
