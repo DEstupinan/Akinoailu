@@ -70,7 +70,7 @@ WHERE atributo_id=(SELECT id FROM atributos WHERE dominio_id=(SELECT id FROM dom
   AND valor IS TRUE;
 
 -- No sobrescribir una clasificación humana negativa ya conocida.
-DO $
+DO $$
 BEGIN
     IF EXISTS (
         SELECT 1
@@ -96,7 +96,7 @@ BEGIN
             'Conflicto: una persona real o una de las cinco correcciones ya tiene es_humano=FALSE. No se sobrescribirá.';
     END IF;
 END
-$;
+$$;
 
 -- Refuerza la pertenencia humana para personas reales y las cinco correcciones.
 INSERT INTO entidad_atributo (atributo_id, entidad_id, valor)
