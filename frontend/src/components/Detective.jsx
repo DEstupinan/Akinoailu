@@ -42,9 +42,11 @@ export function Detective({ estado }) {
     const pose = POSES[estado] ?? POSES[GAME_STATES.IDLE];
 
     return (
-        <figure className={`detective detective--${estado}`}>
+        <figure
+            key={estado}
+            className={`detective detective--${estado}`}
+        >
             <img
-                key={estado}
                 className="detective__image"
                 src={pose.imagen}
                 alt={pose.descripcion}

@@ -28,7 +28,7 @@ export function GamePage({
       <section className="game-stage">
         <Detective estado={estado} />
 
-        <ActionCard>
+        <ActionCard key={estado}>
           {estado === GAME_STATES.IDLE && (
             <>
               <p className="eyebrow">Nuevo caso</p>

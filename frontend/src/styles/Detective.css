@@ -1,12 +1,6 @@
+/* Entrada de la figura completa. */
 .detective {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    max-width: 540px;
-    aspect-ratio: 1;
-    margin: 0;
-    isolation: isolate;
+    animation: detective-appear 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 /* Iluminación ambiental detrás del personaje. */
@@ -23,32 +17,15 @@
     filter: blur(35px);
 }
 
-/* Ilustración principal. */
+/* Movimiento independiente de la ilustración. */
 .detective__image {
-    display: block;
-    width: 100%;
-    max-height: 68vh;
-    object-fit: contain;
-
-    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.55));
-
-    /* Difumina el borde de la imagen para integrarla con el fondo. */
-    -webkit-mask-image: radial-gradient(ellipse at center,
-            #000 55%,
-            rgba(0, 0, 0, 0.9) 70%,
-            transparent 96%);
-
-    mask-image: radial-gradient(ellipse at center,
-            #000 55%,
-            rgba(0, 0, 0, 0.9) 70%,
-            transparent 96%);
-
-    animation:
-        detective-appear 700ms ease both,
-        detective-float 6s ease-in-out 700ms infinite;
+    animation: detective-float 7s ease-in-out infinite;
+    will-change: transform;
 }
 
+
 /* Movimiento de reposo. */
+
 @keyframes detective-float {
 
     0%,
@@ -57,7 +34,7 @@
     }
 
     50% {
-        transform: translateY(-9px);
+        transform: translateY(-8px);
     }
 }
 
@@ -65,7 +42,7 @@
 @keyframes detective-appear {
     from {
         opacity: 0;
-        transform: translateY(18px) scale(0.96);
+        transform: translateY(22px) scale(0.96);
     }
 
     to {
@@ -74,14 +51,14 @@
     }
 }
 
-/* Durante la carga permanece más concentrado. */
+/* Durante la investigación el movimiento es más concentrado. */
 .detective--loading .detective__image {
-    animation:
-        detective-appear 700ms ease both,
-        detective-float 3s ease-in-out 700ms infinite;
+    animation-duration: 3.8s;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+    .detective,
     .detective__image {
         animation: none;
     }
