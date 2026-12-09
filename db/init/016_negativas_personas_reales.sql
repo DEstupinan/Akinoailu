@@ -14,8 +14,9 @@
 -- ============================================================
 
 BEGIN;
+LOCK TABLE entidad_atributo IN SHARE ROW EXCLUSIVE MODE;
 
-DO $$
+DO $
 DECLARE
     v_dominio_id SMALLINT;
     v_persona_id INT;
@@ -136,20 +137,25 @@ BEGIN
     INTO v_personas
     FROM entidad_atributo ea
     JOIN atributos a ON a.id = ea.atributo_id
-    WHERE a.nombre = 'es_persona_real'
+    JOIN dominios d ON d.id = a.dominio_id
+    WHERE lower(d.nombre) = 'personajes'
+      AND a.nombre = 'es_persona_real'
       AND ea.valor IS TRUE;
 
     SELECT COUNT(DISTINCT real.entidad_id)::INT
     INTO v_verificados
     FROM entidad_atributo real
     JOIN atributos persona ON persona.id = real.atributo_id
-    WHERE persona.nombre = 'es_persona_real'
+    JOIN dominios d ON d.id = persona.dominio_id
+    WHERE lower(d.nombre) = 'personajes'
+      AND persona.nombre = 'es_persona_real'
       AND real.valor IS TRUE
       AND EXISTS (
           SELECT 1
           FROM entidad_atributo robot
           JOIN atributos ar ON ar.id = robot.atributo_id
           WHERE robot.entidad_id = real.entidad_id
+            AND ar.dominio_id = persona.dominio_id
             AND ar.nombre = 'es_robot'
             AND robot.valor IS FALSE
       )
@@ -158,6 +164,7 @@ BEGIN
           FROM entidad_atributo alien
           JOIN atributos aa ON aa.id = alien.atributo_id
           WHERE alien.entidad_id = real.entidad_id
+            AND aa.dominio_id = persona.dominio_id
             AND aa.nombre = 'es_alienigena'
             AND alien.valor IS FALSE
       );
