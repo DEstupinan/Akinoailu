@@ -139,3 +139,50 @@
   letter-spacing: 0.07em;
   text-align: right;
 }
+
+
+/* Capas ambientales que cubren todo el escenario. */
+.game-shell::before,
+.game-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Luz ambiental y viñeta cinematográfica. */
+.game-shell::before {
+  z-index: 0;
+
+  background:
+    radial-gradient(ellipse 42% 65% at 23% 48%,
+      rgba(173, 119, 70, 0.13),
+      transparent 75%),
+    radial-gradient(ellipse 42% 55% at 76% 30%,
+      rgba(79, 105, 153, 0.10),
+      transparent 75%),
+    radial-gradient(ellipse 90% 90% at 50% 50%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.48) 100%);
+}
+
+/* Textura muy sutil para evitar el aspecto de fondo plano. */
+.game-shell::after {
+  z-index: 0;
+
+  background-image:
+    radial-gradient(rgba(226, 211, 188, 0.15) 0.5px,
+      transparent 0.8px);
+
+  background-size: 4px 4px;
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+}
+
+/* El contenido siempre permanece sobre las capas ambientales. */
+.brand,
+.game-stage,
+.answer-count {
+  position: relative;
+  z-index: 1;
+}
