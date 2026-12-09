@@ -1,10 +1,12 @@
 -- ============================================================
 -- 011_clasificaciones_generales.sql
--- Completa las clasificaciones complementarias de las entidades.
+-- Completa valores negativos derivados de clasificaciones incompatibles.
+-- Este archivo se ejecuta solamente durante la carga inicial o una migración.
 --
--- Parejas tratadas:
+-- Pares tratados:
 -- - es_persona_real / es_personaje_ficticio
 -- - es_masculino / es_femenino
+-- - es_humano / es_animal
 --
 -- Regla:
 -- Si un lado está explícitamente en TRUE y el otro no tiene relación,
@@ -37,7 +39,8 @@ BEGIN
         SELECT *
         FROM (VALUES
             ('es_persona_real', 'es_personaje_ficticio'),
-            ('es_masculino', 'es_femenino')
+            ('es_masculino', 'es_femenino'),
+            ('es_humano', 'es_animal')
         ) AS parejas(atributo_izquierdo, atributo_derecho)
     LOOP
         SELECT id
@@ -59,7 +62,7 @@ BEGIN
                 v_par.atributo_derecho;
         END IF;
 
-        -- Una entidad no puede afirmar simultáneamente ambos lados.
+        -- Una entidad no puede afirmar simultáneamente ambos lados del par.
         IF EXISTS (
             SELECT 1
             FROM entidad_atributo izquierdo
@@ -116,7 +119,7 @@ BEGIN
             v_par.atributo_derecho,
             v_insertadas;
 
-        -- Verifica que cada TRUE tenga su contraparte explícita FALSE.
+        -- Verifica que cada TRUE tenga el valor incompatible explícitamente FALSE.
         IF EXISTS (
             SELECT 1
             FROM entidad_atributo conocido
