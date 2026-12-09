@@ -39,6 +39,13 @@ Al revisar relaciones, no se debe inferir el lugar de nacimiento a partir de nac
 7. Usar títulos reconocibles y evitar abreviaturas ambiguas.
 8. No crear dos preguntas que solo cambien sinónimos.
 
+## Registro de relaciones negativas
+
+- No se fija una cuota de valores `FALSE` por personaje. Se registran solo hechos comprobados y útiles para distinguir perfiles.
+- No se infiere `es_adulto = FALSE` a partir de `es_menor = TRUE`, ni al revés: un personaje puede aparecer en distintas etapas de su vida.
+- Las categorías de especie se revisan caso por caso. `es_humano` y `es_animal` no se tratan como opuestos universales: existen personajes antropomórficos, híbridos y transformaciones.
+- Las parejas realmente excluyentes del catálogo se completan únicamente en los scripts de seed/migración documentados; no se crean triggers permanentes.
+
 ## Conceptos consolidados
 
 Se conserva el ID canónico y se trasladan las relaciones del atributo duplicado. La migración se detiene si detecta un conflicto TRUE/FALSE.
