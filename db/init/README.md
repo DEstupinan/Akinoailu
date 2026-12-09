@@ -11,7 +11,7 @@ Los scripts de esta carpeta se ejecutan en orden alfabético al crear un volumen
 5. `009_enriquecimiento_catalogo.sql`: auditorías y cobertura complementaria.
 6. `010_relaciones_negativas.sql`: primer lote de negativas explícitas para las entidades prioritarias 1–50.
 7. `011_clasificaciones_generales.sql`: completa negativas para pares incompatibles (real/ficticio y género) cuando existe un lado positivo verificado.
-8. `012_clasificaciones_temporales_y_geograficas.sql`: genera negativas de siglo y país de nacimiento cuando existe una única clasificación positiva.
+8. `012_clasificaciones_temporales_y_geograficas.sql`: genera negativas de siglo, país y ciudad de nacimiento cuando existe una única clasificación positiva dentro de cada grupo.
 
 ## Modelo abierto
 

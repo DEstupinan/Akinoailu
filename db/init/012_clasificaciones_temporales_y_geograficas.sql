@@ -26,6 +26,8 @@ DECLARE
     v_conflictos_pais INT;
     v_insertadas_siglo INT;
     v_insertadas_pais INT;
+    v_conflictos_ciudad INT;
+    v_insertadas_ciudad INT;
 BEGIN
     SELECT id
     INTO v_dominio_id
@@ -274,6 +276,70 @@ BEGIN
         'Clasificaciones de nacimiento: % negativas por siglo y % negativas por país.',
         v_insertadas_siglo,
         v_insertadas_pais;
+    -- Las ciudades son excluyentes entre sí, pero no se mezclan con
+    -- países ni regiones: una entidad puede tener ambas clasificaciones.
+    SELECT COUNT(*)
+    INTO v_conflictos_ciudad
+    FROM (
+        SELECT ea.entidad_id
+        FROM entidad_atributo ea
+        JOIN atributos a ON a.id = ea.atributo_id
+        JOIN entidades e ON e.id = ea.entidad_id
+        WHERE e.dominio_id = v_dominio_id
+          AND a.dominio_id = v_dominio_id
+          AND a.nombre IN (
+            'nacio_en_knoxville', 'nacio_en_houston', 'nacio_en_nashua',
+            'nacio_en_rio_piedras', 'nacio_en_quilmes', 'nacio_en_bayamon',
+            'nacio_en_chipiona', 'nacio_en_guanajuato', 'nacio_en_hermosillo'
+          )
+          AND ea.valor IS TRUE
+        GROUP BY ea.entidad_id
+        HAVING COUNT(*) > 1
+    ) conflictos;
+
+    IF v_conflictos_ciudad > 0 THEN
+        RAISE EXCEPTION
+            'Hay % entidades con más de una ciudad de nacimiento positiva.',
+            v_conflictos_ciudad;
+    END IF;
+
+    -- Una ciudad positiva niega las demás ciudades de este catálogo.
+    -- No se infiere el país o la región, que pueden coexistir con la ciudad.
+    WITH ciudades AS (
+        SELECT id
+        FROM atributos
+        WHERE dominio_id = v_dominio_id
+          AND nombre IN (
+            'nacio_en_knoxville', 'nacio_en_houston', 'nacio_en_nashua',
+            'nacio_en_rio_piedras', 'nacio_en_quilmes', 'nacio_en_bayamon',
+            'nacio_en_chipiona', 'nacio_en_guanajuato', 'nacio_en_hermosillo'
+          )
+    ),
+    ciudades_conocidas AS (
+        SELECT ea.entidad_id, ea.atributo_id
+        FROM entidad_atributo ea
+        JOIN ciudades c ON c.id = ea.atributo_id
+        JOIN entidades e ON e.id = ea.entidad_id
+        WHERE e.dominio_id = v_dominio_id
+          AND ea.valor IS TRUE
+    )
+    INSERT INTO entidad_atributo (atributo_id, entidad_id, valor)
+    SELECT destino.id, conocida.entidad_id, FALSE
+    FROM ciudades_conocidas conocida
+    CROSS JOIN ciudades destino
+    WHERE destino.id <> conocida.atributo_id
+      AND NOT EXISTS (
+          SELECT 1
+          FROM entidad_atributo existente
+          WHERE existente.atributo_id = destino.id
+            AND existente.entidad_id = conocida.entidad_id
+      )
+    ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
+
+    GET DIAGNOSTICS v_insertadas_ciudad = ROW_COUNT;
+
+    RAISE NOTICE 'Se añadieron % negativas de ciudad de nacimiento.',
+        v_insertadas_ciudad;
 END
 $$;
 
