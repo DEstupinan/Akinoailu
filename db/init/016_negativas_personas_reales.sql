@@ -16,7 +16,7 @@
 BEGIN;
 LOCK TABLE entidad_atributo IN SHARE ROW EXCLUSIVE MODE;
 
-DO $
+DO $$
 DECLARE
     v_dominio_id SMALLINT;
     v_persona_id INT;

@@ -69,6 +69,35 @@ WHERE atributo_id=(SELECT id FROM atributos WHERE dominio_id=(SELECT id FROM dom
   AND entidad_id=960
   AND valor IS TRUE;
 
+-- No sobrescribir una clasificación humana negativa ya conocida.
+DO $
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM entidad_atributo existente
+        JOIN atributos atributo ON atributo.id = existente.atributo_id
+        WHERE atributo.dominio_id = (SELECT id FROM dominios WHERE nombre = 'Personajes')
+          AND atributo.nombre = 'es_humano'
+          AND existente.valor IS FALSE
+          AND existente.entidad_id IN (
+              SELECT ea.entidad_id
+              FROM entidad_atributo ea
+              JOIN atributos a ON a.id = ea.atributo_id
+              WHERE a.dominio_id = (SELECT id FROM dominios WHERE nombre = 'Personajes')
+                AND a.nombre = 'es_persona_real'
+                AND ea.valor IS TRUE
+              UNION
+              SELECT id FROM entidades
+              WHERE dominio_id = (SELECT id FROM dominios WHERE nombre = 'Personajes')
+                AND id IN (181, 851, 954, 960, 982)
+          )
+    ) THEN
+        RAISE EXCEPTION
+            'Conflicto: una persona real o una de las cinco correcciones ya tiene es_humano=FALSE. No se sobrescribirá.';
+    END IF;
+END
+$;
+
 -- Refuerza la pertenencia humana para personas reales y las cinco correcciones.
 INSERT INTO entidad_atributo (atributo_id, entidad_id, valor)
 SELECT humano.id, fuente.entidad_id, TRUE
@@ -86,9 +115,7 @@ FROM (
 CROSS JOIN atributos humano
 WHERE humano.dominio_id=(SELECT id FROM dominios WHERE nombre='Personajes')
   AND humano.nombre='es_humano'
-ON CONFLICT (atributo_id, entidad_id) DO UPDATE
-SET valor=TRUE
-WHERE entidad_atributo.valor IS DISTINCT FROM TRUE;
+ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 
 -- Las personas reales no son personajes animales.
 DO $$
