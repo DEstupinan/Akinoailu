@@ -1,185 +1,124 @@
 .detective {
-    position: relative;
-    display: grid;
-    place-items: center;
-    isolation: isolate;
-    margin: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  margin: 0;
 
-    animation: detective-appear 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: detective-appear 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* Resplandor detrás del detective. */
+/* Luz localizada detrás del personaje. */
 .detective::before {
-    content: "";
-    position: absolute;
-    inset: 8%;
-    z-index: -1;
+  content: "";
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
 
-    border-radius: 50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(183, 126, 72, 0.19),
+    rgba(58, 76, 112, 0.12) 48%,
+    transparent 75%
+  );
 
-    background: radial-gradient(circle,
-            rgba(183, 126, 72, 0.19),
-            rgba(58, 76, 112, 0.12) 48%,
-            transparent 75%);
-
-    filter: blur(42px);
-
-    animation: ambient-glow 9s ease-in-out infinite alternate;
+  filter: blur(42px);
+  animation: ambient-glow 9s ease-in-out infinite alternate;
 }
 
-/* Neblina ambiental. */
-.detective::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-
-    left: 5%;
-    bottom: 3%;
-
-    width: 78%;
-    height: 62%;
-
-    pointer-events: none;
-
-    background:
-        radial-gradient(ellipse 25% 45% at 25% 70%,
-            rgba(178, 184, 202, 0.14),
-            transparent 75%),
-        radial-gradient(ellipse 20% 40% at 55% 48%,
-            rgba(155, 166, 188, 0.10),
-            transparent 75%),
-        radial-gradient(ellipse 30% 35% at 75% 80%,
-            rgba(193, 151, 105, 0.09),
-            transparent 75%);
-
-    filter: blur(22px);
-    opacity: 0.4;
-    mix-blend-mode: screen;
-
-    animation: detective-mist 12s ease-in-out infinite alternate;
-}
-
-/* Ilustración. */
+/* Ilustración con máscara única para fundir los bordes. */
 .detective__image {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 1;
 
-    display: block;
-    width: 100%;
-    height: 100%;
+  display: block;
+  width: 100%;
+  height: 100%;
 
-    object-fit: contain;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.55));
 
-    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.55));
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 94% at 50% 48%,
+    #000 68%,
+    rgba(0, 0, 0, 0.88) 84%,
+    transparent 100%
+  );
 
-    /* Suaviza los bordes de la imagen original. */
-    -webkit-mask-image: radial-gradient(ellipse 82% 88% at 50% 48%,
-            #000 65%,
-            rgba(0, 0, 0, 0.88) 80%,
-            transparent 100%);
+  mask-image: radial-gradient(
+    ellipse 88% 94% at 50% 48%,
+    #000 68%,
+    rgba(0, 0, 0, 0.88) 84%,
+    transparent 100%
+  );
 
-    mask-image: radial-gradient(ellipse 82% 88% at 50% 48%,
-            #000 65%,
-            rgba(0, 0, 0, 0.88) 80%,
-            transparent 100%);
-
-    animation: detective-float 7s ease-in-out infinite;
-    -webkit-mask-image: radial-gradient(ellipse 82% 88% at 50% 48%,
-            #000 55%,
-            rgba(0, 0, 0, 0.9) 74%,
-            transparent 100%);
-
-    mask-image: radial-gradient(ellipse 82% 88% at 50% 48%,
-            #000 55%,
-            rgba(0, 0, 0, 0.9) 74%,
-            transparent 100%);
+  animation: detective-float 7s ease-in-out infinite;
 }
 
 /* Entrada al cambiar de estado. */
 @keyframes detective-appear {
-    from {
-        opacity: 0;
-        transform: translateY(22px) scale(0.96);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-/* Movimiento de reposo. */
+/* Movimiento muy discreto en reposo. */
 @keyframes detective-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
 
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-8px);
-    }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
-/* Pulso de iluminación ambiental. */
+/* Pulso ambiental cálido. */
 @keyframes ambient-glow {
-    from {
-        opacity: 0.65;
-        transform: scale(0.96);
-    }
+  from {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
 
-    to {
-        opacity: 1;
-        transform: scale(1.05);
-    }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
-/* Movimiento de la neblina. */
-@keyframes detective-mist {
-    from {
-        transform: translate(-8px, 4px) scale(0.95);
-        opacity: 0.22;
-    }
-
-    to {
-        transform: translate(12px, -10px) scale(1.08);
-        opacity: 0.46;
-    }
-}
-
-/* El estado de análisis tiene un movimiento más lento. */
 .detective--loading .detective__image {
-    animation-duration: 3.8s;
+  animation-duration: 3.8s;
+}
+
+/* Corrección moderada para la pose de pregunta en escritorio. */
+@media (min-width: 901px) {
+  .detective--question {
+    top: clamp(-30px, -2.5svh, -16px);
+  }
+
+  .detective--loading {
+    top: -10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .detective--question,
+  .detective--loading {
+    top: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    .detective,
-    .detective::before,
-    .detective::after,
-    .detective__image {
-        animation: none;
-    }
-}
-
-
-/* Ajustes individuales de las poses en escritorio. */
-@media (min-width: 901px) {
-    .detective--question {
-        top: clamp(-38px, -3.5svh, -22px);
-        height: min(52svh, 490px);
-    }
-
-    .detective--loading {
-        top: -12px;
-    }
-}
-
-/* En móvil mantenemos el personaje centrado. */
-@media (max-width: 900px) {
-
-    .detective--question,
-    .detective--loading {
-        top: 0;
-    }
+  .detective,
+  .detective::before,
+  .detective__image {
+    animation: none;
+  }
 }

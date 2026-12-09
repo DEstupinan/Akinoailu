@@ -8,35 +8,29 @@
 
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-
   justify-items: center;
   gap: clamp(12px, 2vh, 22px);
 
   padding: clamp(16px, 3vh, 30px) clamp(20px, 5vw, 80px);
-
   overflow: hidden;
 
-  background:
-    radial-gradient(ellipse at 20% 45%,
-      rgba(65, 77, 108, 0.22),
-      transparent 42%),
-    radial-gradient(ellipse at 80% 75%,
-      rgba(157, 104, 51, 0.12),
-      transparent 38%),
-    linear-gradient(135deg,
-      #080b13,
-      #101522 55%,
-      #090c13);
+  background: linear-gradient(
+    135deg,
+    #080b13,
+    #101522 55%,
+    #090c13
+  );
 }
 
-/* Marca alineada con el contenido principal. */
+/* Cabecera de marca. */
 .brand {
-  width: min(1320px, 100%);
+  position: relative;
+  z-index: 1;
 
+  width: min(1320px, 100%);
   display: flex;
   align-items: center;
   gap: 16px;
-
   margin: 0 auto;
 }
 
@@ -50,7 +44,6 @@
 
   border: 1px solid rgba(205, 160, 94, 0.6);
   border-radius: 16px;
-
   background: linear-gradient(145deg, #292319, #12151e);
   color: #e0b775;
 
@@ -61,66 +54,64 @@
   box-shadow: 0 0 24px rgba(199, 148, 78, 0.12);
 }
 
-.brand p,
-.brand h1,
-.game-card h2,
-.guess-name,
-.eyebrow {
+.brand-copy p,
+.brand-copy h1 {
   margin: 0;
 }
 
-.brand p {
+.brand-copy p {
   color: #bd9b6c;
   font-size: 11px;
   letter-spacing: 0.19em;
   text-transform: uppercase;
 }
 
-.brand h1 {
+.brand-copy h1 {
   color: #f0dfc3;
   font-family: Georgia, serif;
   font-size: 32px;
   letter-spacing: 0.04em;
 }
 
-/* Contenedor de las dos columnas. */
+/* Composición principal: personaje y tarjeta. */
 .game-stage {
+  position: relative;
+  z-index: 1;
+
   width: min(1320px, 100%);
   height: 100%;
   min-height: 0;
 
   display: grid;
   grid-template-columns:
-    minmax(0, 0.95fr) minmax(0, 1.05fr);
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
 
   align-items: center;
   justify-items: center;
-
   gap: clamp(24px, 4vw, 64px);
 
   margin: 0 auto;
 }
 
-/* Personaje. */
+/* Límites visuales del personaje. */
 .detective {
   width: min(100%, 540px);
   height: min(57svh, 560px);
   max-height: 100%;
-
   margin: 0 auto;
 }
 
-/* La imagen nunca supera el espacio asignado. */
+/* La imagen se adapta al espacio del personaje. */
 .detective__image {
   width: 100%;
   height: 100%;
   max-height: none;
-
   object-fit: contain;
 }
 
-/* Tarjeta alineada verticalmente con el detective. */
-.game-stage>.game-card {
+/* Tarjeta de estado. */
+.game-stage > .game-card {
   width: 100%;
   max-width: 560px;
   min-height: clamp(320px, 42svh, 390px);
@@ -129,8 +120,11 @@
   align-self: center;
 }
 
-/* Contador. */
+/* Indicador de respuestas registradas. */
 .answer-count {
+  position: relative;
+  z-index: 1;
+
   width: min(1320px, 100%);
   margin: 0;
 
@@ -138,51 +132,4 @@
   font-size: 12px;
   letter-spacing: 0.07em;
   text-align: right;
-}
-
-
-/* Capas ambientales que cubren todo el escenario. */
-.game-shell::before,
-.game-shell::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Luz ambiental y viñeta cinematográfica. */
-.game-shell::before {
-  z-index: 0;
-
-  background:
-    radial-gradient(ellipse 42% 65% at 23% 48%,
-      rgba(173, 119, 70, 0.13),
-      transparent 75%),
-    radial-gradient(ellipse 42% 55% at 76% 30%,
-      rgba(79, 105, 153, 0.10),
-      transparent 75%),
-    radial-gradient(ellipse 90% 90% at 50% 50%,
-      transparent 48%,
-      rgba(0, 0, 0, 0.48) 100%);
-}
-
-/* Textura muy sutil para evitar el aspecto de fondo plano. */
-.game-shell::after {
-  z-index: 0;
-
-  background-image:
-    radial-gradient(rgba(226, 211, 188, 0.15) 0.5px,
-      transparent 0.8px);
-
-  background-size: 4px 4px;
-  opacity: 0.12;
-  mix-blend-mode: soft-light;
-}
-
-/* El contenido siempre permanece sobre las capas ambientales. */
-.brand,
-.game-stage,
-.answer-count {
-  position: relative;
-  z-index: 1;
 }
