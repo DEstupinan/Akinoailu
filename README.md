@@ -22,9 +22,9 @@ El backend está organizado en módulos:
 
 El conocimiento se modela en las tablas `entidades`, `atributos` y `entidad_atributo`. La selección de preguntas se realiza a partir de las cantidades de candidatos que responderían sí o no a cada atributo.
 
-### Supuesto del catálogo
+### Modelo de conocimiento
 
-La implementación actual utiliza un **modelo de mundo cerrado**: una relación presente entre entidad y atributo representa SÍ, y su ausencia se interpreta como NO. Por tanto, la calidad y la cobertura de las relaciones almacenadas influyen directamente en la precisión del juego.
+El catálogo utiliza un **modelo abierto**: una relación explícita en `entidad_atributo` representa un dato conocido (`valor = TRUE` para SÍ y `valor = FALSE` para NO). La ausencia de relación siempre representa DESCONOCIDO.
 
 ## Requisitos
 

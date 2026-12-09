@@ -1,5 +1,5 @@
 -- ============================================================
--- 012_finalizar_catalogo.sql
+-- 008_finalizar_catalogo.sql
 -- Normaliza atributos redundantes y corrige la clasificación Disney.
 --
 -- Se conservan los IDs de los atributos que permanecen.
@@ -167,7 +167,6 @@ $$;
 
 
 -- Sincroniza las secuencias después de cargar todos los IDs explícitos.
-BEGIN;
 SELECT setval(pg_get_serial_sequence('entidades', 'id'), (SELECT COALESCE(MAX(id), 1) FROM entidades), EXISTS (SELECT 1 FROM entidades));
 SELECT setval(pg_get_serial_sequence('atributos', 'id'), (SELECT COALESCE(MAX(id), 1) FROM atributos), EXISTS (SELECT 1 FROM atributos));
 COMMIT;

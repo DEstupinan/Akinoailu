@@ -1,3 +1,11 @@
+-- ============================================================
+-- 007_relaciones_complementarias.sql
+-- Consolidación de módulos temáticos de relaciones.
+-- Se conserva el orden y las sentencias de los módulos originales.
+-- ============================================================
+
+-- ===== Módulo de origen: 011_relaciones_08_otros.sql =====
+
 -- Atributos específicos y otros.
 -- Relaciones agrupadas por la temática del atributo.
 
@@ -1147,7 +1155,7 @@ COMMIT;
 -- Se incorporan únicamente relaciones afirmativas nuevas usando
 -- atributos ya existentes. No se agregan atributos ni se infieren
 -- respuestas negativas. Las ausencias siguen siendo No según el
--- modelo cerrado actual del catálogo.
+-- modelo abierto del catálogo.
 -- ============================================================
 
 BEGIN;
