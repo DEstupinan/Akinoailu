@@ -7,11 +7,14 @@
 
 %% mejor_pregunta(+Total, +Cuentas, +Respuestas, -MejorAtributo): minimiza el peor
 %% caso. Si/No cuentan candidatos compatibles; un desconocido puede estar en ambas ramas.
-mejor_pregunta(Total, Cuentas, _Respuestas, MejorAtributo) :-
+%% Nunca se vuelve a preguntar un atributo que ya recibió respuesta.
+mejor_pregunta(Total, Cuentas, Respuestas, MejorAtributo) :-
     integer(Total),
     Total > 1,
     findall(PeorCaso-Atributo,
         ( member(cuenta(Atributo, _Pregunta, Si, No), Cuentas),
+          \\+ member(si(Atributo), Respuestas),
+          \\+ member(no(Atributo), Respuestas),
           conteos_validos(Total, Si, No),
           Si > 0,
           No > 0,
