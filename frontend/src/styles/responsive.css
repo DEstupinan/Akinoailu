@@ -1,14 +1,61 @@
-@media (max-width: 560px) {
-  .game-card {
-    min-height: 380px;
-    padding: 36px 20px;
+@media (max-width: 900px) {
+  .game-shell {
+    height: auto;
+    min-height: 100svh;
+    grid-template-rows: auto auto auto;
+
+    padding: 22px 20px 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
-  .answer-actions {
+  .game-stage {
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+
+    gap: 0;
+  }
+
+  .detective {
+    width: min(85vw, 360px);
+    height: auto;
+    aspect-ratio: 1;
+
+    margin-bottom: -24px;
+    z-index: 1;
+  }
+
+  .detective__image {
     width: 100%;
+    height: 100%;
   }
 
-  .answer-button {
-    width: 50%;
+  .game-stage>.game-card {
+    width: 100%;
+    max-width: 560px;
+    min-height: 340px;
+
+    position: relative;
+    z-index: 2;
+  }
+
+  .answer-count {
+    text-align: center;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  .game-shell {
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .detective {
+    height: 50svh;
+  }
+
+  .game-stage>.game-card {
+    min-height: 310px;
   }
 }

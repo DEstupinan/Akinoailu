@@ -1,59 +1,135 @@
 .game-shell {
-  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+
   display: grid;
-  place-content: center;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   justify-items: center;
-  gap: 28px;
-  padding: 32px 20px;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(83, 170, 189, 0.16), transparent 28%),
-    radial-gradient(circle at 85% 85%, rgba(244, 184, 96, 0.18), transparent 24%),
-    #f2f5f7;
+  gap: clamp(12px, 2vh, 22px);
+
+  padding: clamp(16px, 3vh, 30px) clamp(20px, 5vw, 80px);
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #080b13,
+    #101522 55%,
+    #090c13
+  );
 }
 
+/* Cabecera de marca. */
 .brand {
+  position: relative;
+  z-index: 1;
+
+  width: min(1320px, 100%);
   display: flex;
   align-items: center;
-  gap: 14px;
-  width: min(620px, 100%);
+  gap: 16px;
+  margin: 0 auto;
 }
 
 .brand-mark {
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
   display: grid;
   place-items: center;
+
+  border: 1px solid rgba(205, 160, 94, 0.6);
   border-radius: 16px;
-  background: #172033;
-  color: #ffffff;
-  font-family: system-ui, sans-serif;
-  font-size: 24px;
+  background: linear-gradient(145deg, #292319, #12151e);
+  color: #e0b775;
+
+  font-family: Georgia, serif;
+  font-size: 27px;
   font-weight: 700;
-  box-shadow: 0 12px 24px rgba(23, 32, 51, 0.16);
+
+  box-shadow: 0 0 24px rgba(199, 148, 78, 0.12);
 }
 
-.brand p,
-.brand h1,
-.game-card h2,
-.guess-name,
-.eyebrow {
+.brand-copy p,
+.brand-copy h1 {
   margin: 0;
 }
 
-.brand p {
-  color: #718096;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+.brand-copy p {
+  color: #bd9b6c;
+  font-size: 11px;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
 }
 
-.brand h1 {
-  font-family: system-ui, sans-serif;
-  font-size: 28px;
+.brand-copy h1 {
+  color: #f0dfc3;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 0.04em;
 }
 
+/* Composición principal: personaje y tarjeta. */
+.game-stage {
+  position: relative;
+  z-index: 1;
+
+  width: min(1320px, 100%);
+  height: 100%;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+
+  align-items: center;
+  justify-items: center;
+  gap: clamp(24px, 4vw, 64px);
+
+  margin: 0 auto;
+}
+
+/* Límites visuales del personaje. */
+.detective {
+  width: min(100%, 540px);
+  height: min(57svh, 560px);
+  max-height: 100%;
+  margin: 0 auto;
+}
+
+/* La imagen se adapta al espacio del personaje. */
+.detective__image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Tarjeta de estado. */
+.game-stage > .game-card {
+  width: 100%;
+  max-width: 560px;
+  min-height: clamp(320px, 42svh, 390px);
+
+  justify-self: center;
+  align-self: center;
+}
+
+/* Indicador de respuestas registradas. */
 .answer-count {
+  position: relative;
+  z-index: 1;
+
+  width: min(1320px, 100%);
   margin: 0;
-  color: #7c8494;
-  font-size: 13px;
+
+  color: #9b958b;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-align: right;
 }

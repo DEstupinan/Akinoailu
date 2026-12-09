@@ -1,0 +1,190 @@
+.game-atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+/* Rebote cálido, como luz de una lámpara fuera de plano. */
+.game-atmosphere__warm-light {
+  position: absolute;
+  top: 12%;
+  left: -22%;
+
+  width: min(74vw, 980px);
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(166, 111, 62, 0.19),
+    rgba(120, 82, 54, 0.08) 42%,
+    transparent 72%
+  );
+
+  filter: blur(30px);
+  animation: atmosphere-warmth 14s ease-in-out infinite alternate;
+}
+
+/* Luz fría que equilibra el azul nocturno. */
+.game-atmosphere__cool-light {
+  position: absolute;
+  top: -42%;
+  right: -24%;
+
+  width: min(78vw, 1050px);
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(76, 100, 145, 0.17),
+    rgba(48, 65, 101, 0.07) 48%,
+    transparent 74%
+  );
+
+  filter: blur(34px);
+}
+
+/* Bruma amplia: lenta y casi imperceptible. */
+.game-atmosphere__haze {
+  position: absolute;
+  left: -16%;
+  bottom: -30%;
+
+  width: min(86vw, 1120px);
+  height: 78%;
+
+  background:
+    radial-gradient(
+      ellipse 32% 38% at 22% 72%,
+      rgba(172, 183, 204, 0.10),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 28% 34% at 54% 58%,
+      rgba(126, 145, 177, 0.08),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 24% 42% at 76% 82%,
+      rgba(185, 139, 91, 0.07),
+      transparent 78%
+    );
+
+  filter: blur(34px);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+
+  animation: atmosphere-haze 24s ease-in-out infinite alternate;
+}
+
+/* Motas de polvo iluminadas, sin imágenes ni canvas. */
+.game-atmosphere__dust {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(circle, rgba(239, 211, 169, 0.45) 0.7px, transparent 1.4px),
+    radial-gradient(circle, rgba(174, 190, 217, 0.32) 0.6px, transparent 1.3px);
+
+  background-size: 190px 210px, 270px 290px;
+  background-position: 18px 42px, 100px 130px;
+  opacity: 0.13;
+
+  animation: atmosphere-dust 38s linear infinite;
+}
+
+/* Oscurece las esquinas para centrar la atención. */
+.game-atmosphere__vignette {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 78% 78% at 50% 46%,
+      transparent 42%,
+      rgba(2, 4, 9, 0.40) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(3, 5, 10, 0.18),
+      transparent 28%,
+      transparent 72%,
+      rgba(3, 5, 10, 0.22)
+    );
+}
+
+/* Grano fino para evitar un fondo digital demasiado liso. */
+.game-atmosphere__grain {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(rgba(235, 224, 207, 0.24) 0.45px, transparent 0.85px);
+
+  background-size: 4px 4px;
+  opacity: 0.055;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes atmosphere-warmth {
+  from {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes atmosphere-haze {
+  from {
+    transform: translate3d(-12px, 4px, 0) scale(0.98);
+  }
+
+  to {
+    transform: translate3d(20px, -12px, 0) scale(1.06);
+  }
+}
+
+@keyframes atmosphere-dust {
+  from {
+    background-position: 18px 42px, 100px 130px;
+  }
+
+  to {
+    background-position: 8px -168px, 132px -160px;
+  }
+}
+
+@media (max-width: 900px) {
+  .game-atmosphere__warm-light {
+    left: -42%;
+    width: 115vw;
+  }
+
+  .game-atmosphere__cool-light {
+    right: -52%;
+    width: 115vw;
+  }
+
+  .game-atmosphere__haze {
+    width: 115vw;
+    opacity: 0.42;
+  }
+
+  .game-atmosphere__grain {
+    opacity: 0.035;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-atmosphere__warm-light,
+  .game-atmosphere__haze,
+  .game-atmosphere__dust {
+    animation: none;
+  }
+}

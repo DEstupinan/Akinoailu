@@ -1,0 +1,149 @@
+.detective {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  margin: 0;
+
+  animation: detective-enter 600ms ease-out both;
+}
+
+/* Luz localizada detrás del personaje; no se reinicia al cambiar de pose. */
+.detective::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(183, 126, 72, 0.18),
+    rgba(58, 76, 112, 0.12) 48%,
+    transparent 75%
+  );
+
+  filter: blur(42px);
+  animation: ambient-glow 10s ease-in-out infinite alternate;
+}
+
+/* Este contenedor permanece montado entre estados: el movimiento no salta. */
+.detective__float {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+
+  animation: detective-breathe 11s ease-in-out infinite;
+}
+
+/* Solo cambia la capa de pose; el fundido no desplaza ni escala la imagen. */
+.detective__pose {
+  width: 100%;
+  height: 100%;
+  animation: pose-dissolve 300ms ease-out both;
+}
+
+.detective__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.55));
+
+  /*
+   * Fundido por los cuatro bordes para disimular el rectángulo del fondo
+   * que ya viene incorporado en las ilustraciones actuales.
+   */
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 13%,
+      #000 87%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 13%,
+      #000 87%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  mask-size: 100% 100%, 100% 100%;
+  mask-composite: intersect;
+}
+
+/* La entrada inicial solo cambia opacidad, nunca posición o tamaño. */
+@keyframes detective-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fundido discreto para la pose nueva. */
+@keyframes pose-dissolve {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Movimiento de reposo de apenas dos píxeles. */
+@keyframes detective-breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* La luz ambiental pulsa muy suavemente. */
+@keyframes ambient-glow {
+  from {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detective,
+  .detective::before,
+  .detective__float,
+  .detective__pose {
+    animation: none;
+  }
+}
