@@ -2,7 +2,6 @@ import { BrandHeader } from '../components/BrandHeader';
 import { Detective } from '../components/Detective';
 import { GameAtmosphere } from '../components/GameAtmosphere';
 import { GameStateContent } from '../components/GameStateContent';
-import { GAME_STATES } from '../constants/game';
 
 export function GamePage({
   estado,
