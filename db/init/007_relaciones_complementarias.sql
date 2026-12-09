@@ -1345,244 +1345,244 @@ BEGIN;
 INSERT INTO entidad_atributo (atributo_id, entidad_id)
 VALUES
     -- Animación
-    /* relación duplicada eliminada */, -- Homer Simpson
-    /* relación duplicada eliminada */, -- Homer Simpson
-    /* relación duplicada eliminada */, -- Homer Simpson
-    /* relación duplicada eliminada */, -- Homer Simpson
+    (21, 15), -- Homer Simpson
+    (30, 15), -- Homer Simpson
+    (22, 15), -- Homer Simpson
+    (4, 15), -- Homer Simpson
     (13, 15), -- Homer Simpson
-    /* relación duplicada eliminada */, -- Homer Simpson
-    /* relación duplicada eliminada */, -- Bart Simpson
-    /* relación duplicada eliminada */, -- Bart Simpson
-    /* relación duplicada eliminada */, -- Bart Simpson
-    /* relación duplicada eliminada */, -- Bart Simpson
-    /* relación duplicada eliminada */, -- Bart Simpson
-    /* relación duplicada eliminada */, -- Bart Simpson
-    /* relación duplicada eliminada */, -- Bob Esponja
-    /* relación duplicada eliminada */, -- Bob Esponja
-    /* relación duplicada eliminada */, -- Bob Esponja
-    /* relación duplicada eliminada */, -- Shrek
+    (3259, 15), -- Homer Simpson
+    (21, 29), -- Bart Simpson
+    (30, 29), -- Bart Simpson
+    (22, 29), -- Bart Simpson
+    (4, 29), -- Bart Simpson
+    (14, 29), -- Bart Simpson
+    (1171, 29), -- Bart Simpson
+    (21, 30), -- Bob Esponja
+    (30, 30), -- Bob Esponja
+    (22, 30), -- Bob Esponja
+    (21, 42), -- Shrek
     (30, 42), -- Shrek
-    /* relación duplicada eliminada */, -- Shrek
+    (23, 42), -- Shrek
     (8, 42), -- Shrek
     (13, 42), -- Shrek
-    /* relación duplicada eliminada */, -- Shrek
-    /* relación duplicada eliminada */, -- Bugs Bunny
+    (3409, 42), -- Shrek
+    (21, 44), -- Bugs Bunny
     (30, 44), -- Bugs Bunny
-    /* relación duplicada eliminada */, -- Bugs Bunny
-    /* relación duplicada eliminada */, -- Bugs Bunny
-    /* relación duplicada eliminada */, -- Bugs Bunny
-    /* relación duplicada eliminada */, -- Elsa (Frozen)
+    (22, 44), -- Bugs Bunny
+    (5, 44), -- Bugs Bunny
+    (3257, 44), -- Bugs Bunny
+    (21, 66), -- Elsa (Frozen)
     (30, 66), -- Elsa (Frozen)
-    /* relación duplicada eliminada */, -- Elsa (Frozen)
-    /* relación duplicada eliminada */, -- Elsa (Frozen)
+    (23, 66), -- Elsa (Frozen)
+    (4, 66), -- Elsa (Frozen)
     (13, 66), -- Elsa (Frozen)
-    /* relación duplicada eliminada */, -- Elsa (Frozen)
-    /* relación duplicada eliminada */, -- Pato Donald
+    (36, 66), -- Elsa (Frozen)
+    (21, 80), -- Pato Donald
     (30, 80), -- Pato Donald
-    /* relación duplicada eliminada */, -- Pato Donald
-    /* relación duplicada eliminada */, -- Pato Donald
+    (23, 80), -- Pato Donald
+    (5, 80), -- Pato Donald
     (3257, 80), -- Pato Donald
-    /* relación duplicada eliminada */, -- Buzz Lightyear
+    (21, 94), -- Buzz Lightyear
     (30, 94), -- Buzz Lightyear
-    /* relación duplicada eliminada */, -- Buzz Lightyear
-    /* relación duplicada eliminada */, -- Buzz Lightyear
+    (23, 94), -- Buzz Lightyear
+    (3593, 94), -- Buzz Lightyear
     (3252, 94), -- Buzz Lightyear
-    /* relación duplicada eliminada */, -- Simba (El rey león)
+    (21, 117), -- Simba (El rey león)
     (30, 117), -- Simba (El rey león)
-    /* relación duplicada eliminada */, -- Simba (El rey león)
-    /* relación duplicada eliminada */, -- Simba (El rey león)
-    /* relación duplicada eliminada */, -- Simba (El rey león)
+    (23, 117), -- Simba (El rey león)
+    (5, 117), -- Simba (El rey león)
+    (3588, 117), -- Simba (El rey león)
     (13, 117), -- Simba (El rey león)
-    /* relación duplicada eliminada */, -- Simba (El rey león)
-    /* relación duplicada eliminada */, -- Woody (Toy Story)
+    (39, 117), -- Simba (El rey león)
+    (21, 120), -- Woody (Toy Story)
     (30, 120), -- Woody (Toy Story)
-    /* relación duplicada eliminada */, -- Woody (Toy Story)
-    /* relación duplicada eliminada */, -- Woody (Toy Story)
-    /* relación duplicada eliminada */, -- Woody (Toy Story)
+    (23, 120), -- Woody (Toy Story)
+    (3593, 120), -- Woody (Toy Story)
+    (39, 120), -- Woody (Toy Story)
     (3252, 120), -- Woody (Toy Story)
-    /* relación duplicada eliminada */, -- Lisa Simpson
-    /* relación duplicada eliminada */, -- Lisa Simpson
-    /* relación duplicada eliminada */, -- Lisa Simpson
-    /* relación duplicada eliminada */, -- Lisa Simpson
-    /* relación duplicada eliminada */, -- Lisa Simpson
-    /* relación duplicada eliminada */, -- Lisa Simpson
-    /* relación duplicada eliminada */, -- Stitch
+    (21, 149), -- Lisa Simpson
+    (30, 149), -- Lisa Simpson
+    (22, 149), -- Lisa Simpson
+    (4, 149), -- Lisa Simpson
+    (14, 149), -- Lisa Simpson
+    (1171, 149), -- Lisa Simpson
+    (21, 256), -- Stitch
     (30, 256), -- Stitch
-    /* relación duplicada eliminada */, -- Stitch
-    /* relación duplicada eliminada */, -- Stitch
+    (23, 256), -- Stitch
+    (10, 256), -- Stitch
     (3409, 256), -- Stitch
-    /* relación duplicada eliminada */, -- Stitch
-    /* relación duplicada eliminada */, -- Baymax
-    /* relación duplicada eliminada */, -- Baymax
+    (3252, 256), -- Stitch
+    (21, 324), -- Baymax
+    (30, 324), -- Baymax
     (23, 324), -- Baymax
-    /* relación duplicada eliminada */, -- Baymax
+    (9, 324), -- Baymax
     (3252, 324), -- Baymax
-    /* relación duplicada eliminada */, -- Judy Hopps
-    /* relación duplicada eliminada */, -- Judy Hopps
-    /* relación duplicada eliminada */, -- Judy Hopps
-    /* relación duplicada eliminada */, -- Judy Hopps
-    /* relación duplicada eliminada */, -- Judy Hopps
+    (21, 344), -- Judy Hopps
+    (30, 344), -- Judy Hopps
+    (23, 344), -- Judy Hopps
+    (5, 344), -- Judy Hopps
+    (3585, 344), -- Judy Hopps
     (3263, 344), -- Judy Hopps
-    /* relación duplicada eliminada */, -- Nick Wilde
-    /* relación duplicada eliminada */, -- Nick Wilde
-    /* relación duplicada eliminada */, -- Nick Wilde
-    /* relación duplicada eliminada */, -- Nick Wilde
-    /* relación duplicada eliminada */, -- Nick Wilde
+    (21, 355), -- Nick Wilde
+    (30, 355), -- Nick Wilde
+    (23, 355), -- Nick Wilde
+    (5, 355), -- Nick Wilde
+    (3586, 355), -- Nick Wilde
     (3263, 355), -- Nick Wilde
-    /* relación duplicada eliminada */, -- Aang (Avatar: La leyenda de Aang)
-    /* relación duplicada eliminada */, -- Aang (Avatar: La leyenda de Aang)
-    /* relación duplicada eliminada */, -- Aang (Avatar: La leyenda de Aang)
-    /* relación duplicada eliminada */, -- Aang (Avatar: La leyenda de Aang)
-    /* relación duplicada eliminada */, -- Aang (Avatar: La leyenda de Aang)
-    /* relación duplicada eliminada */, -- Aang (Avatar: La leyenda de Aang)
+    (21, 662), -- Aang (Avatar: La leyenda de Aang)
+    (30, 662), -- Aang (Avatar: La leyenda de Aang)
+    (22, 662), -- Aang (Avatar: La leyenda de Aang)
+    (4, 662), -- Aang (Avatar: La leyenda de Aang)
+    (14, 662), -- Aang (Avatar: La leyenda de Aang)
+    (36, 662), -- Aang (Avatar: La leyenda de Aang)
     (38, 662), -- Aang (Avatar: La leyenda de Aang)
-    /* relación duplicada eliminada */, -- Chimuelo (Cómo entrenar a tu dragón)
+    (21, 686), -- Chimuelo (Cómo entrenar a tu dragón)
     (30, 686), -- Chimuelo (Cómo entrenar a tu dragón)
     (23, 686), -- Chimuelo (Cómo entrenar a tu dragón)
     (8, 686), -- Chimuelo (Cómo entrenar a tu dragón)
     (101, 686), -- Chimuelo (Cómo entrenar a tu dragón)
     (3409, 686), -- Chimuelo (Cómo entrenar a tu dragón)
-    /* relación duplicada eliminada */, -- Hipo (Cómo entrenar a tu dragón)
+    (21, 706), -- Hipo (Cómo entrenar a tu dragón)
     (30, 706), -- Hipo (Cómo entrenar a tu dragón)
     (23, 706), -- Hipo (Cómo entrenar a tu dragón)
-    /* relación duplicada eliminada */, -- Hipo (Cómo entrenar a tu dragón)
-    /* relación duplicada eliminada */, -- Hipo (Cómo entrenar a tu dragón)
+    (4, 706), -- Hipo (Cómo entrenar a tu dragón)
+    (14, 706), -- Hipo (Cómo entrenar a tu dragón)
     (38, 706), -- Hipo (Cómo entrenar a tu dragón)
-    /* relación duplicada eliminada */, -- Rick Sanchez
-    /* relación duplicada eliminada */, -- Rick Sanchez
-    /* relación duplicada eliminada */, -- Rick Sanchez
-    /* relación duplicada eliminada */, -- Rick Sanchez
-    /* relación duplicada eliminada */, -- Rick Sanchez
-    /* relación duplicada eliminada */, -- Rick Sanchez
-    /* relación duplicada eliminada */, -- Ben Tennyson
-    /* relación duplicada eliminada */, -- Ben Tennyson
+    (21, 964), -- Rick Sanchez
+    (30, 964), -- Rick Sanchez
+    (22, 964), -- Rick Sanchez
+    (4, 964), -- Rick Sanchez
+    (13, 964), -- Rick Sanchez
+    (3244, 964), -- Rick Sanchez
+    (21, 1101), -- Ben Tennyson
+    (30, 1101), -- Ben Tennyson
     (22, 1101), -- Ben Tennyson
-    /* relación duplicada eliminada */, -- Ben Tennyson
+    (4, 1101), -- Ben Tennyson
     (14, 1101), -- Ben Tennyson
     (36, 1101), -- Ben Tennyson
     (3404, 1101), -- Ben Tennyson
     -- Videojuegos
-    /* relación duplicada eliminada */, -- Mario (Super Mario)
-    /* relación duplicada eliminada */, -- Mario (Super Mario)
-    /* relación duplicada eliminada */, -- Mario (Super Mario)
-    /* relación duplicada eliminada */, -- Mario (Super Mario)
+    (24, 4), -- Mario (Super Mario)
+    (30, 4), -- Mario (Super Mario)
+    (31, 4), -- Mario (Super Mario)
+    (4, 4), -- Mario (Super Mario)
     (13, 4), -- Mario (Super Mario)
-    /* relación duplicada eliminada */, -- Sonic (Sonic the Hedgehog)
-    /* relación duplicada eliminada */, -- Sonic (Sonic the Hedgehog)
-    /* relación duplicada eliminada */, -- Sonic (Sonic the Hedgehog)
-    /* relación duplicada eliminada */, -- Sonic (Sonic the Hedgehog)
-    /* relación duplicada eliminada */, -- Sonic (Sonic the Hedgehog)
-    /* relación duplicada eliminada */, -- Link (The Legend of Zelda)
-    /* relación duplicada eliminada */, -- Link (The Legend of Zelda)
-    /* relación duplicada eliminada */, -- Link (The Legend of Zelda)
+    (24, 28), -- Sonic (Sonic the Hedgehog)
+    (30, 28), -- Sonic (Sonic the Hedgehog)
+    (31, 28), -- Sonic (Sonic the Hedgehog)
+    (5, 28), -- Sonic (Sonic the Hedgehog)
+    (3215, 28), -- Sonic (Sonic the Hedgehog)
+    (24, 36), -- Link (The Legend of Zelda)
+    (30, 36), -- Link (The Legend of Zelda)
+    (31, 36), -- Link (The Legend of Zelda)
     (4, 36), -- Link (The Legend of Zelda)
     (38, 36), -- Link (The Legend of Zelda)
-    /* relación duplicada eliminada */, -- Link (The Legend of Zelda)
+    (3454, 36), -- Link (The Legend of Zelda)
     (3453, 36), -- Link (The Legend of Zelda)
-    /* relación duplicada eliminada */, -- Luigi (Super Mario)
-    /* relación duplicada eliminada */, -- Luigi (Super Mario)
+    (24, 37), -- Luigi (Super Mario)
+    (30, 37), -- Luigi (Super Mario)
     (31, 37), -- Luigi (Super Mario)
-    /* relación duplicada eliminada */, -- Luigi (Super Mario)
+    (4, 37), -- Luigi (Super Mario)
     (13, 37), -- Luigi (Super Mario)
-    /* relación duplicada eliminada */, -- Bowser (Super Mario)
-    /* relación duplicada eliminada */, -- Bowser (Super Mario)
-    /* relación duplicada eliminada */, -- Bowser (Super Mario)
-    /* relación duplicada eliminada */, -- Bowser (Super Mario)
-    /* relación duplicada eliminada */, -- Bowser (Super Mario)
-    /* relación duplicada eliminada */, -- Bowser (Super Mario)
-    /* relación duplicada eliminada */, -- Lara Croft
+    (24, 43), -- Bowser (Super Mario)
+    (30, 43), -- Bowser (Super Mario)
+    (32, 43), -- Bowser (Super Mario)
+    (33, 43), -- Bowser (Super Mario)
+    (39, 43), -- Bowser (Super Mario)
+    (3409, 43), -- Bowser (Super Mario)
+    (24, 71), -- Lara Croft
     (30, 71), -- Lara Croft
-    /* relación duplicada eliminada */, -- Lara Croft
-    /* relación duplicada eliminada */, -- Lara Croft
+    (31, 71), -- Lara Croft
+    (4, 71), -- Lara Croft
     (13, 71), -- Lara Croft
-    /* relación duplicada eliminada */, -- Lara Croft
-    /* relación duplicada eliminada */, -- Lara Croft
-    /* relación duplicada eliminada */, -- Princesa Peach
-    /* relación duplicada eliminada */, -- Princesa Peach
-    /* relación duplicada eliminada */, -- Princesa Peach
+    (3451, 71), -- Lara Croft
+    (3452, 71), -- Lara Croft
+    (24, 82), -- Princesa Peach
+    (30, 82), -- Princesa Peach
+    (4, 82), -- Princesa Peach
     (13, 82), -- Princesa Peach
     (39, 82), -- Princesa Peach
-    /* relación duplicada eliminada */, -- Donkey Kong
-    /* relación duplicada eliminada */, -- Donkey Kong
-    /* relación duplicada eliminada */, -- Donkey Kong
-    /* relación duplicada eliminada */, -- Donkey Kong
+    (24, 96), -- Donkey Kong
+    (30, 96), -- Donkey Kong
+    (31, 96), -- Donkey Kong
+    (5, 96), -- Donkey Kong
     (3594, 96), -- Donkey Kong
-    /* relación duplicada eliminada */, -- Donkey Kong
-    /* relación duplicada eliminada */, -- Princesa Zelda
-    /* relación duplicada eliminada */, -- Princesa Zelda
+    (3409, 96), -- Donkey Kong
+    (24, 109), -- Princesa Zelda
+    (30, 109), -- Princesa Zelda
     (4, 109), -- Princesa Zelda
     (13, 109), -- Princesa Zelda
     (39, 109), -- Princesa Zelda
-    /* relación duplicada eliminada */, -- Yoshi (Super Mario)
-    /* relación duplicada eliminada */, -- Yoshi (Super Mario)
-    /* relación duplicada eliminada */, -- Yoshi (Super Mario)
-    /* relación duplicada eliminada */, -- Yoshi (Super Mario)
-    /* relación duplicada eliminada */, -- Geralt de Rivia
-    /* relación duplicada eliminada */, -- Geralt de Rivia
-    /* relación duplicada eliminada */, -- Geralt de Rivia
+    (24, 121), -- Yoshi (Super Mario)
+    (30, 121), -- Yoshi (Super Mario)
+    (5, 121), -- Yoshi (Super Mario)
+    (3252, 121), -- Yoshi (Super Mario)
+    (24, 141), -- Geralt de Rivia
+    (30, 141), -- Geralt de Rivia
+    (4, 141), -- Geralt de Rivia
     (13, 141), -- Geralt de Rivia
     (38, 141), -- Geralt de Rivia
-    /* relación duplicada eliminada */, -- Geralt de Rivia
-    /* relación duplicada eliminada */, -- Kratos
-    /* relación duplicada eliminada */, -- Kratos
-    /* relación duplicada eliminada */, -- Kratos
+    (3454, 141), -- Geralt de Rivia
+    (24, 146), -- Kratos
+    (30, 146), -- Kratos
+    (7, 146), -- Kratos
     (38, 146), -- Kratos
     (3454, 146), -- Kratos
-    /* relación duplicada eliminada */, -- Kratos
+    (3409, 146), -- Kratos
     (36, 146), -- Kratos
-    /* relación duplicada eliminada */, -- Steve (Minecraft)
+    (24, 254), -- Steve (Minecraft)
     (30, 254), -- Steve (Minecraft)
-    /* relación duplicada eliminada */, -- Steve (Minecraft)
+    (4, 254), -- Steve (Minecraft)
     (31, 254), -- Steve (Minecraft)
-    /* relación duplicada eliminada */, -- Creeper (Minecraft)
+    (24, 217), -- Creeper (Minecraft)
     (30, 217), -- Creeper (Minecraft)
-    /* relación duplicada eliminada */, -- Creeper (Minecraft)
-    /* relación duplicada eliminada */, -- Enderman (Minecraft)
+    (8, 217), -- Creeper (Minecraft)
+    (24, 223), -- Enderman (Minecraft)
     (30, 223), -- Enderman (Minecraft)
-    /* relación duplicada eliminada */, -- Enderman (Minecraft)
-    /* relación duplicada eliminada */, -- Enderman (Minecraft)
-    /* relación duplicada eliminada */, -- Sans (Undertale)
+    (8, 223), -- Enderman (Minecraft)
+    (3562, 223), -- Enderman (Minecraft)
+    (24, 310), -- Sans (Undertale)
     (30, 310), -- Sans (Undertale)
-    /* relación duplicada eliminada */, -- Sans (Undertale)
+    (8, 310), -- Sans (Undertale)
     (36, 310), -- Sans (Undertale)
     (3418, 310), -- Sans (Undertale)
     (3282, 310), -- Sans (Undertale)
-    /* relación duplicada eliminada */, -- Freddy Fazbear
-    /* relación duplicada eliminada */, -- Freddy Fazbear
+    (24, 282), -- Freddy Fazbear
+    (30, 282), -- Freddy Fazbear
     (9, 282), -- Freddy Fazbear
     (32, 282), -- Freddy Fazbear
-    /* relación duplicada eliminada */, -- Kirby
-    /* relación duplicada eliminada */, -- Kirby
+    (24, 441), -- Kirby
+    (30, 441), -- Kirby
     (36, 441), -- Kirby
     -- Kirby
-    /* relación duplicada eliminada */, -- Crash Bandicoot
-    /* relación duplicada eliminada */, -- Crash Bandicoot
-    /* relación duplicada eliminada */, -- Crash Bandicoot
-    /* relación duplicada eliminada */, -- Crash Bandicoot
-    /* relación duplicada eliminada */, -- Cloud Strife
-    /* relación duplicada eliminada */, -- Cloud Strife
-    /* relación duplicada eliminada */, -- Cloud Strife
+    (24, 407), -- Crash Bandicoot
+    (30, 407), -- Crash Bandicoot
+    (5, 407), -- Crash Bandicoot
+    (31, 407), -- Crash Bandicoot
+    (24, 404), -- Cloud Strife
+    (30, 404), -- Cloud Strife
+    (4, 404), -- Cloud Strife
     (38, 404), -- Cloud Strife
-    /* relación duplicada eliminada */, -- Cloud Strife
-    /* relación duplicada eliminada */, -- Spyro
+    (3454, 404), -- Cloud Strife
+    (24, 478), -- Spyro
     (30, 478), -- Spyro
     (8, 478), -- Spyro
     (101, 478), -- Spyro
     (3409, 478), -- Spyro
-    /* relación duplicada eliminada */, -- Clank
-    /* relación duplicada eliminada */, -- Clank
-    /* relación duplicada eliminada */, -- Clank
+    (24, 506), -- Clank
+    (30, 506), -- Clank
+    (9, 506), -- Clank
     (3252, 506), -- Clank
-    /* relación duplicada eliminada */, -- Ness
+    (24, 556), -- Ness
     (30, 556), -- Ness
     (4, 556), -- Ness
     (14, 556), -- Ness
     (36, 556), -- Ness
     (3418, 556), -- Ness
-    /* relación duplicada eliminada */, -- Fox McCloud
-    /* relación duplicada eliminada */, -- Fox McCloud
-    /* relación duplicada eliminada */, -- Fox McCloud
-    /* relación duplicada eliminada */, -- Fox McCloud
+    (24, 522), -- Fox McCloud
+    (30, 522), -- Fox McCloud
+    (5, 522), -- Fox McCloud
+    (3586, 522), -- Fox McCloud
     (31, 522), -- Fox McCloud
     (3260, 522) -- Fox McCloud
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
@@ -2163,8 +2163,8 @@ VALUES
     (3259, 23), -- Sasuke Uchiha
     (3259, 12), -- Batman
     (3259, 18), -- Superman
-    /* relación duplicada eliminada */, -- Bowser
-    /* relación duplicada eliminada */  -- Shrek
+    (3259, 43), -- Bowser
+    (3259, 42)  -- Shrek
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
@@ -2178,8 +2178,8 @@ COMMIT;
 BEGIN;
 INSERT INTO entidad_atributo (atributo_id, entidad_id)
 VALUES
-    /* relación duplicada eliminada */, -- Leonardo DiCaprio
-    /* relación duplicada eliminada */  -- Kobe Bryant
+    (3277, 72), -- Leonardo DiCaprio
+    (3277, 70)  -- Kobe Bryant
 ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
