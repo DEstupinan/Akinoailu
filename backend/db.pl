@@ -1,5 +1,5 @@
 %% db.pl - Acceso a PostgreSQL y conversión entre filas SQL y términos Prolog.
-%% Modelo actual: la ausencia de una relación entidad_atributo se interpreta como NO.
+%% Modelo abierto: TRUE = SÍ, FALSE = NO y ausencia = DESCONOCIDO.
 
 
 
@@ -32,7 +32,9 @@ ejecutar_consulta(Cx, SQL, Params, Filas) :-
         odbc_free_statement(Stmt)
     ).
 
-%% cte_candidatos(-SQL): genera la consulta base que filtra entidades según respuestas SÍ y NO.
+%% cte_candidatos(-SQL): conserva candidatos salvo contradicción explícita.
+%% Una respuesta SÍ solo descarta un FALSE conocido; una respuesta NO solo
+%% descarta un TRUE conocido. La ausencia de relación permanece desconocida.
 cte_candidatos(SQL) :-
     atomic_list_concat([
         'WITH dom AS (',
@@ -44,28 +46,22 @@ cte_candidatos(SQL) :-
         '  WHERE NOT EXISTS (',
         '    SELECT 1',
         '    FROM atributos a',
-        '    WHERE a.dominio_id = e.dominio_id',
-        '      AND a.nombre = ANY(?::text[])',
-        '      AND NOT EXISTS (',
-        '        SELECT 1',
-        '        FROM entidad_atributo ea',
-        '        WHERE ea.entidad_id = e.id',
-        '          AND ea.atributo_id = a.id',
-        '      )',
-        '  )',
-        '  AND NOT EXISTS (',
-        '    SELECT 1',
-        '    FROM atributos a',
         '    JOIN entidad_atributo ea',
         '      ON ea.atributo_id = a.id',
         '     AND ea.entidad_id = e.id',
         '    WHERE a.dominio_id = e.dominio_id',
-        '      AND a.nombre = ANY(?::text[])',
+        '      AND (',
+        '        (a.nombre = ANY(?::text[]) AND ea.valor IS FALSE)',
+        '        OR',
+        '        (a.nombre = ANY(?::text[]) AND ea.valor IS TRUE)',
+        '      )',
         '  )',
         ')'
     ], ' ', SQL).
 
-%% sql_estadisticas(-SQL): genera la consulta que cuenta candidatos y divisiones posibles por atributo.
+%% sql_estadisticas(-SQL): cuenta cuántos candidatos sobrevivirían a cada respuesta.
+%% Los desconocidos pueden sobrevivir tanto a SÍ como a NO; por eso las dos
+%% ramas pueden solaparse y sus tamaños ya no tienen que sumar exactamente Total.
 sql_estadisticas(SQL) :-
     cte_candidatos(CTE),
     atomic_list_concat([
@@ -74,22 +70,32 @@ sql_estadisticas(SQL) :-
         ', total AS (',
         '   SELECT COUNT(*) AS n',
         '   FROM candidatos',
-        '), positivos AS (',
-        '   SELECT ea.atributo_id, COUNT(*) AS n_si',
+        '), valores AS (',
+        '   SELECT ea.atributo_id,',
+        '          COUNT(*) FILTER (WHERE ea.valor IS TRUE) AS n_si_conocido,',
+        '          COUNT(*) FILTER (WHERE ea.valor IS FALSE) AS n_no_conocido',
         '   FROM candidatos c',
-        '   JOIN entidad_atributo ea',
-        '     ON ea.entidad_id = c.id',
+        '   JOIN entidad_atributo ea ON ea.entidad_id = c.id',
         '   GROUP BY ea.atributo_id',
-        '), cuentas AS (',
-        '   SELECT a.nombre, a.pregunta,',
-        '          COALESCE(p.n_si, 0) AS n_si,',
-        '          t.n - COALESCE(p.n_si, 0) AS n_no',
+        '), disponibilidad AS (',
+        '   SELECT a.nombre, a.pregunta, t.n,',
+        '          COALESCE(v.n_si_conocido, 0) AS n_si_conocido,',
+        '          COALESCE(v.n_no_conocido, 0) AS n_no_conocido,',
+        '          t.n - COALESCE(v.n_si_conocido, 0)',
+        '              - COALESCE(v.n_no_conocido, 0) AS n_desconocido',
         '   FROM dom d',
         '   JOIN atributos a ON a.dominio_id = d.id',
         '   CROSS JOIN total t',
-        '   LEFT JOIN positivos p ON p.atributo_id = a.id',
-        '   WHERE COALESCE(p.n_si, 0) > 0',
-        '     AND COALESCE(p.n_si, 0) < t.n',
+        '   LEFT JOIN valores v ON v.atributo_id = a.id',
+        '), cuentas AS (',
+        '   SELECT nombre, pregunta,',
+        '          n_si_conocido + n_desconocido AS n_si,',
+        '          n_no_conocido + n_desconocido AS n_no',
+        '   FROM disponibilidad',
+        '   WHERE n_si_conocido + n_desconocido > 0',
+        '     AND n_no_conocido + n_desconocido > 0',
+        '     AND (n_si_conocido + n_desconocido < n',
+        '          OR n_no_conocido + n_desconocido < n)',
         ')',
 
         'SELECT t.n,',

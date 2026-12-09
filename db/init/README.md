@@ -14,6 +14,7 @@ Los scripts de esta carpeta se ejecutan en orden alfabético al crear un volumen
 8. `012_clasificaciones_temporales_y_geograficas.sql`: completa negativas de nacimiento cuando existe un valor único.
 9. `013_revision_catalogo_atributos.sql`: normaliza claves y preguntas y consolida conceptos redundantes.
 10. `014_relaciones_negativas_prioridad_51_100.sql`: añade negativas de especie verificadas para la siguiente tanda de personajes y retira opuestos etarios que se habían inferido por cuota.
+11. `015_apariencia_humanoide_y_cobertura_abierta.sql`: separa especie y apariencia humanoide y amplía las negativas verificadas a más de 300 personajes.
 
 ## Catálogo de atributos
 
@@ -24,6 +25,7 @@ Consultar `db/ATRIBUTOS.md` para las convenciones de claves, redacción y distin
 - `valor = TRUE`: el personaje SÍ posee el atributo.
 - `valor = FALSE`: el personaje NO posee el atributo.
 - Sin relación: el valor es DESCONOCIDO.
+- Al responder SÍ, solo se descartan personajes con `FALSE` explícito; al responder NO, solo se descartan personajes con `TRUE` explícito. Los desconocidos permanecen como candidatos.
 
 La ausencia de relación nunca se debe interpretar como una respuesta negativa. Los scripts de seed registran únicamente los valores que se conocen.
 
@@ -39,6 +41,7 @@ psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/005_relaciones_temporales_geograficas.sql
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/006_revision_catalogo_atributos.sql
 psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/007_relaciones_negativas_prioridad_51_100.sql
+psql -h localhost -p 5433 -U akinoailu_app -d akinoailu_db -v ON_ERROR_STOP=1 -f db/migrations/008_apariencia_humanoide_y_cobertura_abierta.sql
 ```
 
 Haz una copia de seguridad antes de migrar datos importantes. Ajusta las credenciales a tu configuración. Los scripts de inicialización no se vuelven a ejecutar sobre un volumen existente; no elimines el volumen para aplicar estas migraciones.

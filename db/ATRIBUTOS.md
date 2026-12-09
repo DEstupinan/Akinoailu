@@ -39,6 +39,15 @@ Al revisar relaciones, no se debe inferir el lugar de nacimiento a partir de nac
 7. Usar títulos reconocibles y evitar abreviaturas ambiguas.
 8. No crear dos preguntas que solo cambien sinónimos.
 
+## Especie y apariencia humanoide
+
+- `es_humano` pregunta si el personaje pertenece a la especie humana.
+- `es_animal` clasifica personajes animales o representados principalmente como animales.
+- `tiene_apariencia_humanoide` pregunta si su forma corporal visible es humana o humanoide, independientemente de la especie.
+- Un alienígena, androide, deidad, monstruo o animal antropomórfico puede tener apariencia humanoide sin ser humano.
+- Hablar, vestir ropa o tener comportamiento humano no basta por sí solo para marcar apariencia humanoide: se considera principalmente la forma corporal reconocible.
+- No se infiere una categoría a partir de otra mediante triggers; las relaciones se añaden en revisiones puntuales y deben respetar los híbridos.
+
 ## Registro de relaciones negativas
 
 - No se fija una cuota de valores `FALSE` por personaje. Se registran solo hechos comprobados y útiles para distinguir perfiles.

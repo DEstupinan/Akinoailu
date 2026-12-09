@@ -178,3 +178,8 @@ Este comando detiene y elimina el contenedor, pero conserva el volumen de Postgr
 ## Estado del proyecto
 
 El flujo principal de preguntas y adivinanza está implementado. La incorporación de personajes, el aprendizaje de nuevos atributos tras una adivinanza fallida y las mejoras adicionales de estrategia están previstos para etapas posteriores.
+
+
+### Modelo abierto de conocimiento
+
+Las relaciones pueden ser positivas (`TRUE`), negativas (`FALSE`) o desconocidas (sin fila). El motor descarta candidatos únicamente cuando una respuesta contradice un valor conocido; los desconocidos pueden permanecer en ambas ramas de una pregunta. Así, la ausencia de datos no se convierte en una respuesta negativa.

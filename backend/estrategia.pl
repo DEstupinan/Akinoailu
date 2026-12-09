@@ -5,8 +5,8 @@
 
 :- use_module(library(lists)).
 
-%% mejor_pregunta(+Total, +Cuentas, +Respuestas, -MejorAtributo): elige la clave
-%% que minimiza max(Si, No). Respuestas se conserva por compatibilidad.
+%% mejor_pregunta(+Total, +Cuentas, +Respuestas, -MejorAtributo): minimiza el peor
+%% caso. Si/No cuentan candidatos compatibles; un desconocido puede estar en ambas ramas.
 mejor_pregunta(Total, Cuentas, _Respuestas, MejorAtributo) :-
     integer(Total),
     Total > 1,
@@ -15,16 +15,19 @@ mejor_pregunta(Total, Cuentas, _Respuestas, MejorAtributo) :-
           conteos_validos(Total, Si, No),
           Si > 0,
           No > 0,
+          (Si < Total ; No < Total),
           PeorCaso is max(Si, No)
         ),
         Opciones),
     Opciones \== [],
     msort(Opciones, [_-MejorAtributo|_]).
 
-%% conteos_validos(+Total, +Si, +No): verifica que ambos grupos formen una partición válida.
+%% conteos_validos(+Total, +Si, +No): valida ramas posiblemente solapadas por desconocidos.
 conteos_validos(Total, Si, No) :-
     integer(Si),
     integer(No),
     Si >= 0,
     No >= 0,
-    Si + No =:= Total.
+    Si =< Total,
+    No =< Total,
+    Si + No >= Total.
