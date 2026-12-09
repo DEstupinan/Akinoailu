@@ -6,7 +6,6 @@
 -- Pares tratados:
 -- - es_persona_real / es_personaje_ficticio
 -- - es_masculino / es_femenino
--- - es_humano / es_animal
 --
 -- Regla:
 -- Si un lado está explícitamente en TRUE y el otro no tiene relación,
@@ -39,8 +38,7 @@ BEGIN
         SELECT *
         FROM (VALUES
             ('es_persona_real', 'es_personaje_ficticio'),
-            ('es_masculino', 'es_femenino'),
-            ('es_humano', 'es_animal')
+            ('es_masculino', 'es_femenino')
         ) AS parejas(atributo_izquierdo, atributo_derecho)
     LOOP
         SELECT id

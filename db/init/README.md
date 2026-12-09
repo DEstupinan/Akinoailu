@@ -10,7 +10,7 @@ Los scripts de esta carpeta se ejecutan en orden alfabético al crear un volumen
 4. `008_finalizar_catalogo.sql`: normalización y secuencias.
 5. `009_enriquecimiento_catalogo.sql`: auditorías y cobertura complementaria.
 6. `010_relaciones_negativas.sql`: primer lote de negativas explícitas para las entidades prioritarias 1–50.
-7. `011_clasificaciones_generales.sql`: completa negativas para pares incompatibles (real/ficticio, género y humano/animal) cuando existe un lado positivo verificado.
+7. `011_clasificaciones_generales.sql`: completa negativas para pares incompatibles (real/ficticio y género) cuando existe un lado positivo verificado.
 8. `012_clasificaciones_temporales_y_geograficas.sql`: genera negativas de siglo y país de nacimiento cuando existe una única clasificación positiva.
 
 ## Modelo abierto
@@ -39,6 +39,6 @@ Ajusta las credenciales a tu configuración y haz una copia de seguridad antes d
 
 ## Cobertura de clasificaciones generales
 
-La carga añade el valor incompatible como FALSE para persona real/ficticio, masculino/femenino y humano/animal cuando uno de los lados tiene un TRUE verificado. No fuerza valores cuando ambos lados son desconocidos. Adulto/menor se mantiene fuera de esta inferencia por sus casos temporales.
+La carga añade el valor opuesto como FALSE para persona real/ficticio y masculino/femenino cuando uno de los lados tiene un TRUE verificado. No fuerza valores cuando ambos lados son desconocidos. Adulto/menor se mantiene fuera de esta inferencia por sus casos temporales.
 
 Las clasificaciones de siglo y país de nacimiento se completan únicamente cuando existe exactamente un valor positivo. Las entidades con países contradictorios y las nacidas en Puerto Rico se dejan sin inferencias geográficas. No se generan negativas automáticas para formatos, franquicias, roles narrativos ni profesiones que pueden solaparse.
