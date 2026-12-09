@@ -5,7 +5,7 @@
 -- Los niveles de prioridad originales ya no son campos del esquema.
 -- ============================================================
 
--- ===== Bloque histórico de origen: 013_enriquecimiento_popularidad_90_76.sql =====
+-- ===== Bloque histórico de origen: enriquecimiento_prioridad_90_76 =====
 
 -- ===== 013_enriquecimiento_prioridad histórica_90_89.sql =====
 
@@ -943,7 +943,7 @@ $$;
 
 COMMIT;
 
--- ===== Bloque histórico de origen: 014_enriquecimiento_popularidad_75_68.sql =====
+-- ===== Bloque histórico de origen: enriquecimiento_prioridad_75_68 =====
 
 -- ===== 021_auditoria_redundancias_prioridad histórica_75.sql =====
 
@@ -1893,7 +1893,7 @@ $$;
 
 COMMIT;
 
--- ===== Bloque histórico de origen: 015_enriquecimiento_popularidad_67_60.sql =====
+-- ===== Bloque histórico de origen: enriquecimiento_prioridad_67_60 =====
 
 -- ===== 029_auditoria_calidad_y_prioridad histórica_67.sql =====
 
@@ -2665,7 +2665,7 @@ $$;
 
 COMMIT;
 
--- ===== Bloque histórico de origen: 016_enriquecimiento_popularidad_59_52.sql =====
+-- ===== Bloque histórico de origen: enriquecimiento_prioridad_59_52 =====
 
 -- ===== 037_auditoria_calidad_y_prioridad histórica_59.sql =====
 
@@ -3394,7 +3394,7 @@ $$;
 
 COMMIT;
 
--- ===== Bloque histórico de origen: 017_cierre_y_cobertura_global.sql =====
+-- ===== Bloque histórico de origen: cobertura_global_adicional =====
 
 -- ===== 045_auditoria_calidad_y_prioridad histórica_51.sql =====
 

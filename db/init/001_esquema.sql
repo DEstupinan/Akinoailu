@@ -8,8 +8,7 @@ CREATE TABLE dominios (
     nombre  TEXT NOT NULL CHECK (btrim(nombre) <> '') UNIQUE
 );
 
--- Las entidades se identifican por dominio y nombre; no se mantienen
--- categorías ni puntuaciones manuales de popularidad.
+-- Las entidades se identifican por dominio y nombre.
 CREATE TABLE entidades (
     id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     dominio_id  SMALLINT NOT NULL REFERENCES dominios(id),

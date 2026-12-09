@@ -1877,7 +1877,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Primera pasada de cobertura de personajes de máxima popularidad (95-99).
+-- Primera pasada de cobertura de personajes de máxima prioridad histórica (95-99).
 -- Se priorizan relaciones positivas claras y atributos ya existentes en el catálogo.
 -- Goku / Vegeta: Dragon Ball Official Site, medios de la franquicia:
 -- https://en.dragon-ball-official.com/about
@@ -1977,7 +1977,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Segunda pasada de cobertura por popularidad (niveles 95-85).
+-- Segunda pasada de cobertura por prioridad histórica (niveles 95-85).
 -- One Piece: series, películas y juegos oficiales con Luffy:
 -- https://one-piece.com/about/
 -- https://one-piece.com/anime/
@@ -2113,7 +2113,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Cuarta pasada: verificar apariciones en videojuegos de personajes de máxima popularidad.
+-- Cuarta pasada: verificar apariciones en videojuegos de personajes de máxima prioridad histórica.
 -- Star Wars: Lucasfilm confirma a Luke Skywalker y Darth Vader en Galaxy of Heroes:
 -- https://www.lucasfilm.com/what-we-do/games/
 -- Naruto y Sasuke: videojuego oficial de Naruto anunciado por Bandai:
@@ -2133,7 +2133,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría de vínculos familiares en perfiles de alta popularidad.
+-- Auditoría de vínculos familiares en perfiles de alta prioridad histórica.
 -- Shakira es madre de Milan y Sasha; se reutiliza es_madre (3249).
 -- Fuentes biográficas y cobertura periodística:
 -- https://www.biography.com/musicians/shakira
@@ -2146,7 +2146,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría de vínculos familiares: personajes de alta popularidad.
+-- Auditoría de vínculos familiares: personajes de alta prioridad histórica.
 -- Sasuke Uchiha es padre de Sarada (fuente oficial Naruto/Boruto).
 -- https://naruto-official.com/en/news/01_1750
 -- Batman es padre biológico de Damian Wayne (fuente oficial DC).
@@ -2169,7 +2169,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría de premios Óscar en perfiles de popularidad 85.
+-- Auditoría de premios Óscar en perfiles de prioridad histórica 85.
 -- Leonardo DiCaprio ganó el Óscar al mejor actor por The Revenant (2016).
 -- https://www.oscars.org/es/oscars/ceremonies/2016/F--J
 -- Kobe Bryant ganó el Óscar al mejor cortometraje animado como coautor
@@ -2210,7 +2210,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría de vínculos familiares en perfiles de popularidad 85-86.
+-- Auditoría de vínculos familiares en perfiles de prioridad histórica 85-86.
 -- Thalía es madre de Sabrina y Matthew.
 -- https://www.elespectador.com/revista-vea/famosos/thalia-habla-de-sus-hijos-y-su-rol-de-mama-exclusivo-vea-portada-vea/
 -- Romeo Santos es padre de cinco hijos.
@@ -2265,7 +2265,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría de premios, cronología y presencia en medios: popularidad 81-83.
+-- Auditoría de premios, cronología y presencia en medios: prioridad histórica 81-83.
 -- Lady Gaga ganó dos Globos de Oro y actuó en American Horror Story y películas.
 -- https://goldenglobes.com/person/lady-gaga/
 -- Andrés Manuel López Obrador nació en 1953 y es mexicano.
@@ -2296,7 +2296,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría adicional de perfiles de popularidad 83.
+-- Auditoría adicional de perfiles de prioridad histórica 83.
 -- Zendaya tiene créditos en cine y televisión, pertenece a franquicias
 -- cinematográficas y ganó un Globo de Oro por Euphoria.
 -- https://www.zendaya.com/
@@ -2320,7 +2320,7 @@ ON CONFLICT (atributo_id, entidad_id) DO NOTHING;
 COMMIT;
 
 
--- Auditoría cronológica y de profesiones: perfiles de popularidad 80-82.
+-- Auditoría cronológica y de profesiones: perfiles de prioridad histórica 80-82.
 -- Fechas de nacimiento verificadas en perfiles oficiales/de referencia:
 -- Ronaldo Nazário (1976): https://www.realmadrid.com/en-US/the-club/history/football-legends/ronaldo-luis-nazario-de-lima
 -- Anuel AA (1992): https://www.imdb.com/es/name/nm10122288/bio/
