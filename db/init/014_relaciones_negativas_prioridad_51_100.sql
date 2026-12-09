@@ -86,7 +86,7 @@ VALUES
     (4, 81), -- Piccolo: namekiano (Dragon Ball Official Site).
     (4, 95), -- Charizard: Pokémon de tipo Fuego/Volador (Pokédex oficial).
     (4, 96), -- Donkey Kong: gorila (manual oficial de Nintendo).
-    (5, 81) -- Piccolo: ser namekiano, no animal.;
+    (5, 81); -- Piccolo: ser namekiano, no animal.
 
 DO $$
 BEGIN

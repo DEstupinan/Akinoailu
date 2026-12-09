@@ -267,7 +267,7 @@ VALUES
     (9, 50), -- Hulk: es_robot
     (10, 50), -- Hulk: es_alienigena
     (7, 50), -- Hulk: es_deidad
-    (1177, 50) -- Hulk: es_brujo_o_bruja;
+    (1177, 50); -- Hulk: es_brujo_o_bruja
 
 DO $$
 BEGIN
