@@ -18,6 +18,8 @@ PostgreSQL ejecuta los archivos SQL de esta carpeta en orden alfabético cuando 
 - Se aplica el modelo de mundo cerrado después de la inferencia: si un atributo no está registrado ni puede inferirse, se considera falso.
 - No se almacenan reglas negativas ni grupos de exclusión; la falsedad se obtiene del modelo de mundo cerrado.
 
+Las relaciones explícitas se mantienen en forma mínima: si un hecho se deduce a partir de otros mediante las reglas positivas, no se duplica en `entidad_atributo`. La consulta debe calcular siempre el cierre transitivo antes de aplicar el mundo cerrado.
+
 Los módulos contienen el estado inicial completo. No hay migraciones, parches, correcciones posteriores ni `ON CONFLICT DO NOTHING` para ocultar inconsistencias. Las relaciones repetidas se consolidan antes de la carga; las relaciones revisadas y descartadas no se insertan.
 
 ## Reinicialización local

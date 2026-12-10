@@ -2166,7 +2166,6 @@ VALUES
     (3025, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Robinho'),
     (3035, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Thomas More'),
     (3038, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'William Blake'),
-    (3042, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Andrew Murray'),
     (3043, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'André the Giant'),
     (3054, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Bloody Mary'),
     (3072, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Diego Forlán'),
@@ -2232,7 +2231,6 @@ VALUES
     (3563, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Helena de Troya'),
     (3565, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ibai Llanos'),
     (3577, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Jimi Hendrix'),
-    (3586, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Josep Guardiola'),
     (3590, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Julio Iglesias'),
     (3592, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Karl Marx'),
     (3614, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Luka Dončić'),
@@ -2357,7 +2355,8 @@ VALUES
     (6853, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Compay Segundo'),
     (6856, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Teófilo Stevenson'),
     (6859, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ratoncito Pérez'),
-    (6861, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ana Fidelia Quirot');
+    (6861, (SELECT id FROM dominios WHERE nombre = 'Personajes'), 'Ana Fidelia Quirot')
+;
 
 INSERT INTO atributos (id, dominio_id, nombre, pregunta)
 OVERRIDING SYSTEM VALUE
