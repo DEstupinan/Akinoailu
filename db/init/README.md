@@ -1,23 +1,31 @@
 # Inicialización de la base de datos
 
-PostgreSQL ejecuta `000_inicializar.sh` al crear un volumen vacío. El inicializador carga los tres módulos SQL dentro de una única transacción y aborta ante el primer error.
+PostgreSQL ejecuta los archivos SQL de esta carpeta en orden alfabético cuando inicializa un volumen de datos vacío. Todos los archivos de inicialización están directamente en esta carpeta; no se necesita un script auxiliar.
 
-## Estructura
+## Orden de ejecución
 
-- `000_inicializar.sh`: punto de entrada único para Docker.
-- `sql/001_esquema.sql`: tablas, claves e índices.
-- `sql/002_catalogo.sql`: dominio, entidades, atributos y secuencias.
-- `sql/003_relaciones.sql`: relaciones positivas definitivas.
+1. `001_esquema.sql`: tablas, restricciones, índices y validación de exclusión mutua.
+2. `002_catalogo.sql`: dominio, entidades, grupos de exclusión y atributos.
+3. `003_relaciones.sql`: relaciones positivas definitivas.
+4. `004_reglas_inferencia.sql`: implicaciones directas entre atributos.
 
-Los módulos contienen el estado inicial completo. No hay migraciones, parches, correcciones posteriores ni `ON CONFLICT DO NOTHING` para ocultar inconsistencias. Las relaciones repetidas se consolidan antes de la carga; las relaciones revisadas y descartadas no se insertan.
+## Modelo
+
+- `atributos.grupo_id` identifica un conjunto de atributos mutuamente excluyentes. Una entidad no puede tener dos relaciones positivas dentro del mismo grupo.
+- Un grupo no obliga a que alguna opción sea verdadera; si no hay información, todas pueden permanecer ausentes.
+- País/territorio, continente, siglo, identidad de género y estado de vida son grupos independientes.
+- Las regiones continentales forman un grupo de siete continentes. El Caribe es una subregión que implica Norteamérica, por lo que no se incluye en ese grupo.
+- País y continente no son excluyentes entre sí: una regla de inferencia conecta cada país inequívoco con su continente.
+- Rusia y Turquía no tienen regla automática de continente porque son países transcontinentales.
+- `reglas_inferencia` almacena A → B: si A es verdadero, B también lo es. Las implicaciones encadenadas se obtienen recorriendo la tabla.
 
 ## Reinicialización local
 
-`docker compose down` conserva el volumen, por lo que no vuelve a ejecutar el inicializador. Para reconstruir la base desde cero:
+`docker compose down` conserva el volumen y no vuelve a ejecutar estos archivos. Para reconstruir la base desde cero:
 
 ```bash
 docker compose down -v
 docker compose up -d
 ```
 
-**Atención:** `docker compose down -v` elimina el volumen y todos los datos de la base de datos.
+**Atención:** `docker compose down -v` elimina el volumen y todos los datos almacenados en la base de datos.
