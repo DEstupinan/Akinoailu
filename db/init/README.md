@@ -4,20 +4,21 @@ PostgreSQL ejecuta los archivos SQL de esta carpeta en orden alfabético cuando 
 
 ## Orden de ejecución
 
-1. `001_esquema.sql`: tablas, restricciones, índices y validación de exclusión mutua.
-2. `002_catalogo.sql`: dominio, entidades, grupos de exclusión y atributos.
-3. `003_relaciones.sql`: relaciones positivas definitivas.
-4. `004_reglas_inferencia.sql`: implicaciones directas entre atributos.
+1. `001_esquema.sql`: tablas, claves e índices.
+2. `002_catalogo.sql`: dominio, entidades y atributos.
+3. `003_relaciones.sql`: relaciones positivas explícitas de cada entidad.
+4. `004_reglas_inferencia.sql`: implicaciones positivas entre atributos.
 
-## Modelo
+## Modelo de razonamiento
 
-- `atributos.grupo_id` identifica un conjunto de atributos mutuamente excluyentes. Una entidad no puede tener dos relaciones positivas dentro del mismo grupo.
-- Un grupo no obliga a que alguna opción sea verdadera; si no hay información, todas pueden permanecer ausentes.
-- País/territorio, continente, siglo, identidad de género y estado de vida son grupos independientes.
-- Las regiones continentales forman un grupo de siete continentes. El Caribe es una subregión que implica Norteamérica, por lo que no se incluye en ese grupo.
-- País y continente no son excluyentes entre sí: una regla de inferencia conecta cada país inequívoco con su continente.
-- Rusia y Turquía no tienen regla automática de continente porque son países transcontinentales.
-- `reglas_inferencia` almacena A → B: si A es verdadero, B también lo es. Las implicaciones encadenadas se obtienen recorriendo la tabla.
+- `entidad_atributo` almacena los atributos positivos registrados explícitamente para cada entidad.
+- `reglas_inferencia` almacena implicaciones positivas `A → B`: cuando A es verdadero, B también lo es.
+- Las implicaciones deben recorrerse de forma transitiva: un atributo inferido puede activar otras reglas.
+- Para evaluar una pregunta, se consideran tanto los hechos explícitos como todos los atributos que puedan inferirse a partir de ellos.
+- Se aplica el modelo de mundo cerrado después de la inferencia: si un atributo no está registrado ni puede inferirse, se considera falso.
+- No se almacenan reglas negativas ni grupos de exclusión; la falsedad se obtiene del modelo de mundo cerrado.
+
+Los módulos contienen el estado inicial completo. No hay migraciones, parches, correcciones posteriores ni `ON CONFLICT DO NOTHING` para ocultar inconsistencias. Las relaciones repetidas se consolidan antes de la carga; las relaciones revisadas y descartadas no se insertan.
 
 ## Reinicialización local
 
