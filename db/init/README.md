@@ -1,27 +1,23 @@
 # Inicialización de la base de datos
 
-PostgreSQL ejecuta estos archivos en orden alfabético al crear un volumen vacío. Los módulos agrupan los scripts históricos por responsabilidad; dentro de cada módulo se conserva el orden original y se indica el archivo de procedencia.
+PostgreSQL ejecuta `000_inicializar.sh` al crear un volumen vacío. El inicializador carga los tres módulos SQL dentro de una única transacción y aborta ante el primer error.
 
-## Orden de ejecución
+## Estructura
 
-1. `001_esquema_akinoailu_actualizado.sql`: estructura, claves e índices.
-2. `002_entidades.sql`: catálogo de entidades.
-3. `003_atributos.sql`: atributos y preguntas.
-4. `004` a `011`: relaciones temáticas.
-5. `012_finalizar_catalogo.sql`: normalización final y sincronización de secuencias.
-6. `013_enriquecimiento_popularidad_90_76.sql`: enriquecimiento y auditorías de popularidad 90–76.
-7. `014_enriquecimiento_popularidad_75_68.sql`: enriquecimiento de popularidad 75–68.
-8. `015_enriquecimiento_popularidad_67_60.sql`: enriquecimiento de popularidad 67–60.
-9. `016_enriquecimiento_popularidad_59_52.sql`: enriquecimiento de popularidad 59–52.
-10. `017_cierre_y_cobertura_global.sql`: popularidad 51–50 y barridos de cobertura global.
+- `000_inicializar.sh`: punto de entrada único para Docker.
+- `sql/001_esquema.sql`: tablas, claves e índices.
+- `sql/002_catalogo.sql`: dominio, entidades, atributos y secuencias.
+- `sql/003_relaciones.sql`: relaciones positivas definitivas.
 
-Los módulos de enriquecimiento contienen los bloques SQL originales concatenados, con comentarios que identifican su archivo de origen. La consolidación es organizativa: no modifica intencionalmente las sentencias, los datos ni sus criterios.
+Los módulos contienen el estado inicial completo. No hay migraciones, parches, correcciones posteriores ni `ON CONFLICT DO NOTHING` para ocultar inconsistencias. Las relaciones repetidas se consolidan antes de la carga; las relaciones revisadas y descartadas no se insertan.
 
-## Criterios de datos
+## Reinicialización local
 
-- Relación presente = Sí; ausencia de relación = No.
-- Solo se incorporan relaciones afirmativas respaldadas; no se inventan respuestas negativas.
-- Se conservan las cláusulas de idempotencia originales.
-- La sincronización de secuencias permanece en el paso final del catálogo.
+`docker compose down` conserva el volumen, por lo que no vuelve a ejecutar el inicializador. Para reconstruir la base desde cero:
 
-**Importante:** PostgreSQL solo ejecuta `docker-entrypoint-initdb.d` cuando el volumen está vacío. Para aplicar esta inicialización en una base nueva, crea un volumen vacío. No elimines un volumen que contenga datos que quieras conservar.
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+**Atención:** `docker compose down -v` elimina el volumen y todos los datos de la base de datos.
