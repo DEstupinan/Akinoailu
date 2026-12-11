@@ -9,16 +9,18 @@ El proyecto combina **React**, **SWI-Prolog** y **PostgreSQL**, con una arquitec
 | Capa | Responsabilidad |
 | --- | --- |
 | Frontend (React + Vite) | Presenta la partida, registra las respuestas y consume la API HTTP. |
-| Motor (SWI-Prolog) | Coordina la inferencia, decide el siguiente paso y aplica la estrategia minimax para seleccionar preguntas. |
+| Motor (SWI-Prolog) | Coordina la inferencia, decide el siguiente paso y selecciona la pregunta que minimiza el peor grupo de candidatos. |
 | Persistencia (PostgreSQL) | Almacena entidades, atributos y sus relaciones. Prolog accede a los datos mediante ODBC. |
 
 El backend está organizado en módulos:
 
-- `motor.pl`: punto de entrada y arranque del servidor.
-- `api.pl`: endpoint HTTP, validación de entradas JSON y serialización de acciones.
-- `interfaz.pl`: orquestación de cada paso de la partida.
-- `db.pl`: consultas a PostgreSQL, filtrado de candidatos y cálculo de estadísticas.
-- `estrategia.pl`: elección de la pregunta que minimiza el tamaño del peor grupo resultante.
+- `main.pl`: punto de entrada: carga el conocimiento y arranca el servidor HTTP.
+- `api.pl`: endpoint HTTP, validación de entradas JSON, decisión del siguiente paso y serialización de acciones.
+- `logica/conocimiento.pl`: carga PostgreSQL a hechos en memoria mediante ODBC.
+- `logica/inferencia.pl`: atributos verdaderos de cada entidad, con reglas de inferencia.
+- `logica/filtrado.pl`: candidatos compatibles con las respuestas.
+- `logica/estadisticas.pl`: total de candidatos y distribución por atributo.
+- `logica/preguntas.pl`: selección de la pregunta que mejor divide los candidatos.
 
 El conocimiento se modela en las tablas `entidades`, `atributos` y `entidad_atributo`. La selección de preguntas se realiza a partir de las cantidades de candidatos que responderían sí o no a cada atributo.
 
@@ -56,7 +58,7 @@ POSTGRES_PASSWORD=akinoailu_local_password
 POSTGRES_DB=akinoailu_db
 ```
 
-**Importante:** actualmente `backend/db.pl` utiliza el DSN `akinoailu_dsn` y solicita el usuario `akinoailu_app` y la contraseña `akinoailu_local_password` directamente en el código. La contraseña de ejemplo de `.env.example` es distinta; debe ajustarse para que coincida. Las variables `DB_*` del ejemplo no configuran por sí solas la conexión ODBC del backend.
+**Importante:** actualmente `backend/logica/conocimiento.pl` utiliza el DSN `akinoailu_dsn` y solicita el usuario `akinoailu_app` y la contraseña `akinoailu_local_password` directamente en el código. La contraseña de ejemplo de `.env.example` es distinta; debe ajustarse para que coincida. Las variables `DB_*` del ejemplo no configuran por sí solas la conexión ODBC del backend.
 
 ### 2. Configurar el DSN ODBC
 
@@ -106,7 +108,7 @@ En una terminal, desde la raíz del proyecto:
 
 ```bash
 cd backend
-swipl -s motor.pl -g main
+swipl -s main.pl -g main
 ```
 
 El servidor HTTP queda disponible en:
@@ -138,13 +140,13 @@ POST /api/siguiente
 Content-Type: application/json
 ```
 
-El cuerpo contiene la lista completa de respuestas registradas durante la partida. Cada elemento identifica la clave interna del atributo y el valor contestado:
+El cuerpo contiene la lista completa de respuestas registradas durante la partida. Cada elemento identifica el id numérico del atributo y el valor contestado:
 
 ```json
 {
   "respuestas": [
-    { "clave": "es_persona_real", "valor": "no" },
-    { "clave": "es_de_anime", "valor": "si" }
+    { "clave": 1, "valor": "no" },
+    { "clave": 132, "valor": "si" }
   ]
 }
 ```
@@ -153,7 +155,7 @@ Para comenzar una partida se envía una lista vacía: `{"respuestas":[]}`.
 
 La respuesta indica la acción decidida por el motor. Los tipos actuales son:
 
-- `preguntar`: incluye la clave del atributo y el texto de la pregunta.
+- `preguntar`: incluye el id numérico del atributo y el texto de la pregunta.
 - `adivinar`: incluye el identificador y el nombre del personaje.
 - `sin_preguntas`: no queda una pregunta disponible que divida a los candidatos.
 - `sin_candidatos`: las respuestas no dejan personajes compatibles.
