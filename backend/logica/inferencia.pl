@@ -4,7 +4,7 @@
     atributos_verdaderos/2
 ]).
 
-:- use_module(lists).
+:- use_module(library(lists)).
 :- use_module(conocimiento, [
     relacion/2,
     regla/2
