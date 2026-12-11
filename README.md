@@ -1,8 +1,8 @@
 # Akinoailu
 
-Akinoailu es un juego de adivinanza de personajes inspirado en Akinator. El jugador piensa en un personaje y responde preguntas de sí o no; el motor utiliza el catálogo de personajes y atributos para reducir los candidatos y decidir qué preguntar o cuándo adivinar.
+Akinoailu es un juego de adivinanza de personajes inspirado en Akinator. El jugador piensa en un personaje y responde preguntas de sí o no; el motor reduce los candidatos y decide qué preguntar o cuándo adivinar.
 
-El proyecto combina **React**, **SWI-Prolog** y **PostgreSQL**, con una arquitectura cliente-servidor y un backend de enfoque declarativo.
+Combina **React**, **SWI-Prolog** y **PostgreSQL** con un backend declarativo: Prolog realiza toda la inferencia y PostgreSQL solo persiste los datos.
 
 ## Arquitectura
 
@@ -12,9 +12,9 @@ El proyecto combina **React**, **SWI-Prolog** y **PostgreSQL**, con una arquitec
 | Motor (SWI-Prolog) | Coordina la inferencia, decide el siguiente paso y selecciona la pregunta que minimiza el peor grupo de candidatos. |
 | Persistencia (PostgreSQL) | Almacena entidades, atributos y sus relaciones. Prolog accede a los datos mediante ODBC. |
 
-El backend está organizado en módulos:
+Módulos del backend:
 
-- `main.pl`: punto de entrada: carga el conocimiento y arranca el servidor HTTP.
+- `main.pl`: punto de entrada; carga el conocimiento y arranca el servidor HTTP.
 - `api.pl`: endpoint HTTP, validación de entradas JSON, decisión del siguiente paso y serialización de acciones.
 - `logica/conocimiento.pl`: carga PostgreSQL a hechos en memoria mediante ODBC.
 - `logica/inferencia.pl`: atributos verdaderos de cada entidad, con reglas de inferencia.
@@ -22,35 +22,31 @@ El backend está organizado en módulos:
 - `logica/estadisticas.pl`: total de candidatos y distribución por atributo.
 - `logica/preguntas.pl`: selección de la pregunta que mejor divide los candidatos.
 
-El conocimiento se modela en las tablas `entidades`, `atributos` y `entidad_atributo`. La selección de preguntas se realiza a partir de las cantidades de candidatos que responderían sí o no a cada atributo.
+El conocimiento vive en las tablas `entidades`, `atributos` y `entidad_atributo`, y la selección de preguntas se basa en cuántos candidatos responderían sí o no a cada atributo.
 
-### Supuesto del catálogo
-
-La implementación actual utiliza un **modelo de mundo cerrado**: una relación presente entre entidad y atributo representa SÍ, y su ausencia se interpreta como NO. Por tanto, la calidad y la cobertura de las relaciones almacenadas influyen directamente en la precisión del juego.
+**Modelo de mundo cerrado:** una relación presente entre entidad y atributo significa SÍ, y su ausencia significa NO; por tanto, la cobertura de las relaciones almacenadas condiciona la precisión del juego.
 
 ## Requisitos
 
-- Docker Engine o Docker Desktop con Docker Compose.
-- SWI-Prolog con las bibliotecas HTTP y ODBC disponibles.
+- Docker Desktop (o Docker Engine con Compose).
+- SWI-Prolog con las bibliotecas HTTP y ODBC.
 - Node.js **20.19 o superior de la rama 20**, o **22.12 o superior**, y npm (requisito de Vite 8).
-- Un gestor ODBC y el controlador PostgreSQL ODBC (psqlODBC) compatible con la arquitectura de SWI-Prolog.
-- Un DSN ODBC llamado `akinoailu_dsn`.
+- Gestor ODBC con el controlador PostgreSQL (psqlODBC) de la misma arquitectura que SWI-Prolog.
+- Un DSN de sistema llamado `akinoailu_dsn`.
 
-PostgreSQL 17 se ejecuta dentro del contenedor definido en `docker-compose.yml); no hace falta instalarlo directamente en el equipo.
+PostgreSQL 17 corre dentro del contenedor definido en `docker-compose.yml`; no hace falta instalarlo en el equipo.
 
-## Configuración inicial
+## Puesta en marcha
 
-### 1. Clonar el proyecto y preparar el entorno
+### 1. Clonar y configurar el entorno
 
 ```bash
 git clone --branch develop https://github.com/DEstupinan/Akinoailu.git
 cd Akinoailu
-cp .env.example .env
+cp .env.example .env        # en PowerShell: Copy-Item .env.example .env
 ```
 
-En PowerShell, el último comando puede ejecutarse como `Copy-Item .env.example .env`.
-
-Edita `.env` y configura estas variables:
+Edita `.env` con estas variables:
 
 ```dotenv
 POSTGRES_USER=akinoailu_app
@@ -58,11 +54,11 @@ POSTGRES_PASSWORD=akinoailu_local_password
 POSTGRES_DB=akinoailu_db
 ```
 
-**Importante:** actualmente `backend/logica/conocimiento.pl` utiliza el DSN `akinoailu_dsn` y solicita el usuario `akinoailu_app` y la contraseña `akinoailu_local_password` directamente en el código. La contraseña de ejemplo de `.env.example` es distinta; debe ajustarse para que coincida. Las variables `DB_*` del ejemplo no configuran por sí solas la conexión ODBC del backend.
+> **Importante:** `backend/logica/conocimiento.pl` usa el DSN `akinoailu_dsn` con el usuario `akinoailu_app` y la contraseña `akinoailu_local_password` fijados en el código. La contraseña de `.env.example` es distinta, así que debe ajustarse para que coincida: las variables `DB_*` del ejemplo no configuran por sí solas la conexión ODBC del backend.
 
-### 2. Configurar el DSN ODBC
+### 2. DSN ODBC
 
-Crea un DSN de sistema llamado `akinoailu_dsn` con estos parámetros:
+Crea un DSN de sistema con estos parámetros:
 
 | Parámetro | Valor |
 | --- | --- |
@@ -71,9 +67,7 @@ Crea un DSN de sistema llamado `akinoailu_dsn` con estos parámetros:
 | Puerto | `5433` |
 | Base de datos | `akinoailu_db` |
 
-En Windows, créalo desde el Administrador de orígenes de datos ODBC de la misma arquitectura que SWI-Prolog. En Linux/WSL, instala unixODBC y psqlODBC y registra el DSN en `/etc/odbc.ini` o `~/.odbc.ini`. El valor de `Driver` debe coincidir con el nombre registrado en el sistema.
-
-Ejemplo de configuración para Linux/WSL:
+En Windows, créalo desde el Administrador de orígenes de datos ODBC de la misma arquitectura que SWI-Prolog. En Linux/WSL, instala unixODBC y psqlODBC y registra el DSN en `/etc/odbc.ini` o `~/.odbc.ini`; el valor de `Driver` debe coincidir con el nombre registrado en el sistema:
 
 ```ini
 [akinoailu_dsn]
@@ -85,43 +79,24 @@ Database=akinoailu_db
 
 ### 3. Iniciar PostgreSQL
 
-Desde la raíz del proyecto:
-
 ```bash
 docker compose up -d db
-```
-
-Comprueba que el contenedor esté listo:
-
-```bash
 docker compose ps
 docker compose logs db
 ```
 
-Los scripts de `db/init/` crean el esquema y cargan el catálogo inicial. Docker ejecuta esos scripts **solo cuando el volumen de PostgreSQL se crea por primera vez**. Si ya existe un volumen, `docker compose up` no vuelve a ejecutar la inicialización.
-
-Para reconstruir la base desde cero se puede ejecutar `docker compose down -v` y después iniciar el servicio otra vez. **Este comando elimina el volumen y todos los datos almacenados en él.**
+Los scripts de `db/init/` crean el esquema y cargan el catálogo inicial **solo cuando el volumen se crea por primera vez**. Para reconstruir la base desde cero, ejecuta `docker compose down -v` y vuelve a iniciar el servicio: **este comando elimina el volumen y todos los datos almacenados en él**.
 
 ### 4. Iniciar el backend Prolog
-
-En una terminal, desde la raíz del proyecto:
 
 ```bash
 cd backend
 swipl -s main.pl -g main
 ```
 
-El servidor HTTP queda disponible en:
-
-```
-http://localhost:8000
-```
-
-El backend se ejecuta en el equipo anfitrión y conecta con PostgreSQL a través del DSN ODBC configurado anteriormente.
+El servidor queda disponible en `http://localhost:8000` y conecta con PostgreSQL a través del DSN ODBC configurado.
 
 ### 5. Iniciar el frontend
-
-En otra terminal:
 
 ```bash
 cd frontend
@@ -129,11 +104,9 @@ npm ci
 npm run dev
 ```
 
-Vite inicia el frontend normalmente en [http://localhost:5173](http://localhost:5173). Las peticiones a `/api` se redirigen mediante el proxy de Vite al backend en `http://127.0.0.1:8000`.
+Vite sirve en [http://localhost:5173](http://localhost:5173) y redirige las peticiones a `/api` mediante proxy hacia el backend en `http://127.0.0.1:8000`.
 
 ## API del juego
-
-El backend expone el endpoint:
 
 ```http
 POST /api/siguiente
@@ -153,9 +126,9 @@ El cuerpo contiene la lista completa de respuestas registradas durante la partid
 
 Para comenzar una partida se envía una lista vacía: `{"respuestas":[]}`.
 
-La respuesta indica la acción decidida por el motor. Los tipos actuales son:
+La respuesta indica la acción decidida por el motor (`tipo`):
 
-- `preguntar`: incluye el id numérico del atributo y el texto de la pregunta.
+- `preguntar`: incluye `clave` (id numérico del atributo) y el texto de la pregunta.
 - `adivinar`: incluye el identificador y el nombre del personaje.
 - `sin_preguntas`: no queda una pregunta disponible que divida a los candidatos.
 - `sin_candidatos`: las respuestas no dejan personajes compatibles.
@@ -169,7 +142,7 @@ npm run build
 npm run lint
 ```
 
-Para detener los servicios, ejecuta desde la raíz:
+Para detener los servicios, desde la raíz:
 
 ```bash
 docker compose down
