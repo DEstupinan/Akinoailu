@@ -13,13 +13,13 @@
     atributos_verdaderos/2
 ]).
 
-%% candidatos(+Respuestas, -Candidatos): entidades compatibles con las respuestas
-%% si(Id)/no(Id), aplicando inferencia y mundo cerrado.
+%% candidatos(+Respuestas, -Candidatos): candidatos compatibles con las respuestas
+%% si(Id)/no(Id), cada uno con sus atributos verdaderos; candidato(Id, Nombre, Verdad).
 
 candidatos(Respuestas, Candidatos) :-
     dominio_juego(DomId),
     findall(
-        entidad(Id, DomId, Nombre),
+        candidato(Id, Nombre, AtributosVerdaderos),
         (
             entidad(Id, DomId, Nombre),
             atributos_verdaderos(Id, AtributosVerdaderos),
@@ -31,7 +31,7 @@ candidatos(Respuestas, Candidatos) :-
 %% unico_candidato(+Respuestas, -Id, -Nombre): candidato restante; falla si no queda exactamente uno.
 
 unico_candidato(Respuestas, Id, Nombre) :-
-    candidatos(Respuestas, [entidad(Id, _, Nombre)]).
+    candidatos(Respuestas, [candidato(Id, Nombre, _)]).
 
 %% dominio_juego(-DomId): identificador del dominio de personajes.
 
